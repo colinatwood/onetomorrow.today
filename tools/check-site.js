@@ -322,6 +322,19 @@ function checkAccountabilityLayer() {
   if (!fs.existsSync(path.join(ROOT, "CONTRIBUTING.md"))) fail("CONTRIBUTING.md", "missing nontechnical contribution guide");
 }
 
+function checkEntityIntegration() {
+  const homepage = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const tomorrow = fs.readFileSync(path.join(ROOT, "tomorrow.html"), "utf8");
+  const external = 'href="https://entity-project.ihype-2261.chatgpt.site/"';
+  for (const [file, html] of [["index.html", homepage], ["tomorrow.html", tomorrow]]) {
+    if (!html.includes('id="entity-project"') || !html.includes(external)) fail(file, "missing Entity Project section or external link");
+  }
+  if (!homepage.includes('href="/tomorrow#entity-project"')) fail("index.html", "missing Tomorrow Entity link");
+  if (!tomorrow.includes('href="/#entity-project"')) fail("tomorrow.html", "missing reciprocal homepage section link");
+  if (!tomorrow.includes("It is not proof that current AI is conscious")) fail("tomorrow.html", "missing evidence boundary");
+}
+
+checkEntityIntegration();
 pages.forEach(checkPage);
 checkAssets();
 checkConfig();
