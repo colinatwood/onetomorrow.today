@@ -41,45 +41,39 @@
       <p class="eyebrow">Accessibility</p>
       <h1>Accessibility statement</h1>
       <p class="lede">A movement that says talent should rise from anywhere cannot build a site that only some people can use.</p>
-      <p class="form-note">Last updated 19 October 2026.</p>
+      <p class="form-note">Draft reviewed 18 December 2026.</p>
     </section>
     <section class="content">
       <h2>What we are aiming for</h2>
       <p>We are working to meet <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 level AA</a>. We have not yet had an independent audit against it, so treat this as a statement of effort and current state, not a certificate.</p>
-      <h2>What the site does today</h2>
+      <h2>Features in this draft</h2>
+      <p>The site is designed to offer the following features. Source-level checks are useful, but they do not establish that every page works for every visitor.</p>
       <ul class="mandate-list">
-        <li>Every page starts with a skip link straight to the main content.</li>
-        <li>Headings run in order, without skipped levels, so screen reader navigation works.</li>
-        <li>Everything is reachable and operable by keyboard, with a visible focus outline on each control.</li>
-        <li>A larger-text control raises the base size across the site.</li>
-        <li>A high-contrast mode replaces the imagery with solid colour and strengthens every border.</li>
-        <li>A reduce-motion control removes animation and transitions, and the site also honours the reduced-motion setting in your operating system automatically.</li>
-        <li>Your choices are remembered in your browser between visits.</li>
-        <li>Images that carry meaning have text alternatives; decorative images are hidden from screen readers.</li>
-        <li>The layout reflows to narrow screens and to zoom without a horizontal scrollbar.</li>
-        <li>Wide mission diagrams include text descriptions, a visible mobile swipe cue, and a complete stacked step list underneath.</li>
-        <li>Topic filtering announces the result count and never removes the full index when JavaScript is unavailable.</li>
-        <li>Every proposed change runs automated WCAG 2.2 A and AA checks in Chromium across all public pages.</li>
+        <li>Skip links and structured headings help people navigate to page content.</li>
+        <li>Controls offer larger text, higher contrast and reduced motion. The site is also designed to respect the browser or operating-system preference for reduced motion. Controls require JavaScript; stored preferences may be unavailable when browser storage is blocked.</li>
+        <li>Images are intended to have useful text alternatives when meaningful and empty alternatives when decorative.</li>
+        <li>The interface-language selector translates some navigation and accessibility controls. It does not translate full page content, which remains English.</li>
+        <li>The site is designed to work on narrow screens and with keyboard navigation. These behaviors still need hands-on testing across pages and devices.</li>
       </ul>
       <h2>Where it falls short</h2>
       <p>Naming these is more useful than claiming they do not exist.</p>
       <dl class="definition-list" aria-label="Known limitations">
         <div>
           <dt>Translation is partial</dt>
-          <dd>The language selector translates the navigation and the accessibility controls. The body of every page is still English. We would rather say so than pretend otherwise, and full translation is work we still owe you.</dd>
+          <dd>The selector translates some navigation and accessibility controls. Coverage varies by page, and page content remains English. Full, reviewed translations and coverage testing are still needed.</dd>
         </div>
         <div>
           <dt>No independent audit yet</dt>
-          <dd>Our conformance claim rests on automated axe checks and our own source and keyboard review. VoiceOver on iPhone, 200% and 400% browser zoom, and testing with disabled people still require a documented external or device-based review.</dd>
+          <dd>There is no current conformance claim. Automated structural checks passed for this draft, but the browser-based axe suite and hands-on keyboard, screen-reader, zoom and disability-user testing have not been completed for it. An independent audit is also outstanding.</dd>
         </div>
         <div>
           <dt>Long charter pages</dt>
-          <dd>The plan and learn pages are dense and deeply nested. They are navigable, but they demand stamina. We are working on summaries.</dd>
+          <dd>The plan and learn pages are dense and deeply nested. They may demand substantial time and effort. The draft includes a shorter Start here pathway; it has not yet been tested with readers.</dd>
         </div>
       </dl>
       <h2>Tell us what is broken</h2>
-      <p>If any part of this site keeps you out, email <a href="mailto:join@onetomorrow.today">join@onetomorrow.today</a>. Describe the page and what happened, and tell us what you were using if you can. We treat access faults as defects, not requests, and we will tell you what we are doing about it.</p>
-      <p>If our answer does not satisfy you, say so plainly and we will look again.</p>
+      <p>If any part of this site keeps you out, email <a href="mailto:join@onetomorrow.today">join@onetomorrow.today</a>. Describe the page and what happened, and tell us what you were using if you can. Please avoid sharing sensitive information. We want to treat access barriers as defects; response and remediation capacity have not yet been verified.</p>
+      <p>You may also use the public accessibility issue form linked from the <a href="/governance">governance page</a>; its contents are public.</p>
       <h2>How this site is built</h2>
       <p>The markup, styling, and behaviour are public at <a href="https://github.com/colinatwood/onetomorrow.today">github.com/colinatwood/onetomorrow.today</a>. If you want to check a claim on this page, you can read the source that backs it.</p>
     </section>
@@ -89,8 +83,8 @@
       <h2 id="footerAccessTitle" data-i18n="accessibility_title">Accessibility</h2>
       <p data-i18n="accessibility_text">Choose a language, enlarge text, increase contrast, or reduce motion.</p>
       <div class="top-tools footer-tools">
-        <label for="languageSelect" class="sr-only" data-i18n="language_label">Choose language</label>
-        <select id="languageSelect" aria-label="Choose language">
+        <label for="languageSelect" class="sr-only" data-i18n="language_label">Choose interface language; page content remains English</label>
+        <select id="languageSelect">
           <option value="en">English</option>
           <option value="es">Spanish</option>
           <option value="fr">French</option>
