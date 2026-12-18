@@ -7,7 +7,7 @@
  *
  * Works with and without JavaScript:
  *   - fetch() with Accept: application/json  -> JSON response
- *   - native form POST (no JS)               -> 303 back to /join
+ *   - native form POST (no JS)               -> accessible HTML response
  *
  * Required environment variables (Cloudflare Pages > Settings > Variables):
  *   RESEND_API_KEY  Resend API key, stored as a secret
@@ -39,14 +39,14 @@ function respond(request, status, body, redirectParam) {
       }
     });
   }
-  // No-JS path: 303 so a refresh does not resubmit.
-  return new Response(null, {
-    status: 303,
-    headers: {
-      location: `/join?${redirectParam}#commitment-sent`,
-      "cache-control": "no-store"
-    }
-  });
+  // Native form: show a truthful response even when JavaScript is unavailable.
+  // This response contains no address or message; the visitor can return to the site.
+  const title = body.ok ? "Request accepted" : "Request not sent";
+  const message = body.ok
+    ? `The email provider accepted your reply request for delivery. Inbox delivery is not confirmed.${body.reference ? ` Reference: ${escapeHtml(body.reference)}.` : ""} A reply is not guaranteed.`
+    : escapeHtml(body.error || "Please try again or contact the project directly.");
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | OneTomorrow</title></head><body><main><h1>${title}</h1><p>${message}</p><p>Avoid refreshing this page, which could resend your request.</p><p><a href="/join">Return to OneTomorrow</a></p></main></body></html>`;
+  return new Response(html, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer", "content-security-policy": "default-src 'none'; base-uri 'none'; frame-ancestors 'none'" } });
 }
 
 function hasAllowedOrigin(request) {
@@ -54,7 +54,7 @@ function hasAllowedOrigin(request) {
   if (!origin) return true; // Native form clients may omit Origin.
   try {
     const url = new URL(origin);
-    return url.protocol === "https:" && (url.hostname === "onetomorrow.today" || url.hostname.endsWith(".onetomorrow.pages.dev"));
+    return url.protocol === "https:" && (url.hostname === "onetomorrow.today" || url.hostname === "www.onetomorrow.today" || url.hostname.endsWith(".onetomorrow.pages.dev"));
   } catch {
     return false;
   }
@@ -143,24 +143,17 @@ export async function onRequestPost({ request, env }) {
     return respond(
       request,
       500,
-      { ok: false, error: "The signup service is not configured yet. Please email join@onetomorrow.today." },
+      { ok: false, error: "The reply service is not configured yet. Please email join@onetomorrow.today." },
       "error=unconfigured"
     );
   }
 
   const reference = `OT-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
   const text = [
-    `OneTomorrow join request ${reference}`,
+    `OneTomorrow reply request ${reference}`,
     "",
-    `Name: ${clean.name}`,
     `Email: ${clean.email}`,
-    `Country, region, or community: ${clean.region}`,
-    `Branch: ${clean.branch}`,
-    `Contribution: ${clean.contribution}`,
-    `Availability: ${clean.availability}`,
-    "",
-    "What I will help build:",
-    clean.role
+    "The visitor requested a reply. This is not consent to receive updates."
   ].join("\n");
 
   let response;
@@ -175,7 +168,7 @@ export async function onRequestPost({ request, env }) {
         from: env.JOIN_FROM,
         to: [env.JOIN_TO || TO_DEFAULT],
         reply_to: clean.email,
-        subject: `${reference} OneTomorrow join request - ${clean.name}`,
+        subject: `${reference} OneTomorrow reply request`,
         text,
         html: `<pre style="font:14px/1.5 ui-monospace,monospace">${escapeHtml(text)}</pre>`
       }),
@@ -196,6 +189,5 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  console.log(JSON.stringify({ event: "join_delivery_success", reference }));
   return respond(request, 200, { ok: true, reference }, `sent=1&ref=${encodeURIComponent(reference)}`);
 }

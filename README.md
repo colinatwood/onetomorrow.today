@@ -7,6 +7,11 @@ A static site for the OneTomorrow civic movement.
 | Path | File | Purpose |
 | --- | --- | --- |
 | `/` | `index.html` | Landing page and charter overview |
+| `/start-here` | `start-here.html` | Learn, find decision makers, and choose a first step |
+| `/decision-guide` | `decision-guide.html` | Compare a decision and its effects |
+| `/shared-benefits` | `shared-benefits.html` | Proposed AI accountability and shared benefits |
+| `/conversation` | `conversation.html` | Guide to an inclusive community conversation |
+| `/responses` | `responses.html` | Compare current approaches and accountability |
 | `/today` | `today.html` | Global economic shift in the age of AGI |
 | `/tomorrow` | `tomorrow.html` | Entity consideration, agency, and cybernetics |
 | `/future` | `future.html` | Ark creation and space exploration |
@@ -28,7 +33,7 @@ visitors. Internal links are root-relative and extensionless (`/why`, not
 
 ## Three-horizon architecture
 
-OneTomorrow is the shared umbrella for three distinct programs:
+OneTomorrow is one shared project with three connected planning horizons:
 
 - **Today** owns the economic and institutional transition into the age of AGI.
 - **Tomorrow / Entity** owns artificial agency, cybernetics, biotechnology,
@@ -37,8 +42,8 @@ OneTomorrow is the shared umbrella for three distinct programs:
 - **Future / Ark** owns spacecraft, mission architecture, habitats, protection,
   closed-loop life support, crew health requirements, and exploration.
 
-Keep the boundary explicit: Ark may define optional interfaces with Entity, but
-cybernetics and human augmentation do not enter the Ark engineering backlog.
+The horizons help organize related work within the same project. Their proposals
+remain open to review, and speculative concepts are not established capabilities.
 
 ### Today economic transition
 
@@ -138,19 +143,19 @@ Until `RESEND_API_KEY` and `JOIN_FROM` are set the endpoint returns a clear
 "not configured yet" message and the form tells people to email directly, so
 the page degrades honestly rather than failing silently.
 
-The form works without JavaScript: it posts natively and the function replies
-with a 303 back to `/join`. With JavaScript it posts JSON and reports inline.
+The form works without JavaScript: it posts natively and the function displays
+an HTML success or error response. With JavaScript it posts JSON and reports inline.
 Both paths return a non-secret reference number visitors can quote in follow-up.
-If the request cannot be delivered at all, it falls back to a prefilled
-`mailto:` and copies the message to the clipboard — only on that failure.
+If delivery fails, the page suggests contacting the project by email; it does
+not copy an address to the clipboard or open an email automatically.
 
-The function rejects cross-origin, oversized, malformed, and out-of-list
-submissions; strips control characters from mail fields; uses a honeypot;
-bounds the mail-provider request to ten seconds; and logs delivery outcomes
-without form contents. `npm test` verifies the server options stay aligned
-with the visible form. Add a Cloudflare rate-limiting rule for `/api/join`
-before a high-traffic launch; infrastructure rate limiting is stronger than a
-per-isolate JavaScript counter.
+The reply form asks for email and explicit reply consent only. A reply request
+is not newsletter consent. Weekly updates and subscription management are not
+implemented. The function rejects unexpected fields, cross-origin requests,
+oversized or malformed submissions, uses a honeypot and bounds the mail-provider
+request to ten seconds. Logs include delivery outcomes and a reference, not the
+email address. Review actual provider and hosting logs separately.
+
 
 ## Public contribution workflow
 
@@ -175,12 +180,12 @@ verified webmaster account and cannot be completed by a repository deployment.
 
 ## Privacy-conscious measurement
 
-`/api/metrics` records only page paths, outbound destination hostnames,
-successful join submissions, and coarse loading measurements in structured
-Cloudflare logs. It receives no form contents, cookies, full referrers, or
-persistent browser identifier. The client does not send events when Global
-Privacy Control or Do Not Track is enabled. The privacy notice describes the
-same implementation and must be updated with any future measurement change.
+The client no longer sends the previous page, outbound-link, join-success or
+performance metrics. The legacy `/api/metrics` POST handler returns an empty
+response without reading or logging the body, including for cached clients.
+This does not disable infrastructure or provider logs and does not delete old
+events. No replacement visitor statistics have been implemented. Verify actual
+hosting, retention and deletion behavior before updating privacy claims.
 
 ## Images
 
@@ -272,9 +277,8 @@ NASA sources:
 2. Have a Maine-licensed lawyer review `/privacy` and `/terms`. They state
    that OneTomorrow is an unincorporated project run by one individual, that
    Maine law governs, that join requests are deleted within one month, and
-   that submissions pass through Cloudflare, Resend, AWS and Google. Those
-   claims are accurate as built — a reviewer's job is whether they are
-   sufficient, not whether they are true.
+   that submissions pass through Cloudflare, Resend, AWS and Google. Verify these statements against the actual production configuration,
+   provider policies and operational practices; do not assume they are true.
 3. Review final public language with trusted people from different ages,
    cultures, and regions.
 4. Add verified translations for any language you plan to promote, and extend

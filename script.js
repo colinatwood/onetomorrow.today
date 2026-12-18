@@ -350,49 +350,8 @@
     return field && typeof field.value === "string" ? field.value.trim() : "";
   }
 
-  function buildJoinMessage(form){
-    const name = cleanFormValue(form, "name");
-    const email = cleanFormValue(form, "email");
-    const region = cleanFormValue(form, "region");
-    const branch = cleanFormValue(form, "branch");
-    const contribution = cleanFormValue(form, "contribution");
-    const availability = cleanFormValue(form, "availability");
-    const role = cleanFormValue(form, "role");
-    return [
-      "OneTomorrow join request",
-      "",
-      "Name: " + name,
-      "Email: " + email,
-      "Country, region, or community: " + region,
-      "Branch: " + branch,
-      "Contribution: " + contribution,
-      "Availability: " + availability,
-      "",
-      "What I will help build:",
-      role,
-      "",
-      "Submitted from: " + getShareUrl()
-    ].join("\n");
-  }
-
   function setStatus(status, message){
     if(status) status.textContent = message;
-  }
-
-  // Only used when the request could not be delivered, so the visitor still
-  // has their text. Writing it on every submit put their name, email and
-  // message on the system clipboard even when nothing had gone wrong.
-  function offerMailtoFallback(form, status){
-    const message = buildJoinMessage(form);
-    const subject = "OneTomorrow join request" + (cleanFormValue(form, "name") ? " - " + cleanFormValue(form, "name") : "");
-    writeClipboard(message).then(() => {
-      setStatus(status, "We could not send that automatically. Your message was copied \u2014 please paste it into an email to join@onetomorrow.today.");
-    }).catch(() => {
-      setStatus(status, "We could not send that automatically. Please email join@onetomorrow.today.");
-    });
-    window.setTimeout(() => {
-      window.location.href = "mailto:join@onetomorrow.today?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
-    }, 120);
   }
 
   function initJoinForm(){
@@ -401,20 +360,13 @@
     const status = form.querySelector("[data-form-status]");
     const submit = form.querySelector('button[type="submit"]');
 
-    // Without JS the form posts natively to the same endpoint, which replies
-    // with a 303 back to this page.
+    // Without JavaScript, the same endpoint returns an HTML result page.
     form.addEventListener("submit", event => {
       event.preventDefault();
       if(!form.reportValidity()) return;
 
       const payload = {
-        name: cleanFormValue(form, "name"),
         email: cleanFormValue(form, "email"),
-        region: cleanFormValue(form, "region"),
-        branch: cleanFormValue(form, "branch"),
-        contribution: cleanFormValue(form, "contribution"),
-        availability: cleanFormValue(form, "availability"),
-        role: cleanFormValue(form, "role"),
         contactConsent: form.elements.contactConsent && form.elements.contactConsent.checked ? "yes" : "",
         website: cleanFormValue(form, "website")
       };
@@ -431,29 +383,21 @@
       }).then(result => {
         if(result.ok && result.body.ok) {
           form.reset();
-          setStatus(status, "Thank you. Your message reached the project inbox. Reference: " + (result.body.reference || "provided by email") + ". We aim to reply within seven days.");
-          recordMetric({ event: "join_success", path: window.location.pathname });
+          setStatus(status, "The email provider accepted your reply request for delivery; inbox delivery is not confirmed. Reference: " + (result.body.reference || "provided by email") + ". A reply is not guaranteed.");
           window.location.hash = "commitment-sent";
         } else if(result.body && result.body.error) {
           setStatus(status, result.body.error);
         } else {
-          offerMailtoFallback(form, status);
+          setStatus(status, "We could not send that. Please email join@onetomorrow.today if you wish.");
         }
       }).catch(() => {
-        offerMailtoFallback(form, status);
+        setStatus(status, "We could not send that. Please email join@onetomorrow.today if you wish.");
       }).then(() => {
         if(submit) submit.disabled = false;
       });
     });
 
-    // Surface the no-JS redirect result.
-    const params = new URLSearchParams(window.location.search);
-    if(params.get("sent") === "1") {
-      const reference = params.get("ref");
-      setStatus(status, "Thank you. Your message reached the project inbox" + (reference ? ". Reference: " + reference : "") + ". We aim to reply within seven days.");
-    } else if(params.get("error")) {
-      setStatus(status, "We could not send that. Please try again, or email join@onetomorrow.today.");
-    }
+
   }
 
   function initTopicLookup(){
@@ -577,52 +521,6 @@
     applyTopicSearch();
   }
 
-  function metricsAllowed(){
-    return navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1" && window.doNotTrack !== "1";
-  }
-
-  function recordMetric(payload){
-    if(!metricsAllowed()) return;
-    const body = JSON.stringify(payload);
-    if(navigator.sendBeacon) {
-      navigator.sendBeacon("/api/metrics", new Blob([body], { type: "application/json" }));
-      return;
-    }
-    fetch("/api/metrics", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body,
-      keepalive: true
-    }).catch(() => {});
-  }
-
-  function initPrivacyMetrics(){
-    if(!metricsAllowed()) return;
-    recordMetric({ event: "page_view", path: window.location.pathname });
-
-    document.addEventListener("click", event => {
-      const link = event.target.closest && event.target.closest("a[href]");
-      if(!link) return;
-      try {
-        const target = new URL(link.href, window.location.href);
-        if(target.origin !== window.location.origin && ["http:", "https:"].includes(target.protocol)) {
-          recordMetric({ event: "outbound_click", path: window.location.pathname, targetHost: target.hostname });
-        }
-      } catch (error) {}
-    });
-
-    window.addEventListener("load", () => {
-      window.setTimeout(() => {
-        const navigation = performance.getEntriesByType("navigation")[0];
-        const paints = performance.getEntriesByType("largest-contentful-paint");
-        const lcp = paints.length ? paints[paints.length - 1].startTime : 0;
-        const shifts = performance.getEntriesByType("layout-shift");
-        const cls = shifts.reduce((sum, entry) => entry.hadRecentInput ? sum : sum + entry.value, 0);
-        recordMetric({ event: "performance", path: window.location.pathname, load: navigation ? navigation.loadEventEnd : 0, lcp, cls });
-      }, 0);
-    }, { once: true });
-  }
-
   ["large-text", "high-contrast", "reduced-motion"].forEach(name => {
     if(getStored(name) === "1") document.body.classList.add(name);
     syncToggle(name);
@@ -631,7 +529,6 @@
   initShareButton();
   initJoinForm();
   initTopicLookup();
-  initPrivacyMetrics();
 
   document.querySelectorAll(".toggle").forEach(button => {
     const toggleName = button.dataset.toggle;

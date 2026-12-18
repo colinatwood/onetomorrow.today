@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
-const pages = ["/", "/today", "/tomorrow", "/future", "/topics", "/status", "/governance", "/why", "/plan", "/learn", "/join", "/news", "/privacy", "/terms", "/accessibility", "/404.html"];
+const pages = ["/", "/start-here", "/responses", "/conversation", "/shared-benefits", "/decision-guide", "/today", "/tomorrow", "/future", "/topics", "/status", "/governance", "/why", "/plan", "/learn", "/join", "/news", "/privacy", "/terms", "/accessibility", "/404.html"];
 
 for (const path of pages) {
   test(`${path} has no serious accessibility violations`, async ({ page }) => {
@@ -29,14 +29,12 @@ test("mobile horizon diagrams provide a visible exploration cue", async ({ page 
   await expect(page.locator(".change-roadmap li")).toHaveCount(5);
 });
 
-test("join form collects routing and consent details", async ({ page }) => {
+test("reply form requests only email and reply consent", async ({ page }) => {
   await page.goto("/join");
-  await expect(page.getByRole("heading", { name: "A private request, followed by a human reply." })).toBeVisible();
-  await expect(page.locator(".join-flow .status-steps li")).toHaveCount(4);
-  await expect(page.getByLabel("Which branch interests you most?")).toBeVisible();
-  await expect(page.getByLabel("How would you like to contribute?")).toBeVisible();
-  await expect(page.getByLabel("What time can you realistically offer?")).toBeVisible();
-  await expect(page.getByLabel(/I agree that OneTomorrow/)).toBeVisible();
+  await expect(page.getByLabel("Email address", { exact: true })).toBeVisible();
+  await expect(page.getByLabel(/I would like a reply/)).toBeVisible();
+  await expect(page.locator('[name="name"], [name="region"], [name="role"]')).toHaveCount(0);
+  await expect(page.getByText("Weekly updates are not available yet.")).toBeVisible();
 });
 
 test("governance offers guided public contribution paths", async ({ page }) => {
