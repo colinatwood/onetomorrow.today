@@ -31,7 +31,7 @@ test("mobile horizon diagrams provide a visible exploration cue", async ({ page 
 
 test("reply form requests only email and reply consent", async ({ page }) => {
   await page.goto("/join");
-  await expect(page.getByLabel("Email address")).toBeVisible();
+  await expect(page.getByLabel("Email address", { exact: true })).toBeVisible();
   await expect(page.getByLabel(/I would like a reply/)).toBeVisible();
   await expect(page.locator('[name="name"], [name="region"], [name="role"]')).toHaveCount(0);
   await expect(page.getByText("Weekly updates are not available yet.")).toBeVisible();
