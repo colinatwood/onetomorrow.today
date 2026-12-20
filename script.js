@@ -384,7 +384,6 @@
         if(result.ok && result.body.ok) {
           form.reset();
           setStatus(status, "The email provider accepted your reply request for delivery; inbox delivery is not confirmed. Reference: " + (result.body.reference || "provided by email") + ". A reply is not guaranteed.");
-          window.location.hash = "commitment-sent";
         } else if(result.body && result.body.error) {
           setStatus(status, result.body.error);
         } else {
@@ -394,6 +393,7 @@
         setStatus(status, "We could not send that. Please email join@onetomorrow.today if you wish.");
       }).then(() => {
         if(submit) submit.disabled = false;
+        if(status && (document.activeElement === document.body || document.activeElement === submit)) status.focus();
       });
     });
 
