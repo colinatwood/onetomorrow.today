@@ -44,3 +44,38 @@ test("governance offers guided public contribution paths", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Open accessibility form" })).toHaveAttribute("href", /template=accessibility\.yml/);
   await expect(page.getByRole("link", { name: "Open status form" })).toHaveAttribute("href", /template=status-update\.yml/);
 });
+
+for (const outcome of ["success", "failure"]) {
+  test(`reply form announces and focuses ${outcome} feedback without sending email`, async ({ page }) => {
+    await page.route("**/api/join", route => route.fulfill({
+      status: outcome === "success" ? 200 : 503,
+      contentType: "application/json",
+      body: JSON.stringify(outcome === "success" ? { ok: true, reference: "test-reference" } : { error: "Test service unavailable" })
+    }));
+    await page.goto("/join");
+    await page.getByLabel("Email address", { exact: true }).fill("visitor@example.invalid");
+    await page.getByLabel(/I would like a reply/).check();
+    await page.getByRole("button", { name: "Request a reply" }).click();
+    const feedback = page.locator("[data-form-status]");
+    await expect(feedback).toContainText(outcome === "success" ? "inbox delivery is not confirmed" : "Test service unavailable");
+    await expect(feedback).toBeFocused();
+    if (outcome === "failure") await expect(page.getByLabel("Email address", { exact: true })).toHaveValue("visitor@example.invalid");
+  });
+}
+
+test("reply feedback does not move focus away from another control", async ({ page }) => {
+  let finish;
+  const waitForRelease = new Promise(resolve => { finish = resolve; });
+  await page.route("**/api/join", async route => {
+    await waitForRelease;
+    await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "Test service unavailable" }) });
+  });
+  await page.goto("/join");
+  await page.getByLabel("Email address", { exact: true }).fill("visitor@example.invalid");
+  await page.getByLabel(/I would like a reply/).check();
+  await page.getByRole("button", { name: "Request a reply" }).click();
+  await page.getByLabel("Email address", { exact: true }).focus();
+  finish();
+  await expect(page.locator("[data-form-status]")).toContainText("Test service unavailable");
+  await expect(page.getByLabel("Email address", { exact: true })).toBeFocused();
+});
