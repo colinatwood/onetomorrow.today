@@ -6,7 +6,7 @@
     "Our direction",
     "We shouldn’t have to fear",
     "the future we’re creating.",
-    "AI is changing how we earn a living and get care. People, businesses and governments can decide together who benefits and who answers when things go wrong.",
+    "AI is changing our world. It is understandable to worry about our jobs, our independence and the future our children will inherit. Together, people, businesses and governments can shape a future where progress improves life and those making decisions are accountable.",
     "No signup. No donations. No personal details required.",
     "Why now?",
     "Before a new system sets your shifts or screens you for help, ask who can change the rules. It’s easier to build in a right to appeal before someone loses a paycheck.",
@@ -45,7 +45,11 @@
     "Independent civic proposal. No paid placement.",
     "What would you change?",
     "Who gains, who carries the risk, and who can change the decision?",
-    "We want progress to give us more time with the people we love, the freedom to choose how we live and a healthy planet to pass on."
+    "We want progress to give us more time with the people we love, the freedom to choose how we live and a healthy planet to pass on.",
+    "What can we do together?",
+    "What could progress make possible?",
+    "Imagine more time with loved ones, greater economic security, accessible healthcare and education, a healthier planet, and opportunities for future generations. Scientific discovery and responsible exploration could expand those opportunities.",
+    "These are possibilities, not promises. Reaching them requires public participation, evidence, fair access and accountability."
   ],
   "es": [
     "¿Por qué cambiar?",
@@ -53,7 +57,7 @@
     "Nuestro rumbo",
     "No deberíamos temer",
     "el futuro que creamos.",
-    "La IA cambia cómo nos ganamos la vida y recibimos atención. La ciudadanía, las empresas y los gobiernos podemos decidir juntos quién se beneficia y quién responde si algo falla.",
+    "La IA cambia nuestro mundo. Es comprensible preocuparse por el trabajo, la independencia y el futuro de nuestros hijos. Personas, empresas y gobiernos podemos mejorar la vida juntos y exigir responsabilidades a quienes deciden.",
     "Sin registro ni donaciones. No pedimos datos personales.",
     "¿Por qué ahora?",
     "Antes de que un sistema asigne turnos o evalúe solicitudes de ayuda, pregunta quién puede cambiar las reglas. Es más fácil garantizar una apelación antes de que alguien pierda su sueldo.",
@@ -92,7 +96,11 @@
     "Propuesta ciudadana independiente. Sin promoción pagada.",
     "¿Qué cambiarías?",
     "¿Quién gana, quién asume el riesgo y quién puede cambiar la decisión?",
-    "Queremos que el progreso nos dé más tiempo con quienes amamos, libertad para elegir cómo vivir y un planeta sano para las próximas generaciones."
+    "Queremos que el progreso nos dé más tiempo con quienes amamos, libertad para elegir cómo vivir y un planeta sano para las próximas generaciones.",
+    "¿Qué podemos hacer juntos?",
+    "¿Qué podría hacer posible el progreso?",
+    "Imaginemos más tiempo con seres queridos, seguridad económica, salud y educación accesibles, un planeta sano y oportunidades futuras. La ciencia y la exploración responsable podrían ampliar esas oportunidades.",
+    "Son posibilidades, no promesas. Requieren participación pública, pruebas, acceso justo y responsabilidad."
   ],
   "fr": [
     "Pourquoi changer ?",
@@ -100,7 +108,7 @@
     "Notre cap",
     "Nous ne devrions pas craindre",
     "l’avenir que nous créons.",
-    "L’IA transforme le travail et l’accès aux soins. Citoyens, entreprises et pouvoirs publics peuvent décider ensemble qui en bénéficie et qui répond des erreurs.",
+    "L’IA transforme notre monde. Les inquiétudes pour nos emplois, notre indépendance et l’avenir de nos enfants sont compréhensibles. Ensemble, citoyens, entreprises et pouvoirs publics peuvent améliorer la vie et demander des comptes aux décideurs.",
     "Sans inscription, don ni données personnelles à fournir.",
     "Pourquoi maintenant ?",
     "Avant qu’un système fixe vos horaires ou examine votre demande d’aide, demandez qui peut modifier les règles. Mieux vaut prévoir un recours avant que quelqu’un perde son salaire.",
@@ -139,7 +147,11 @@
     "Proposition citoyenne indépendante. Aucune promotion payante.",
     "Que changeriez-vous ?",
     "Qui gagne, qui assume le risque et qui peut modifier la décision ?",
-    "Nous voulons que le progrès nous donne plus de temps avec nos proches, la liberté de choisir notre vie et une planète saine à transmettre."
+    "Nous voulons que le progrès nous donne plus de temps avec nos proches, la liberté de choisir notre vie et une planète saine à transmettre.",
+    "Que pouvons-nous faire ensemble ?",
+    "Que pourrait rendre possible le progrès ?",
+    "Imaginons plus de temps avec nos proches, la sécurité économique, des soins et une éducation accessibles, une planète saine et des perspectives pour les générations futures. La science et l’exploration responsable pourraient élargir ces possibilités.",
+    "Ce sont des possibilités, pas des promesses. Il faut une participation publique, des preuves, un accès équitable et des responsabilités."
   ],
   "pt": [
     "Por que mudar?",
@@ -147,7 +159,7 @@
     "Nosso rumo",
     "Não deveríamos temer",
     "o futuro que criamos.",
-    "A IA muda como ganhamos a vida e recebemos cuidados. Pessoas, empresas e governos podem decidir juntos quem se beneficia e quem responde pelos erros.",
+    "A IA muda nosso mundo. É compreensível se preocupar com empregos, independência e o futuro dos filhos. Pessoas, empresas e governos podem melhorar a vida juntos e cobrar responsabilidade de quem decide.",
     "Sem cadastro ou doações. Não pedimos dados pessoais.",
     "Por que agora?",
     "Antes que um sistema defina seus turnos ou avalie seu pedido de ajuda, pergunte quem pode mudar as regras. É mais fácil garantir recurso antes que alguém perca o salário.",
@@ -186,7 +198,11 @@
     "Proposta cidadã independente. Sem promoção paga.",
     "O que você mudaria?",
     "Quem ganha, quem assume o risco e quem pode mudar a decisão?",
-    "Queremos que o progresso nos dê mais tempo com quem amamos, liberdade de escolher como viver e um planeta saudável para as próximas gerações."
+    "Queremos que o progresso nos dê mais tempo com quem amamos, liberdade de escolher como viver e um planeta saudável para as próximas gerações.",
+    "O que podemos fazer juntos?",
+    "O que o progresso pode tornar possível?",
+    "Imagine mais tempo com quem amamos, segurança econômica, saúde e educação acessíveis, um planeta saudável e oportunidades futuras. A ciência e a exploração responsável podem ampliar essas oportunidades.",
+    "São possibilidades, não promessas. Exigem participação pública, evidências, acesso justo e responsabilidade."
   ],
   "de": [
     "Warum ändern?",
@@ -194,7 +210,7 @@
     "Unser Ziel",
     "Wir sollten keine Angst vor der Zukunft haben,",
     "die wir gestalten.",
-    "KI verändert Arbeit und Versorgung. Menschen, Unternehmen und Staat können gemeinsam entscheiden, wer profitiert und wer bei Fehlern Verantwortung trägt.",
+    "KI verändert unsere Welt. Sorgen um Arbeit, Unabhängigkeit und die Zukunft unserer Kinder sind verständlich. Menschen, Unternehmen und Regierungen können gemeinsam das Leben verbessern und Verantwortliche zur Rechenschaft ziehen.",
     "Keine Anmeldung, Spenden oder persönlichen Angaben nötig.",
     "Warum jetzt?",
     "Bevor ein System Schichten einteilt oder Anträge prüft, fragen Sie, wer die Regeln ändern kann. Ein Einspruchsrecht lässt sich leichter sichern, bevor jemand seinen Lohn verliert.",
@@ -233,7 +249,11 @@
     "Unabhängiger Bürgervorschlag. Keine bezahlte Werbung.",
     "Was würden Sie ändern?",
     "Wer profitiert, wer trägt das Risiko und wer kann die Entscheidung ändern?",
-    "Fortschritt soll uns mehr Zeit für unsere Lieben und die Freiheit zur eigenen Lebensgestaltung geben und den nächsten Generationen einen gesunden Planeten hinterlassen."
+    "Fortschritt soll uns mehr Zeit für unsere Lieben und die Freiheit zur eigenen Lebensgestaltung geben und den nächsten Generationen einen gesunden Planeten hinterlassen.",
+    "Was können wir gemeinsam tun?",
+    "Was könnte Fortschritt ermöglichen?",
+    "Mehr Zeit für unsere Lieben, wirtschaftliche Sicherheit, zugängliche Gesundheitsversorgung und Bildung, einen gesunden Planeten und Chancen für kommende Generationen. Wissenschaft und verantwortliche Erkundung könnten diese Chancen erweitern.",
+    "Das sind Möglichkeiten, keine Versprechen. Dafür brauchen wir öffentliche Beteiligung, Belege, gerechten Zugang und Rechenschaft."
   ],
   "zh-CN": [
     "为何改变？",
@@ -241,7 +261,7 @@
     "我们的方向",
     "我们不该害怕",
     "自己正在创造的未来。",
-    "人工智能正在改变我们的生计和获得照护的方式。公众、企业和政府可以共同决定谁受益、出了问题谁负责。",
+    "人工智能正在改变世界。担心工作、独立生活和孩子们的未来是可以理解的。公众、企业和政府可以共同改善生活，并要求决策者负责。",
     "无需注册、捐款或提供个人信息。",
     "为什么是现在？",
     "在系统开始排班或审核救助申请前，先问谁能修改规则。趁还没人因此失去工资，先建立申诉机制更容易。",
@@ -280,7 +300,11 @@
     "独立公民倡议。无付费推广。",
     "你想改变什么？",
     "谁受益，谁承担风险，谁能改变决定？",
-    "我们希望进步能让我们有更多时间陪伴家人，有选择生活方式的自由，并给后代留下健康的地球。"
+    "我们希望进步能让我们有更多时间陪伴家人，有选择生活方式的自由，并给后代留下健康的地球。",
+    "我们能一起做什么？",
+    "进步能带来什么？",
+    "想象有更多时间陪伴亲人，有经济保障，能够获得医疗和教育，地球更健康，后代拥有更多机会。科学发现和负责任的探索还可能扩大这些机会。",
+    "这些是可能性，不是承诺。实现它们需要公众参与、证据、公平的机会和问责。"
   ],
   "ar": [
     "لماذا التغيير؟",
@@ -288,7 +312,7 @@
     "وجهتنا",
     "لا ينبغي أن نخاف",
     "من المستقبل الذي نصنعه.",
-    "يغيّر الذكاء الاصطناعي سبل عيشنا وحصولنا على الرعاية. يمكن للناس والشركات والحكومات أن يقرروا معًا من يستفيد ومن يتحمل مسؤولية الأخطاء.",
+    "يغيّر الذكاء الاصطناعي عالمنا. من الطبيعي القلق على وظائفنا واستقلالنا ومستقبل أطفالنا. يمكن للناس والشركات والحكومات معًا تحسين الحياة ومساءلة أصحاب القرار.",
     "لا تسجيل ولا تبرعات ولا حاجة لبيانات شخصية.",
     "لماذا الآن؟",
     "قبل أن يحدد نظام مواعيد عملك أو يقيّم طلبك للمساعدة، اسأل من يملك تعديل القواعد. من الأسهل ضمان حق الاعتراض قبل أن يخسر أحد أجره.",
@@ -327,7 +351,11 @@
     "مبادرة مدنية مستقلة دون ترويج مدفوع.",
     "ماذا ستغيّر؟",
     "من يستفيد ومن يتحمل المخاطر ومن يستطيع تغيير القرار؟",
-    "نريد أن يمنحنا التقدم وقتًا أطول مع أحبائنا وحرية اختيار أسلوب حياتنا وكوكبًا سليمًا نورثه للأجيال القادمة."
+    "نريد أن يمنحنا التقدم وقتًا أطول مع أحبائنا وحرية اختيار أسلوب حياتنا وكوكبًا سليمًا نورثه للأجيال القادمة.",
+    "ماذا يمكننا أن نفعل معًا؟",
+    "ما الذي قد يتيحه التقدم؟",
+    "تخيل وقتًا أطول مع أحبائنا وأمانًا اقتصاديًا ورعاية صحية وتعليمًا متاحين وكوكبًا سليمًا وفرصًا للأجيال القادمة. قد توسع الاكتشافات العلمية والاستكشاف المسؤول هذه الفرص.",
+    "هذه إمكانات وليست وعودًا. يتطلب تحقيقها مشاركة عامة وأدلة وفرصًا عادلة ومساءلة."
   ],
   "hi": [
     "बदलाव क्यों?",
@@ -335,7 +363,7 @@
     "हमारी दिशा",
     "हमें उस भविष्य से डरना नहीं चाहिए",
     "जिसे हम बना रहे हैं।",
-    "एआई हमारी रोज़ी और देखभाल पाने के तरीके बदल रहा है। लोग, व्यवसाय और सरकारें मिलकर तय कर सकते हैं कि किसे लाभ मिले और गलती की जवाबदेही किसकी हो।",
+    "एआई हमारी दुनिया बदल रहा है। नौकरियों, स्वतंत्रता और बच्चों के भविष्य की चिंता समझ में आती है। लोग, व्यवसाय और सरकारें मिलकर जीवन बेहतर बना सकते हैं और निर्णय लेने वालों से जवाबदेही मांग सकते हैं।",
     "पंजीकरण, दान या निजी जानकारी की ज़रूरत नहीं।",
     "अभी क्यों?",
     "कोई प्रणाली आपकी पाली तय करे या मदद की अर्ज़ी जाँचे, उससे पहले पूछें कि नियम कौन बदल सकता है। वेतन खोने से पहले अपील का अधिकार तय करना आसान है।",
@@ -374,7 +402,11 @@
     "स्वतंत्र नागरिक प्रस्ताव। कोई सशुल्क प्रचार नहीं।",
     "आप क्या बदलेंगे?",
     "लाभ किसे है, जोखिम कौन उठाता है और फ़ैसला कौन बदल सकता है?",
-    "हम चाहते हैं कि तरक्की से अपनों के साथ ज़्यादा समय मिले, जीवन चुनने की आज़ादी हो और हम अगली पीढ़ियों के लिए स्वस्थ धरती छोड़ें।"
+    "हम चाहते हैं कि तरक्की से अपनों के साथ ज़्यादा समय मिले, जीवन चुनने की आज़ादी हो और हम अगली पीढ़ियों के लिए स्वस्थ धरती छोड़ें।",
+    "हम मिलकर क्या कर सकते हैं?",
+    "तरक्की से क्या संभव हो सकता है?",
+    "सोचिए, अपनों के साथ अधिक समय, आर्थिक सुरक्षा, सुलभ स्वास्थ्य सेवा और शिक्षा, स्वस्थ धरती और आने वाली पीढ़ियों के लिए अवसर। वैज्ञानिक खोज और जिम्मेदार अन्वेषण इन्हें बढ़ा सकते हैं।",
+    "ये संभावनाएं हैं, वादे नहीं। इनके लिए जनभागीदारी, प्रमाण, समान पहुंच और जवाबदेही जरूरी है।"
   ],
   "sw": [
     "Kwa nini tubadilike?",
@@ -382,7 +414,7 @@
     "Mwelekeo wetu",
     "Hatupaswi kuogopa",
     "mustakabali tunaoujenga.",
-    "Akili bandia inabadilisha riziki na upatikanaji wa huduma za afya. Watu, biashara na serikali wanaweza kuamua pamoja nani afaidi na nani awajibike mambo yanapoharibika.",
+    "Akili bandia inabadilisha dunia yetu. Ni kawaida kuwa na wasiwasi kuhusu kazi, uhuru na maisha ya watoto wetu. Watu, biashara na serikali wanaweza kujenga maisha bora pamoja na kuwawajibisha wanaofanya maamuzi.",
     "Hakuna usajili, michango wala taarifa binafsi zinazohitajika.",
     "Kwa nini sasa?",
     "Kabla mfumo haujapanga zamu au kuchunguza ombi lako la msaada, uliza nani anaweza kubadili kanuni. Ni rahisi kuhakikisha haki ya kukata rufaa kabla mtu hajapoteza mshahara.",
@@ -421,7 +453,11 @@
     "Pendekezo huru la raia. Hakuna matangazo ya kulipia.",
     "Ungebadili nini?",
     "Nani anafaidi, nani anabeba hatari na nani anaweza kubadili uamuzi?",
-    "Tunataka maendeleo yatupe muda zaidi na wapendwa wetu, uhuru wa kuchagua jinsi ya kuishi na sayari yenye afya kwa vizazi vijavyo."
+    "Tunataka maendeleo yatupe muda zaidi na wapendwa wetu, uhuru wa kuchagua jinsi ya kuishi na sayari yenye afya kwa vizazi vijavyo.",
+    "Tunaweza kufanya nini pamoja?",
+    "Maendeleo yanaweza kuwezesha nini?",
+    "Fikiria muda zaidi na wapendwa, usalama wa kiuchumi, huduma za afya na elimu zinazopatikana, sayari yenye afya na fursa kwa vizazi vijavyo. Sayansi na uchunguzi wa kuwajibika vinaweza kupanua fursa hizo.",
+    "Haya ni mambo yanayowezekana, si ahadi. Yanahitaji ushiriki wa umma, ushahidi, fursa sawa na uwajibikaji."
   ]
 };
   const translations = {
