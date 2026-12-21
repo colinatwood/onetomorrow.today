@@ -6,7 +6,7 @@ OneTomorrow is a public civic proposal. You do not need technical experience to 
 
 | What you want to do | Where to begin |
 | --- | --- |
-| Offer your time or share personal details privately | Use the [join form](https://onetomorrow.today/join) |
+| Explore ways to participate without signing up | See [what we can do](https://onetomorrow.today/start-here) |
 | Propose a practical step | Open a [guided proposal](https://github.com/colinatwood/onetomorrow.today/issues/new?template=proposal.yml) |
 | Correct a claim or source | Open a [correction report](https://github.com/colinatwood/onetomorrow.today/issues/new?template=correction.yml) |
 | Report an accessibility barrier | Open an [accessibility report](https://github.com/colinatwood/onetomorrow.today/issues/new?template=accessibility.yml) |
@@ -23,7 +23,7 @@ The [governance policy](https://onetomorrow.today/governance) explains how evide
 
 ## Proposing a Today pilot location
 
-Use the [pilot selection procedure](docs/TODAY_PILOT_SELECTION.md) to prepare a candidate record, then submit a guided proposal. Obtain permission before naming a potential partner. Share personal contact information only through the private join form. Proposing a location does not commit it to a trial.
+Use the [pilot selection procedure](docs/TODAY_PILOT_SELECTION.md) to prepare a candidate record, then submit a guided proposal. Obtain permission before naming a potential partner. Do not include personal contact information in public issues. Proposing a location does not commit it to a trial.
 
 ## Sending a code or content change
 

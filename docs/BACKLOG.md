@@ -1,3 +1,7 @@
+# Historical backlog note
+
+Items concerning the join form or POST /api/join describe the earlier design; the current draft retires that endpoint without reading submissions. Reassess these items before acting.
+
 # OneTomorrow delivery backlog
 
 ## Completed in this change
