@@ -6,7 +6,9 @@ const path = require("path");
 const ORIGIN = process.env.SITE_ORIGIN || "https://onetomorrow.today";
 const ROOT = path.join(__dirname, "..");
 const pages = {
-  "/": /Start here/i,
+  "/": /shouldn’t have to fear/i,
+  "/start-here": /Start with one decision/i,
+  "/direction": /What should progress feel like/i,
   "/today": /Global economic shift in the age of AGI/i,
   "/tomorrow": /Entity consideration/i,
   "/future": /Ark creation/i,
@@ -16,7 +18,7 @@ const pages = {
   "/why": /transparent by design/i,
   "/plan": /First 90 days/i,
   "/learn": /cognitive sovereignty/i,
-  "/join": /Where the form goes/i,
+  "/join": /Take part without signing up/i,
   "/news": /editorial/i,
   "/privacy": /privacy/i,
   "/terms": /terms/i,
@@ -28,6 +30,7 @@ async function check(path) {
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
   if (!response.headers.get("content-security-policy")) throw new Error(`${path}: missing Content-Security-Policy`);
   const html = await response.text();
+  if (!html.includes("site-header mast") || /<a[^>]*href="\/join"/i.test(html) || (path === "/join" && /<form\b/i.test(html))) throw new Error(path + ": unexpected navigation or signup");
   if (!/<main\b[^>]*id="main"/.test(html)) throw new Error(`${path}: main landmark missing`);
   if (!/<link rel="canonical"/.test(html)) throw new Error(`${path}: canonical URL missing`);
   if (!pages[path].test(html)) throw new Error(`${path}: expected page content missing`);
@@ -37,12 +40,18 @@ async function checkRevision() {
   if (process.env.VERIFY_CONTENT !== "1") return;
   // Cloudflare may rewrite HTML to inject challenge and email-protection code,
   // so compare an unmodified static asset to confirm the new revision landed.
-  const response = await fetch(`${ORIGIN}/script.js`);
-  if (!response.ok) throw new Error(`/script.js: HTTP ${response.status}`);
-  const expected = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
-  if (await response.text() !== expected) throw new Error("production does not match the checked-out revision yet");
+  for(const asset of ["script.js","assets/together-v1.css","assets/resources-v1.css","assets/together-card.png","assets/conversation-kit.txt"]){
+  const response = await fetch(`${ORIGIN}/${asset}`);
+  if (!response.ok) throw new Error(`${asset}: HTTP ${response.status}`);
+  const expected = fs.readFileSync(path.join(ROOT, asset));
+  if (!expected.equals(Buffer.from(await response.arrayBuffer()))) throw new Error(asset + ": revision mismatch");
+  }
 }
 
+for (const file of fs.readdirSync(ROOT).filter(f => f.endsWith(".html") && !["404.html","index.html"].includes(f))){
+  const route = "/" + file.slice(0,-5);
+  pages[route] ||= /<h1[ >]/;
+}
 const paths = Object.keys(pages);
 
 Promise.all([...paths.map(check), checkRevision()])

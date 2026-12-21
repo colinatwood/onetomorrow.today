@@ -559,7 +559,7 @@
       "status": "active",
       "label": "Shared plan",
       "title": "How to participate",
-      "summary": "Choose a branch, describe what you can help build, and contact OneTomorrow.",
+      "summary": "Choose a role and a question to bring to a decision-maker.",
       "keywords": [
         "join",
         "volunteer",
@@ -569,8 +569,8 @@
         "action",
         "community"
       ],
-      "href": "/join",
-      "linkText": "Join the work →"
+      "href": "/start-here",
+      "linkText": "Take action →"
     },
     {
       "id": "shared-29",
