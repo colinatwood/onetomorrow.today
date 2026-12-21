@@ -1,0 +1,14 @@
+/* Keep diagram and table contrast while carrying the sunrise palette into the reference library. */
+body.space-page:not(.high-contrast)::before{background:#103c37}
+.site-header.mast{position:static;background:#faf7ed;color:#103c37;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding-block:1rem}
+.mast .brand{font-weight:700;letter-spacing:-.05em;font-size:1.25rem;gap:.45em}
+.mast .brand svg{width:2em}
+.mast .site-nav{display:flex;flex-wrap:wrap;gap:1rem;max-width:100%;overflow:visible;white-space:normal}
+.mast .site-nav a,.mast .brand,.mast .share-button{color:#103c37;background:transparent;white-space:normal;border-color:currentColor;outline-color:currentColor}
+.mast a:hover,.mast button:hover{text-decoration:underline;color:#993516}
+.mast :focus-visible{outline:3px solid #993516;outline-offset:3px}
+body.high-contrast .mast{background:white;color:black}
+body.high-contrast .mast :is(a,button){color:black;background:white}
+@media(max-width:850px){.mast .site-nav{width:100%;order:3;justify-content:flex-start;gap:.45rem}.mast.site-header{padding:1rem}}
+.mast .site-nav a:is(:hover,.is-hovered),.mast .share-button:is(:hover,.is-hovered){color:#103c37;background:#ffce80}
+.mast .brand svg{flex:none}
