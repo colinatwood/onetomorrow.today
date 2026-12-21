@@ -275,7 +275,7 @@
   function sharePage(){
     const title = document.title.replace(/\s+\|\s+/g, " - ");
     const url = getShareUrl();
-    const text = "OneTomorrow: public integrity for freedom, transparency, equality, and innovation.";
+    const text = document.querySelector("meta[name=description]")?.content || title;
     if(navigator.share) {
       return navigator.share({ title, text, url }).then(() => "share_shared").catch(error => {
         if(error && error.name === "AbortError") return Promise.resolve();
