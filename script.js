@@ -354,52 +354,6 @@
     if(status) status.textContent = message;
   }
 
-  function initJoinForm(){
-    const form = document.querySelector("[data-join-form]");
-    if(!form) return;
-    const status = form.querySelector("[data-form-status]");
-    const submit = form.querySelector('button[type="submit"]');
-
-    // Without JavaScript, the same endpoint returns an HTML result page.
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      if(!form.reportValidity()) return;
-
-      const payload = {
-        email: cleanFormValue(form, "email"),
-        contactConsent: form.elements.contactConsent && form.elements.contactConsent.checked ? "yes" : "",
-        website: cleanFormValue(form, "website")
-      };
-
-      if(submit) submit.disabled = true;
-      setStatus(status, "Sending\u2026");
-
-      fetch(form.action, {
-        method: "POST",
-        headers: { "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify(payload)
-      }).then(response => {
-        return response.json().catch(() => ({})).then(body => ({ ok: response.ok, body }));
-      }).then(result => {
-        if(result.ok && result.body.ok) {
-          form.reset();
-          setStatus(status, "The email provider accepted your reply request for delivery; inbox delivery is not confirmed. Reference: " + (result.body.reference || "provided by email") + ". A reply is not guaranteed.");
-        } else if(result.body && result.body.error) {
-          setStatus(status, result.body.error);
-        } else {
-          setStatus(status, "We could not send that. Please email join@onetomorrow.today if you wish.");
-        }
-      }).catch(() => {
-        setStatus(status, "We could not send that. Please email join@onetomorrow.today if you wish.");
-      }).then(() => {
-        if(submit) submit.disabled = false;
-        if(status && (document.activeElement === document.body || document.activeElement === submit)) status.focus();
-      });
-    });
-
-
-  }
-
   function initTopicLookup(){
     const input = document.querySelector("[data-topic-search]");
     if(!input) return;
@@ -527,7 +481,6 @@
   });
 
   initShareButton();
-  initJoinForm();
   initTopicLookup();
 
   document.querySelectorAll(".toggle").forEach(button => {

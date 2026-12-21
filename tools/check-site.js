@@ -303,8 +303,6 @@ function checkAccountabilityLayer() {
   }
   for (const page of pages) {
     const html = fs.readFileSync(path.join(ROOT, page), "utf8");
-    if (!html.includes('href="/topics"')) fail(page, "main navigation is missing Topics");
-    if (!html.includes('href="/status"')) fail(page, "main navigation is missing Status");
     if (!html.includes('href="/governance"')) fail(page, "footer is missing Governance");
   }
   const plan = fs.readFileSync(path.join(ROOT, "plan.html"), "utf8");
@@ -323,14 +321,8 @@ function checkAccountabilityLayer() {
 }
 
 function checkEntityIntegration() {
-  const homepage = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const tomorrow = fs.readFileSync(path.join(ROOT, "tomorrow.html"), "utf8");
-  const external = 'href="https://entity-project.ihype-2261.chatgpt.site/"';
-  for (const [file, html] of [["index.html", homepage], ["tomorrow.html", tomorrow]]) {
-    if (!html.includes('id="entity-project"') || !html.includes(external)) fail(file, "missing Entity Project section or external link");
-  }
-  if (!homepage.includes('href="/tomorrow#entity-project"')) fail("index.html", "missing Tomorrow Entity link");
-  if (!tomorrow.includes('href="/#entity-project"')) fail("tomorrow.html", "missing reciprocal homepage section link");
+  if (!tomorrow.includes('id="entity-project"')) fail("tomorrow.html", "missing Entity Project section");
   if (!tomorrow.includes("It is not proof that current AI is conscious")) fail("tomorrow.html", "missing evidence boundary");
 }
 

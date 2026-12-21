@@ -1,3 +1,7 @@
+# Historical handoff — superseded
+
+This document describes the earlier reply-form version. The current draft retires the form and endpoint. Do not use this historical handoff as current deployment instructions.
+
 # OneTomorrow website review and deployment handoff
 
 Draft prepared December 18, 2026. The supplied source archive identifies base commit `7277fc76135149c9e477f692638a5ccdabefa807`. The remote branch and actual hosting configuration have not been verified. The complete cumulative review ZIP and patch are alternatives for reviewing the same work; the patch is relative to the supplied archive, not to any later remote changes.

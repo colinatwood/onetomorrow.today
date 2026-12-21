@@ -1,12 +1,13 @@
 # OneTomorrow Website
 
-A static site for the OneTomorrow civic movement.
+A static site for the OneTomorrow civic movement. The primary pathway is Why change, What we can do, and Where we’re going. This version has no sign-up or reply form; the former join endpoint returns 410 without reading submissions. Existing emails, provider logs and backups require separate handling.
 
 ## Pages
 
 | Path | File | Purpose |
 | --- | --- | --- |
-| `/` | `index.html` | Landing page and charter overview |
+| `/` | `index.html` | Why change: the public case |
+| `/direction` | `direction.html` | Shared direction and adaptive planning |
 | `/start-here` | `start-here.html` | Learn, find decision makers, and choose a first step |
 | `/decision-guide` | `decision-guide.html` | Compare a decision and its effects |
 | `/shared-benefits` | `shared-benefits.html` | Proposed AI accountability and shared benefits |
@@ -21,7 +22,7 @@ A static site for the OneTomorrow civic movement.
 | `/why` | `why.html` | The case for renewal |
 | `/plan` | `plan.html` | The charter and implementation timetable |
 | `/learn` | `learn.html` | Cognitive sovereignty roadmap |
-| `/join` | `join.html` | Join form |
+| `/join` | `join.html` | Participation without a sign-up form |
 | `/news` | `news.html` | Source-linked news highlights |
 | `/privacy` | `privacy.html` | Privacy notice |
 | `/terms` | `terms.html` | Terms of use |
@@ -128,40 +129,15 @@ anything that should not ship reaches the output, and CI runs it on every pull
 request. Until the dashboard settings change, deployments continue to serve the
 repository root exactly as they do now.
 
-### Environment variables
+### Retired reply endpoint
 
-The join form posts to `functions/api/join.js`, a Cloudflare Pages Function.
-Set these under **Workers & Pages → onetomorrow → Settings → Variables**:
-
-| Variable | Required | Notes |
-| --- | --- | --- |
-| `RESEND_API_KEY` | yes | Resend API key. Store as a **secret**, not plaintext. |
-| `JOIN_FROM` | yes | Verified sender, e.g. `OneTomorrow <no-reply@onetomorrow.today>` |
-| `JOIN_TO` | no | Managed project inbox. Defaults to `join@onetomorrow.today`; do not point this at a personal mailbox for production. |
-
-Until `RESEND_API_KEY` and `JOIN_FROM` are set the endpoint returns a clear
-"not configured yet" message and the form tells people to email directly, so
-the page degrades honestly rather than failing silently.
-
-The form works without JavaScript: it posts natively and the function displays
-an HTML success or error response. With JavaScript it posts JSON and reports inline.
-Both paths return a non-secret reference number visitors can quote in follow-up.
-If delivery fails, the page suggests contacting the project by email; it does
-not copy an address to the clipboard or open an email automatically.
-
-The reply form asks for email and explicit reply consent only. A reply request
-is not newsletter consent. Weekly updates and subscription management are not
-implemented. The function rejects unexpected fields, cross-origin requests,
-oversized or malformed submissions, uses a honeypot and bounds the mail-provider
-request to ten seconds. Logs include delivery outcomes and a reference, not the
-email address. Review actual provider and hosting logs separately.
-
+The former `/api/join` endpoint returns HTTP 410 without reading submissions. No email provider is needed for the website. Verify the actual deployed routes and separately account for old submissions, provider logs and backups. Existing credentials should be reviewed and revoked through the provider only after confirming they are not required elsewhere.
 
 ## Public contribution workflow
 
 Guided GitHub forms accept practical proposals, corrections, accessibility
 barriers, and evidence for status changes. The public governance page links to
-each form, while private or personal messages stay in the join route. See
+each form. GitHub issues are public; do not post private or personal information. See
 `CONTRIBUTING.md` for the nontechnical entry points and pull request checklist.
 
 ## Topic registry and search visibility
@@ -273,13 +249,6 @@ NASA sources:
 
 ## Before launch
 
-1. Set `RESEND_API_KEY` and `JOIN_FROM` in Cloudflare and send a test signup.
-2. Have a Maine-licensed lawyer review `/privacy` and `/terms`. They state
-   that OneTomorrow is an unincorporated project run by one individual, that
-   Maine law governs, that join requests are deleted within one month, and
-   that submissions pass through Cloudflare, Resend, AWS and Google. Verify these statements against the actual production configuration,
-   provider policies and operational practices; do not assume they are true.
-3. Review final public language with trusted people from different ages,
-   cultures, and regions.
-4. Add verified translations for any language you plan to promote, and extend
-   coverage beyond the navigation before promoting it as a translated site.
+1. Verify hosting, deployed routes, historical records, retention and deletion processes; correct the privacy notice using evidence.
+2. Test keyboard, screen-reader, zoom, mobile and translation behavior with affected users; browser/axe checks have not been completed in this environment.
+3. Review the three-page message with people affected by AI change, including critics, and adapt it based on their feedback.

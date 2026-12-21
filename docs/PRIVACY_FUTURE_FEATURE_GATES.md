@@ -1,8 +1,22 @@
+# Superseded proposal — no sign-up or statistics
+
+The owner chose a no-sign-up, no-mailing-list and no-country-collection approach on December 21, 2026. The material below is historical and does not authorize these features.
+
 # Privacy: gates for future updates and statistics
 
 Working design, December 18, 2026. Neither newsletters nor site-level aggregate analytics are enabled in this draft.
 
+## Required architecture before launch
+
+- Separate the public website, subscription-management boundary, mailing provider and campaign authoring. Store only the email address and minimum operational consent/unsubscribe/suppression records required to run the service. Keep country optional, supplied by the visitor, and aggregate it without linking it to the email; do not derive country from IP or store individual location events. No country statistics until deletion and small-cell disclosure tradeoffs are resolved.
+- Choose a provider only after verifying in its documentation and configuration that it can restrict list viewing/export, credentials, administrator roles, service integrations, audit logs, retention, subcontractors and deletion. A campaign-trigger credential must not allow listing or exporting contacts if the provider actually supports that restriction. If it does not, do not claim send-only access; select a different verified design or leave the feature disabled.
+- Treat campaign authors and administrators as high-risk roles: use hardware security keys and least privilege, separate authoring and approval where feasible, log and review privileged actions, limit exports and rotate/revoke credentials. Ensure logs exclude email addresses and tokens wherever feasible. Send individually or use verified provider recipient isolation; test that no recipient can see others.
+- Encrypt in transit and at rest and restrict secrets; these controls reduce risk, not a guarantee against exposure. A sender or provider must process addresses, and provider compromise, privileged abuse, compromised credentials or malicious campaign content can expose them. Document these limits and a breach response with verified contacts and procedures.
+- Do not sell addresses, share for advertising, use recipient lists for unrelated purposes, or authorize outside influence. Disclose essential delivery processors and any legally required disclosures accurately. Provide a public updates page or RSS route that requires no email address, subject to actual implementation.
+
 ## Optional weekly updates
+
+- At sign-up, encourage visitors to use a “Hide My Email” or similar email-alias service for an extra layer of privacy. An alias still allows the provider to contact the subscriber and is not a guarantee of anonymity or security.
 
 - Require a separate affirmative opt-in for updates; a reply request is not consent. No unchecked-by-default box may be implied consent. Explain frequency, purpose, provider and retention before sign-up.
 - Send no more than one recurring update in any seven-day window. Provide an accessible, working unsubscribe link in every message; honor the request immediately and propagate it to the sending provider before the next send. Record the minimum suppression information necessary to prevent re-subscription from an old list; disclose what remains and how it is deleted when safe to do so.
