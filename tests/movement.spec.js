@@ -107,8 +107,8 @@ test('representative draft keeps entered information on the page',async ({page})
   await page.selectOption('#finderCountry','ca');
   await page.selectOption('#finderLevel','national');
   await expect(page.locator('#finderAdvice')).toContainText('1 starting point shown');
-  await expect(page.getByRole('link',{name:/Canada — House/})).toBeVisible();
-  await expect(page.getByRole('link',{name:/United Kingdom — Find/})).toBeHidden();
+  await expect(page.getByRole('link',{name:'Canada — House of Commons member search',exact:true})).toBeVisible();
+  await expect(page.locator('#directoryList a[href="https://www.gov.uk/find-local-council"]')).toBeHidden();
   await page.fill('#composerPlace','Private Example Town');
   await page.fill('#composerRecipient','office@example.gov');
   await page.fill('#composerSubject','A question');
