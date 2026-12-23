@@ -1,6 +1,6 @@
 # Accessibility and language verification plan
 
-Draft, December 18, 2026. This is a plan, not a compliance finding. The available environment has a Chromium launcher but its browser executable is missing, and the Playwright package is not installed. Browser and assistive-technology checks remain unperformed.
+Draft, updated December 21, 2026. This is a plan, not a compliance finding. Automated checks and mocked control tests do not replace tests in an operating browser. Browser and assistive-technology checks for the current cumulative draft remain unperformed.
 
 ## Prepare
 
@@ -15,6 +15,7 @@ Use the exact candidate commit and a representative built deployment. Record bro
 5. Test with JavaScript and browser storage disabled, reduced-motion preferences on and off, and temporary network failures. Verify forms return usable and truthful feedback without JavaScript.
 6. Change through each interface language on representative pages, including Arabic: check translated coverage, declared language/direction, accessible names, fallback text and restored preferences. Body content remains English. Have fluent reviewers assess translations.
 7. Test with affected users, including people using assistive technologies. Make findings, severity, responsible party, target review date, unresolved risks and corrections visible without publishing personal details.
+8. On the representative finder, test that review privacy and status descriptions are announced, unavailable features provide understandable feedback, missing send fields receive focus, and controls remain usable after a failed request. With JavaScript disabled, confirm controls do not appear operable and downloadable templates remain available. Do not use real visitor data or contact an actual office when testing.
 
 ## Future full-page translation
 

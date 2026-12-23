@@ -1,6 +1,6 @@
 # OneTomorrow Website
 
-A static site for the OneTomorrow civic movement. The primary pathway is Why change, What we can do, and Where we’re going. This version has no sign-up or reply form; the former join endpoint returns 410 without reading submissions. Existing emails, provider logs and backups require separate handling.
+A static site for the OneTomorrow civic movement. The primary pathway is Why change, What we can do, and Where we’re going. This version has no membership sign-up or mailing list; the former join endpoint returns 410 without reading submissions. The optional direct sender is disabled until configured and processes message data when used. Existing emails, provider logs and backups require separate handling.
 
 ## Pages
 
@@ -24,6 +24,7 @@ A static site for the OneTomorrow civic movement. The primary pathway is Why cha
 | `/learn` | `learn.html` | Cognitive sovereignty roadmap |
 | `/join` | `join.html` | Participation without a sign-up form |
 | `/news` | `news.html` | Source-linked news highlights |
+| `/transparency` | `transparency.html` | Purpose, privacy, safety and accountability commitments |
 | `/privacy` | `privacy.html` | Privacy notice |
 | `/terms` | `terms.html` | Terms of use |
 | `/accessibility` | `accessibility.html` | Accessibility statement |
@@ -32,28 +33,9 @@ Removed pages redirect via `_redirects` so existing inbound links do not strand
 visitors. Internal links are root-relative and extensionless (`/why`, not
 `why.html`) so no navigation takes a redirect hop.
 
-## Three-horizon architecture
+## One project, five planning horizons
 
-OneTomorrow is one shared project with three connected planning horizons:
-
-- **Today** owns the economic and institutional transition into the age of AGI.
-- **Tomorrow / Entity** owns artificial agency, cybernetics, biotechnology,
-  neural and wearable interfaces, augmentation, and voluntary human–AI
-  symbiosis.
-- **Future / Ark** owns spacecraft, mission architecture, habitats, protection,
-  closed-loop life support, crew health requirements, and exploration.
-
-The horizons help organize related work within the same project. Their proposals
-remain open to review, and speculative concepts are not established capabilities.
-
-### Today economic transition
-
-`today.html` explains the proposed transition from existing national economic
-systems toward sustainable services, transparent institutions, and cooperation
-across borders. The [architecture and prioritized delivery backlog](docs/TODAY_ECONOMIC_TRANSITION.md)
-define funding, rights, physical capacity, environmental measures, adoption
-gates, and failure recovery. Pilot partners, funding, and operating services
-remain work to establish; the page distinguishes proposals from delivered results.
+The immediate, near, mid, far and long-term horizons form a single adaptable plan. Immediate work prioritizes a clear public message, privacy, accessibility, accountable governance and a voluntary path to local action. Later work depends on evidence, affected stakeholders and accountable institutions; research is not a demonstrated capability. See [the roadmap](docs/MASTER_ROADMAP.md) and [prioritized backlog](docs/BACKLOG.md).
 
 ## Domain
 
@@ -87,16 +69,11 @@ npm run test:a11y
 
 ## Deployment
 
-The site deploys to Cloudflare Pages through the GitHub integration — pushes to
-`main` publish automatically. The intended production configuration runs
-`npm run build` and serves `dist/`.
+The intended deployment uses Cloudflare Pages and its GitHub integration. Verify the actual production branch, build settings and deployment behavior in the account. The intended configuration runs `npm run build` and serves `dist/`. See [the review and release handoff](docs/REVIEW_AND_DEPLOYMENT_HANDOFF.md).
 
 ### Keeping repository files off the site
 
-Pages serves whatever directory it is pointed at. Pointed at the repository
-root — the current setting — it also serves `README.md`, `package.json` and
-`tools/`. Nothing in them is private (the repository is public), so this is
-untidiness rather than exposure.
+Pages serves the directory configured in the hosting account. If configured to serve the repository root, files such as `README.md`, `package.json` and `tools/` may be exposed. Verify the actual setting; never assume repository files are safe to publish merely because a repository is public.
 
 Two things that look like they should fix it do not, both confirmed against a
 preview deployment:
@@ -126,12 +103,11 @@ To switch it on, set these in **Pages → Settings → Builds**:
 `functions/` stays at the repository root either way; Pages compiles it from
 there regardless of the output directory. `tools/build.js` fails the build if
 anything that should not ship reaches the output, and CI runs it on every pull
-request. Until the dashboard settings change, deployments continue to serve the
-repository root exactly as they do now.
+request. Actual dashboard settings remain to be verified.
 
 ### Retired reply endpoint
 
-The former `/api/join` endpoint returns HTTP 410 without reading submissions. No email provider is needed for the website. Verify the actual deployed routes and separately account for old submissions, provider logs and backups. Existing credentials should be reviewed and revoked through the provider only after confirming they are not required elsewhere.
+The former `/api/join` endpoint returns HTTP 410 without reading submissions. The optional direct representative-sending feature requires explicit configuration of Cloudflare Email Service, Turnstile, rate limiting, and approved public recipient addresses; without it the feature is disabled. The email-app draft continues to work independently. Verify the actual deployed routes and separately account for old submissions, provider logs and backups. Existing credentials should be reviewed and revoked through the provider only after confirming they are not required elsewhere.
 
 ## Public contribution workflow
 
@@ -206,36 +182,11 @@ being covered by opaque cards.
 length. Panel headings are capped tighter at 26ch. The spacing scale runs
 `--s1` to `--s7`; use it rather than ad-hoc margins.
 
-**Chrome.** The header is a sticky full-width glass bar and the footer sits in
-normal flow at the end of the document. Both were previously fixed floating
-pills, which covered content on scroll and required a `padding-bottom` hack on
-`body`. `scroll-padding-top` on `html` keeps anchored headings clear of the
-sticky header.
+**Navigation.** Each page has the same two-row header: Today, Tomorrow and Future on the first row; Transparency, Share and Accessibility on the second. The menu includes language, text size, contrast, reduced motion and policy links. There is no footer. The header wraps at narrow widths; real-browser, keyboard and assistive-technology testing remain necessary.
 
-## Features
+## Language support
 
-- Sticky navigation and an accessibility footer on every page
-- Page-specific Earth-from-space backgrounds, rendered as a viewport-fixed
-  layer rather than `background-attachment: fixed`
-- Keyboard-friendly navigation with a skip link as the first tab stop
-- Larger text, high contrast, and reduce-motion controls, plus automatic
-  support for the OS `prefers-reduced-motion` setting
-- Language selector covering navigation and accessibility controls
-
-### On the language selector
-
-The translations cover the navigation and accessibility chrome only; page
-content is English. `lang` and `dir` are therefore set on the translated
-elements, never on `<html>` — tagging the document would make a screen reader
-read English prose in the selected language's voice and flip the layout to RTL
-around left-to-right content. A stored choice is restored on return visits;
-`navigator.language` is deliberately not used to guess.
-
-The selector is explicitly labelled as an interface-language control. Do not
-describe the site as fully translated until a native speaker has translated
-and reviewed each page. A new language should ship as dedicated static pages
-with `hreflang` links and translated metadata, not as machine-translated text
-silently substituted into the English document.
+The three main pages provide draft translations for core content. Longer sections and supporting resources remain in English. Other pages provide partial translated controls. Translations and notices need fluent-speaker review; see `docs/TRANSLATION_REVIEW.md` and `docs/LANGUAGE_COVERAGE.json`. A stored language preference may be restored; the site does not infer it from browser language.
 
 ## Image sources
 

@@ -4,17 +4,13 @@ Working coordination record · 18 December 2026
 
 ## One mission
 
-Help people build a fair, resilient future on Earth while responsibly exploring advanced intelligence and the long-term possibility of life beyond Earth. Today, Tomorrow and Future are connected horizons of one project, not separate delivery organizations. Earth remains our home and its protection is a continuing responsibility.
+Inform, educate, mobilize, motivate and guide people in shaping a fair, free and resilient response to technological and social change. The project is one shared effort across immediate, near, mid, far and long-term horizons. People, communities, governments, businesses, the living world and future generations all matter. Its aims and methods must be continuously reviewed with affected stakeholders.
 
-- **Today:** economic security, participation, ecological resilience and responsible technology.
-- **Tomorrow:** voluntary human–AI cooperation, consideration of potential future entities and research into cybernetics.
-- **Future:** resilient habitats, the Ark and long-term space and transport research.
-
-Shared outcomes: access to essentials; meaningful choice; accountable decisions; ecological resilience; responsible technology; and continuity of life. A contribution to one outcome can introduce tradeoffs in another; document both. Research transfer between Earth and space contexts requires explicit assumptions and validation.
+The [five-horizon roadmap](MASTER_ROADMAP.md) and [delivery backlog](BACKLOG.md) supersede the older Today / Tomorrow / Future priority structure. Historical research remains useful where its assumptions and relevance are reviewed; speculative work does not establish an operational capability.
 
 ## Current records
 
-- [Master roadmap and backlog](MASTER_ROADMAP.md): shared priorities, evidence and next steps.
+- [Five-horizon roadmap](MASTER_ROADMAP.md) and [delivery backlog](BACKLOG.md): priorities, evidence and next steps.
 - [Decision record](DECISIONS.md): decisions and unresolved questions.
 - [Website status](https://onetomorrow.today/status#shared-roadmap): public, plain-language view.
 - [Website release and verification handoff](REVIEW_AND_DEPLOYMENT_HANDOFF.md): privacy, contact and accessibility work still to verify. Its description of the v15 PR as pending is historical; PR #23 was merged and deployed on 18 December 2026.

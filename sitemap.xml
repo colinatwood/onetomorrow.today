@@ -121,4 +121,10 @@
     <priority>0.8</priority>
   </url>
   <url><loc>https://onetomorrow.today/direction</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://onetomorrow.today/local-government</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://onetomorrow.today/government-tracker</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://onetomorrow.today/outreach-templates</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://onetomorrow.today/find-representatives</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://onetomorrow.today/delete-data</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://onetomorrow.today/transparency</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

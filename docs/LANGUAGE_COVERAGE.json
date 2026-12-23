@@ -1,0 +1,186 @@
+{
+  "basis": "Declared translation status for numbered core strings, not an assessment of translation quality.",
+  "numberedCoreStringsUsed": 48,
+  "languages": [
+    {
+      "language": "en",
+      "declaredStatus": "draft",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "es",
+      "declaredStatus": "draft",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "fr",
+      "declaredStatus": "draft",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "pt",
+      "declaredStatus": "draft",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "de",
+      "declaredStatus": "draft",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "zh-CN",
+      "declaredStatus": "draft",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "ar",
+      "declaredStatus": "draft",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "hi",
+      "declaredStatus": "draft",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "sw",
+      "declaredStatus": "draft",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "id",
+      "declaredStatus": "draft",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "bn",
+      "declaredStatus": "partial",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "ur",
+      "declaredStatus": "partial",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "ru",
+      "declaredStatus": "partial",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "ja",
+      "declaredStatus": "partial",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "pcm",
+      "declaredStatus": "partial",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "ar-EG",
+      "declaredStatus": "partial",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "mr",
+      "declaredStatus": "partial",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "vi",
+      "declaredStatus": "partial",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "te",
+      "declaredStatus": "partial",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    },
+    {
+      "language": "ha",
+      "declaredStatus": "partial",
+      "translatedCoreStrings": 48,
+      "englishFallbackIndices": [],
+      "reviewedByFluentSpeaker": false,
+      "additionalDetailedSections": "English",
+      "supportingPages": "English content with partial interface translation"
+    }
+  ]
+}

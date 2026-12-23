@@ -1,0 +1,111 @@
+{
+  "reviewed": "2026-12-21",
+  "language": "en",
+  "notice": "Templates are starting points for voluntary personal communication. Local rules and authority differ. Verify all facts and use your own words.",
+  "templates": [
+    {
+      "id": "introduce",
+      "title": "1. Introduce the issue",
+      "subject": "Request a conversation about [local issue]",
+      "paragraphs": [
+        "Hello [title and name or office],",
+        "I am writing as [a resident / worker / community member in the area]. I am concerned about how [specific AI-related change] may affect [people or service]. I would like to understand what your office is already doing and who is responsible for this issue.",
+        "OneTomorrow.Today is a public resource for discussing how communities can participate in decisions, protect freedom and share the benefits and risks of change. Could your office explain how affected people can take part, and point me to any existing plans or meetings?",
+        "If another office has authority, would you direct me to the appropriate contact? [Optional: Please let me know about accessible ways to participate.]",
+        "Thank you for your time."
+      ]
+    },
+    {
+      "id": "follow-up",
+      "title": "2. Follow up on an unanswered request",
+      "subject": "Follow-up about [local issue]",
+      "paragraphs": [
+        "Hello [title and name or office],",
+        "On [date], I contacted your office about [question]. I am following up to ask whether it reached the right team and when a response might be available.",
+        "In particular, could you identify the responsible office and any public discussion or decision dates? If I should contact someone else, please let me know.",
+        "Thank you for your help."
+      ]
+    },
+    {
+      "id": "listen",
+      "title": "3. Request a listening conversation",
+      "subject": "A community conversation about [specific decision]",
+      "paragraphs": [
+        "Hello [title and name or office],",
+        "Thank you for [specific response or existing work, if verified]. People affected by [decision] may have different experiences and concerns. Would your office consider an accessible discussion with residents, workers, service users and other relevant participants?",
+        "Could you explain what is open to influence, how participants can request accommodations, how comments will be used, and who can decide the next step? Please share any existing engagement process before a new one is proposed.",
+        "I would appreciate guidance on a suitable point of contact or meeting."
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "4. Ask for an implementation plan",
+      "subject": "Request for a public plan on [decision or proposal]",
+      "paragraphs": [
+        "Hello [title and name or office],",
+        "Following [verified discussion, proposal or decision], could your office share its proposed next steps for [issue]?",
+        "It would help to know who has authority, the options considered, expected costs and funding, the people affected, accessibility and environmental impacts, safeguards, and how benefits and risks will be shared.",
+        "Could the plan include a timeline, a way to challenge mistakes, measures of progress and a public review date? Please distinguish what has been approved from what is still under consideration."
+      ]
+    },
+    {
+      "id": "route",
+      "title": "5. Bring a question to another level",
+      "subject": "Request to route [issue] to the appropriate authority",
+      "paragraphs": [
+        "Hello [title and name or office],",
+        "Our community has been discussing [specific issue]. The public information I have reviewed suggests that [decision or question] may involve [regional / provincial / state / national / international body].",
+        "Could your office confirm which body has authority and explain the appropriate way to bring this question to it? If appropriate, would you consider raising or forwarding the question through an existing public process?",
+        "I am sharing [a public source or summary with permission]. It reflects [my view / views explicitly agreed by participants], and does not claim that the entire community or any absent organization endorses it."
+      ]
+    },
+    {
+      "id": "implement",
+      "title": "6. Follow implementation and request correction",
+      "subject": "Implementation update on [approved action]",
+      "paragraphs": [
+        "Hello [title and name or office],",
+        "I am writing about [publicly documented action and source]. Could you share what has been implemented, who is responsible, what resources have been committed, and when the next public update is expected?",
+        "Please explain how affected people can report problems or challenge decisions, and whether costs, accessibility, environmental effects and benefits are being monitored. If results differ from the plan, what process can change or pause the approach?",
+        "Links to public reports or an accessible summary would be helpful."
+      ]
+    },
+    {
+      "id": "review",
+      "title": "7. Review outcomes and keep learning",
+      "subject": "Public review of [action]",
+      "paragraphs": [
+        "Hello [title and name or office],",
+        "As [action] reaches [review date or milestone], could your office publish or identify an accessible review of the results?",
+        "Please include what was measured, who benefited or faced harm, costs and limitations, unresolved concerns, and how different community perspectives were considered. What will change based on the findings, and when will the next review occur?",
+        "Thank you for making space for public learning and accountability."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "level": "Local or municipal",
+      "wording": "Could your office identify the local department or council responsible for [service or decision], and explain how affected residents and workers can participate?"
+    },
+    {
+      "level": "Provincial",
+      "wording": "Could your office explain whether [issue] falls within provincial authority and how local concerns can inform an existing provincial process?"
+    },
+    {
+      "level": "State",
+      "wording": "Could your office explain whether [issue] falls within state authority and how local concerns can inform an existing state process?"
+    },
+    {
+      "level": "Regional or cross-border",
+      "wording": "Could your office identify the regional body responsible for [shared issue] and explain how communities can contribute to its existing discussions?"
+    },
+    {
+      "level": "National",
+      "wording": "Could your office identify the national department or legislative process responsible for [issue], including its relationship with local or regional authorities?"
+    },
+    {
+      "level": "Global or international",
+      "wording": "Could your organization explain its role on [issue], whether member governments have agreed to any action, and how affected communities can contribute to an existing process?"
+    }
+  ]
+}

@@ -458,9 +458,571 @@
     "Maendeleo yanaweza kuwezesha nini?",
     "Fikiria muda zaidi na wapendwa, usalama wa kiuchumi, huduma za afya na elimu zinazopatikana, sayari yenye afya na fursa kwa vizazi vijavyo. Sayansi na uchunguzi wa kuwajibika vinaweza kupanua fursa hizo.",
     "Haya ni mambo yanayowezekana, si ahadi. Yanahitaji ushiriki wa umma, ushahidi, fursa sawa na uwajibikaji."
+  ],
+  "id": [
+    "Mengapa berubah?",
+    "Ambil tindakan",
+    "Arah kita",
+    "Kita tidak perlu takut",
+    "pada masa depan yang kita ciptakan.",
+    "AI mengubah dunia kita. Wajar jika kita khawatir tentang pekerjaan, kemandirian, dan masa depan anak-anak kita. Bersama, masyarakat, dunia usaha, dan pemerintah dapat memperbaiki kehidupan dan meminta pertanggungjawaban pengambil keputusan.",
+    "Tanpa pendaftaran, donasi, atau data pribadi.",
+    "Mengapa sekarang?",
+    "Sebelum sistem baru mengatur jadwal kerja atau menilai permohonan bantuan, tanyakan siapa yang dapat mengubah aturannya. Lebih mudah menjamin hak banding sebelum seseorang kehilangan penghasilan.",
+    "Jika AI menghemat waktu, siapa yang mendapatkannya?",
+    "Bagikan kepada satu orang",
+    "Sunting ajakan ini di perangkat Anda. Jangan sertakan informasi pribadi. Tautan akan ditambahkan.",
+    "Anda ingin menggunakan waktu yang dihemat AI untuk apa? Saya ingin mendengar pendapat Anda.",
+    "Salin ajakan",
+    "Mulai dengan satu keputusan.",
+    "Pilih perubahan di sekitar Anda. Tanyakan kepada orang yang terdampak apa yang ingin mereka lindungi. Lalu ajukan satu pertanyaan kepada orang yang dapat mengubah keputusan.",
+    "Pilih peran Anda",
+    "Warga",
+    "Minta perpustakaan mengadakan diskusi tentang layanan setempat. Undang orang yang menggunakannya.",
+    "Pekerja",
+    "Tanyakan kepada manajer atau serikat pekerja dampak penghematan waktu terhadap gaji, jadwal, dan jumlah pekerja.",
+    "Pemimpin usaha",
+    "Uji perubahan bersama pekerja. Umumkan biaya dan penghematan, lalu sepakati pembagian manfaatnya.",
+    "Pejabat publik",
+    "Sebelum membeli sistem, umumkan alternatif dan tunjuk orang yang dapat memperbaiki kesalahan.",
+    "Pendidik atau peneliti",
+    "Bandingkan janji dengan bukti. Jelaskan ketidakpastian dengan bahasa sehari-hari.",
+    "Dalam setiap peran, tanyakan dampaknya bagi bumi dan pilihan yang tersisa bagi generasi mendatang.",
+    "Bagaimana kemajuan seharusnya terasa?",
+    "Waktu untuk merawat orang tua. Jadwal kerja yang dapat diandalkan. Seseorang yang dapat memperbaiki kesalahan sebelum sewa jatuh tempo.",
+    "Hari ini",
+    "Lindungi mata pencaharian. Beri orang yang terdampak suara dan jalan untuk mengajukan banding.",
+    "Esok",
+    "Bagikan manfaat melalui waktu, pendapatan, atau layanan yang lebih baik. Periksa siapa yang tertinggal.",
+    "Selanjutnya",
+    "Lindungi kebebasan, pulihkan ekosistem, dan jaga peluang bagi generasi mendatang.",
+    "Tidak ada jawaban akhir.",
+    "Ini adalah usulan. Umumkan hasil dan perbedaan pendapat. Tinjau kembali keadilan dan kelayakannya. Ubah atau hentikan hal yang merugikan.",
+    "Sumber dalam bahasa Inggris",
+    "Unduh panduan diskusi",
+    "Bahasa",
+    "Usulan warga yang independen. Tidak ada penempatan berbayar.",
+    "Apa yang ingin Anda ubah?",
+    "Siapa yang mendapat manfaat, siapa yang menanggung risiko, dan siapa yang dapat mengubah keputusan?",
+    "Kami ingin kemajuan memberi lebih banyak waktu bersama orang tercinta, kebebasan memilih cara hidup, dan bumi yang sehat untuk generasi berikutnya.",
+    "Apa yang bisa kita lakukan bersama?",
+    "Apa yang mungkin diwujudkan oleh kemajuan?",
+    "Bayangkan lebih banyak waktu bersama orang tercinta, keamanan ekonomi, layanan kesehatan dan pendidikan yang terjangkau, bumi yang lebih sehat, dan peluang bagi generasi mendatang. Penemuan ilmiah dan eksplorasi yang bertanggung jawab dapat memperluas peluang itu.",
+    "Ini adalah kemungkinan, bukan janji. Untuk mencapainya dibutuhkan partisipasi publik, bukti, akses yang adil, dan akuntabilitas."
+  ],
+  "bn": [
+    "কেন পরিবর্তন?",
+    "পদক্ষেপ নিন",
+    "আমাদের লক্ষ্য",
+    "আমাদের ভয় পাওয়া উচিত নয়",
+    "আমাদের তৈরি ভবিষ্যৎকে।",
+    "এআই আমাদের বিশ্ব বদলে দিচ্ছে। কাজ, স্বাধীনতা ও সন্তানদের ভবিষ্যৎ নিয়ে উদ্বেগ স্বাভাবিক। মানুষ, ব্যবসা ও সরকার একসঙ্গে জীবন উন্নত করতে এবং সিদ্ধান্ত গ্রহণকারীদের জবাবদিহি নিশ্চিত করতে পারে।",
+    "নিবন্ধন, অনুদান বা ব্যক্তিগত তথ্য প্রয়োজন নেই।",
+    "এখনই কেন?",
+    "কোনো নতুন ব্যবস্থা আপনার কাজের সময় নির্ধারণ বা সহায়তার আবেদন যাচাই করার আগে জিজ্ঞেস করুন নিয়ম কে বদলাতে পারেন। কেউ বেতন হারানোর আগেই আপিলের অধিকার নিশ্চিত করা সহজ।",
+    "এআই সময় বাঁচালে সেই সময় কারা ফিরে পাবেন?",
+    "একজনের সঙ্গে ভাগ করুন",
+    "আপনার যন্ত্রে এই আমন্ত্রণটি সম্পাদনা করুন। ব্যক্তিগত তথ্য যোগ করবেন না। লিংকটি যুক্ত করা হবে।",
+    "এআই সময় বাঁচালে আপনি সেই সময় কীভাবে ব্যবহার করতে চাইবেন? আপনার মতামত জানতে চাই।",
+    "আমন্ত্রণ কপি করুন",
+    "একটি সিদ্ধান্ত দিয়ে শুরু করুন।",
+    "আপনার কাছের একটি পরিবর্তন বেছে নিন। ক্ষতিগ্রস্তদের কথা শুনুন এবং সিদ্ধান্ত বদলাতে পারেন এমন কাউকে প্রশ্ন করুন।",
+    "আপনার ভূমিকা বেছে নিন",
+    "প্রতিবেশী",
+    "স্থানীয় কোনো পরিষেবা নিয়ে আলোচনার আয়োজন করতে গ্রন্থাগারকে বলুন। যারা পরিষেবাটি ব্যবহার করেন তাঁদের আমন্ত্রণ জানান।",
+    "কর্মী",
+    "সময় বাঁচলে বেতন, কাজের সময় ও কর্মীসংখ্যায় কী প্রভাব পড়বে তা ব্যবস্থাপক বা শ্রমিক সংগঠনকে জিজ্ঞেস করুন।",
+    "ব্যবসার নেতৃত্ব",
+    "কর্মীদের সঙ্গে পরিবর্তনটি পরীক্ষা করুন। খরচ ও সাশ্রয় প্রকাশ করুন এবং লাভ কীভাবে ভাগ হবে তা স্থির করুন।",
+    "সরকারি কর্মকর্তা",
+    "কোনো ব্যবস্থা কেনার আগে বিকল্পগুলো প্রকাশ করুন এবং ভুল সংশোধন করতে পারেন এমন একজনকে নির্ধারণ করুন।",
+    "শিক্ষক বা গবেষক",
+    "দাবির সঙ্গে প্রমাণ তুলনা করুন। কী অনিশ্চিত তা সহজ ভাষায় ব্যাখ্যা করুন।",
+    "সব ভূমিকায় জিজ্ঞেস করুন পৃথিবীর কী ক্ষতি বা খরচ হবে এবং ভবিষ্যৎ প্রজন্মের জন্য কী বিকল্প থাকবে।",
+    "অগ্রগতি কেমন হওয়া উচিত?",
+    "প্রিয়জনদের দেখাশোনার সময়, নির্ভরযোগ্য কাজের সময়সূচি এবং ভুল সংশোধনের সুযোগ।",
+    "আজ",
+    "জীবিকা রক্ষা করুন। প্রভাবিত মানুষকে মতামত ও আপিলের সুযোগ দিন।",
+    "আগামীকাল",
+    "সময়, আয় বা উন্নত পরিষেবার মাধ্যমে লাভ ভাগ করুন। কে বাদ পড়েছে তা দেখুন।",
+    "তারপর",
+    "স্বাধীনতা রক্ষা করুন, বাস্তুতন্ত্র পুনরুদ্ধার করুন এবং ভবিষ্যৎ প্রজন্মের সুযোগ বজায় রাখুন।",
+    "কোনো চূড়ান্ত উত্তর নেই।",
+    "এগুলো প্রস্তাব। ফলাফল ও মতভেদ প্রকাশ করুন। কী ন্যায্য ও বাস্তবসম্মত তা পুনর্বিবেচনা করুন। ক্ষতিকর কাজ বদলান বা বন্ধ করুন।",
+    "ইংরেজিতে তথ্যসূত্র",
+    "আলোচনার নির্দেশিকা ডাউনলোড করুন",
+    "ভাষা",
+    "স্বাধীন নাগরিক প্রস্তাব। অর্থের বিনিময়ে প্রচার নয়।",
+    "আপনি কী বদলাতে চান?",
+    "কে লাভবান, কে ঝুঁকি বহন করে এবং সিদ্ধান্ত কে বদলাতে পারেন?",
+    "আমরা চাই অগ্রগতি আমাদের প্রিয়জনের সঙ্গে আরও সময়, নিজের জীবন বেছে নেওয়ার স্বাধীনতা এবং ভবিষ্যতের জন্য একটি সুস্থ পৃথিবী দিক।",
+    "আমরা একসঙ্গে কী করতে পারি?",
+    "অগ্রগতি কী সম্ভব করতে পারে?",
+    "ভাবুন, প্রিয়জনের সঙ্গে আরও সময়, অর্থনৈতিক নিরাপত্তা, সবার নাগালে স্বাস্থ্যসেবা ও শিক্ষা, সুস্থ পৃথিবী এবং ভবিষ্যৎ প্রজন্মের জন্য সুযোগ। বিজ্ঞান ও দায়িত্বশীল অনুসন্ধান এই সুযোগ বাড়াতে পারে।",
+    "এগুলো সম্ভাবনা, প্রতিশ্রুতি নয়। এগুলো অর্জনে জনসম্পৃক্ততা, প্রমাণ, ন্যায্য সুযোগ ও জবাবদিহি প্রয়োজন।"
+  ],
+  "ur": [
+    "تبدیلی کیوں؟",
+    "اقدام کریں",
+    "ہماری سمت",
+    "ہمیں خوفزدہ نہیں ہونا چاہیے",
+    "اس مستقبل سے جو ہم بنا رہے ہیں۔",
+    "مصنوعی ذہانت ہماری دنیا بدل رہی ہے۔ روزگار، خودمختاری اور بچوں کے مستقبل کی فکر فطری ہے۔ لوگ، کاروبار اور حکومتیں مل کر زندگی بہتر بنا سکتے ہیں اور فیصلہ کرنے والوں کا احتساب کر سکتے ہیں۔",
+    "رجسٹریشن، عطیہ یا ذاتی معلومات کی ضرورت نہیں۔",
+    "ابھی کیوں؟",
+    "اس سے پہلے کہ کوئی نیا نظام آپ کی شفٹیں طے کرے یا امداد کی درخواست جانچے، پوچھیں کہ قواعد کون بدل سکتا ہے۔ کسی کی تنخواہ ضائع ہونے سے پہلے اپیل کا حق یقینی بنانا آسان ہے۔",
+    "اگر اے آئی وقت بچائے تو وہ وقت کس کو ملے گا؟",
+    "ایک شخص کے ساتھ شیئر کریں",
+    "اس دعوت کو اپنے آلے پر بدلیں۔ نجی معلومات شامل نہ کریں۔ لنک خود شامل ہو جائے گا۔",
+    "آپ اے آئی سے بچنے والا وقت کس کام کے لیے چاہیں گے؟ میں آپ کی رائے جاننا چاہوں گا۔",
+    "دعوت کاپی کریں",
+    "ایک فیصلے سے آغاز کریں۔",
+    "اپنے قریب ہونے والی تبدیلی منتخب کریں۔ متاثرہ افراد کی بات سنیں اور فیصلہ بدلنے والے شخص سے سوال کریں۔",
+    "اپنا کردار منتخب کریں",
+    "پڑوسی",
+    "اپنی لائبریری سے مقامی خدمت پر گفتگو کی درخواست کریں۔ اس خدمت پر انحصار کرنے والوں کو بلائیں۔",
+    "کارکن",
+    "اپنے منتظم یا یونین سے پوچھیں کہ بچنے والے وقت کا اجرت، شفٹوں اور عملے پر کیا اثر ہوگا۔",
+    "کاروباری رہنما",
+    "عملے کے ساتھ تبدیلی آزمائیں۔ اخراجات اور بچت شائع کریں اور فوائد بانٹنے پر اتفاق کریں۔",
+    "سرکاری اہلکار",
+    "نظام خریدنے سے پہلے متبادل شائع کریں اور ایسے شخص کا تعین کریں جو غلطی درست کر سکے۔",
+    "استاد یا محقق",
+    "وعدوں کا ثبوت سے موازنہ کریں۔ غیر یقینی باتوں کو آسان زبان میں سمجھائیں۔",
+    "ہر کردار میں پوچھیں کہ اس کی زمین کو کیا قیمت ادا کرنا ہوگی اور آئندہ نسلوں کے لیے کیا انتخاب باقی رہیں گے۔",
+    "ترقی کیسی محسوس ہونی چاہیے؟",
+    "اپنوں کی دیکھ بھال کا وقت، قابل اعتماد اوقاتِ کار اور غلطی درست کرنے کا راستہ۔",
+    "آج",
+    "معاش کا تحفظ کریں۔ متاثرہ افراد کو آواز اور اپیل کا راستہ دیں۔",
+    "کل",
+    "فوائد وقت، آمدنی یا بہتر خدمات کی صورت میں بانٹیں۔ دیکھیں کون پیچھے رہ گیا۔",
+    "اس کے بعد",
+    "آزادی بچائیں، ماحولیاتی نظام بحال کریں اور آئندہ نسلوں کے لیے مواقع برقرار رکھیں۔",
+    "کوئی حتمی جواب نہیں۔",
+    "یہ تجاویز ہیں۔ نتائج اور اختلافات شائع کریں۔ انصاف اور حقیقت پسندی کا دوبارہ جائزہ لیں۔ نقصان دہ اقدامات بدلیں یا روکیں۔",
+    "انگریزی میں وسائل",
+    "گفتگو کی رہنمائی ڈاؤن لوڈ کریں",
+    "زبان",
+    "آزاد شہری تجویز۔ کوئی معاوضہ شدہ تشہیر نہیں۔",
+    "آپ کیا بدلنا چاہیں گے؟",
+    "فائدہ کس کو، خطرہ کس پر اور فیصلہ بدلنے کا اختیار کس کو ہے؟",
+    "ہم چاہتے ہیں کہ ترقی ہمیں اپنے پیاروں کے لیے زیادہ وقت، زندگی چننے کی آزادی اور آئندہ نسلوں کے لیے صحت مند زمین دے۔",
+    "ہم مل کر کیا کر سکتے ہیں؟",
+    "ترقی کیا ممکن بنا سکتی ہے؟",
+    "پیاروں کے لیے زیادہ وقت، معاشی تحفظ، قابل رسائی صحت اور تعلیم، صحت مند زمین اور آئندہ نسلوں کے مواقع کا تصور کریں۔ سائنسی دریافت اور ذمہ دارانہ تحقیق ان مواقع کو بڑھا سکتی ہے۔",
+    "یہ امکانات ہیں، وعدے نہیں۔ انہیں حاصل کرنے کے لیے عوامی شرکت، ثبوت، منصفانہ رسائی اور جوابدہی درکار ہے۔"
+  ],
+  "ru": [
+    "Почему перемены?",
+    "Действовать",
+    "Наше направление",
+    "Мы не должны бояться",
+    "будущего, которое создаём.",
+    "ИИ меняет наш мир. Беспокойство о работе, независимости и будущем детей понятно. Люди, бизнес и государство могут вместе улучшать жизнь и требовать ответственности от принимающих решения.",
+    "Регистрация, пожертвования и личные данные не требуются.",
+    "Почему сейчас?",
+    "Прежде чем новая система начнёт назначать смены или оценивать заявки на помощь, спросите, кто может изменить правила. Право на обжалование легче обеспечить до того, как человек потеряет заработок.",
+    "Если ИИ экономит время, кому оно достанется?",
+    "Поделитесь с одним человеком",
+    "Отредактируйте приглашение на своём устройстве. Не указывайте личные данные. Ссылка будет добавлена.",
+    "На что вы хотели бы потратить время, сэкономленное благодаря ИИ? Мне интересно ваше мнение.",
+    "Скопировать приглашение",
+    "Начните с одного решения.",
+    "Выберите близкую вам перемену. Выслушайте тех, кого она затронет, и задайте вопрос тому, кто может изменить решение.",
+    "Выберите свою роль",
+    "Житель",
+    "Предложите библиотеке провести обсуждение местной услуги. Пригласите тех, кто ею пользуется.",
+    "Работник",
+    "Спросите руководство или профсоюз, как экономия времени повлияет на зарплату, смены и рабочие места.",
+    "Руководитель бизнеса",
+    "Испытайте изменение вместе с работниками. Опубликуйте расходы и экономию и договоритесь о распределении выгод.",
+    "Представитель власти",
+    "Перед закупкой системы опубликуйте альтернативы и назначьте ответственного за исправление ошибок.",
+    "Педагог или исследователь",
+    "Сопоставьте обещания с доказательствами. Объясните неопределённость простым языком.",
+    "В любой роли спросите о последствиях для планеты и возможностях будущих поколений.",
+    "Каким должен быть прогресс?",
+    "Время заботиться о близких, предсказуемый график и возможность исправить ошибку.",
+    "Сегодня",
+    "Защитим средства к существованию. Дадим затронутым людям право голоса и возможность обжалования.",
+    "Завтра",
+    "Разделим выгоды через время, доход или лучшие услуги. Проверим, кто остался без внимания.",
+    "Дальше",
+    "Защитим свободу, восстановим экосистемы и сохраним возможности будущим поколениям.",
+    "Окончательного ответа нет.",
+    "Это предложения. Публикуйте результаты и разногласия. Пересматривайте справедливость и реалистичность. Меняйте или прекращайте вредные действия.",
+    "Материалы на английском",
+    "Скачать руководство для обсуждения",
+    "Язык",
+    "Независимое гражданское предложение. Без платного размещения.",
+    "Что бы вы изменили?",
+    "Кто получает выгоду, кто несёт риск и кто может изменить решение?",
+    "Мы хотим, чтобы прогресс дал нам больше времени с близкими, свободу выбирать свой образ жизни и здоровую планету для будущих поколений.",
+    "Что мы можем сделать вместе?",
+    "Что может сделать возможным прогресс?",
+    "Представьте больше времени с близкими, экономическую безопасность, доступные медицину и образование, здоровую планету и возможности для будущих поколений. Научные открытия и ответственное исследование могут расширить эти возможности.",
+    "Это возможности, а не обещания. Для их реализации нужны участие общества, доказательства, справедливый доступ и подотчётность."
+  ],
+  "ja": [
+    "なぜ変化が必要？",
+    "行動する",
+    "私たちの方向",
+    "恐れる必要はありません",
+    "私たちがつくる未来を。",
+    "AIは世界を変えています。仕事や自立、子どもたちの未来を心配するのは当然です。人々、企業、政府が協力し、暮らしを改善し、意思決定者に説明責任を求められます。",
+    "登録、寄付、個人情報は不要です。",
+    "なぜ今なのか？",
+    "新しいシステムが勤務時間を決めたり支援の申請を審査したりする前に、誰が規則を変えられるか尋ねましょう。賃金を失う人が出る前に、異議を申し立てる権利を確保する方が容易です。",
+    "AIが時間を節約したら、その時間は誰のもの？",
+    "一人に共有する",
+    "この端末で招待文を編集できます。個人情報は含めないでください。リンクは自動で追加されます。",
+    "AIによってできた時間を何に使いたいですか？ あなたの考えを聞かせてください。",
+    "招待文をコピー",
+    "一つの決定から始めましょう。",
+    "身近な変化を選び、影響を受ける人の声を聞き、決定を変えられる人に質問しましょう。",
+    "あなたの立場を選ぶ",
+    "地域住民",
+    "地域のサービスについて図書館で話し合いを開くよう提案し、利用者を招きましょう。",
+    "働く人",
+    "節約された時間が賃金、勤務時間、人員にどう影響するか、管理者や労働組合に尋ねましょう。",
+    "事業者",
+    "従業員と一緒に変更を試し、費用と節約額を公表して、利益の分け方を話し合いましょう。",
+    "行政担当者",
+    "システムを購入する前に代替案を公開し、間違いを訂正できる担当者を決めましょう。",
+    "教育者・研究者",
+    "約束と証拠を比較し、不確かな点を分かりやすく説明しましょう。",
+    "どの立場でも、地球への負担と将来世代に残す選択肢を考えましょう。",
+    "進歩とはどんなものでしょう？",
+    "大切な人をケアする時間、安定した勤務、間違いを訂正する手段。",
+    "今日",
+    "暮らしを守り、影響を受ける人に発言と異議申し立ての機会を保障します。",
+    "明日",
+    "時間、収入、より良いサービスとして利益を分かち合い、取り残された人がいないか確認します。",
+    "その先",
+    "自由を守り、生態系を回復し、将来世代の機会を残します。",
+    "最終的な答えはありません。",
+    "これらは提案です。結果と意見の違いを公表し、公正さと実現可能性を見直します。害のある取り組みは変更または中止します。",
+    "英語の資料",
+    "対話ガイドをダウンロード",
+    "言語",
+    "独立した市民の提案です。有料掲載はありません。",
+    "何を変えたいですか？",
+    "誰が利益を得て、誰がリスクを負い、誰が決定を変えられますか？",
+    "進歩によって大切な人と過ごす時間、暮らしを選ぶ自由、次世代に引き継ぐ健全な地球を得たいと考えています。",
+    "一緒に何ができる？",
+    "進歩は何を可能にするでしょう？",
+    "大切な人と過ごす時間、経済的な安心、利用しやすい医療と教育、より健康な地球、将来世代の機会を想像してください。科学的発見と責任ある探査は、その機会を広げるかもしれません。",
+    "これらは可能性であり、約束ではありません。実現には市民の参加、証拠、公平なアクセス、説明責任が必要です。"
+  ],
+  "pcm": [
+    "Why change?",
+    "Take action",
+    "Our direction",
+    "We no suppose fear",
+    "the future we dey create.",
+    "AI dey change our world. E normal to worry about work, independence and our children future. People, businesses and government fit work together to make life better and hold decision makers responsible.",
+    "No registration, donation or personal details needed.",
+    "Why now?",
+    "Before new system begin set your shifts or check your request for help, ask who fit change the rules. E easier to secure right to appeal before person lose pay.",
+    "If AI save time, who go get that time back?",
+    "Share am with one person",
+    "Edit this invitation for your device. No put private details. We go add the link.",
+    "Wetin you want make AI give you more time to do? I go like hear your answer.",
+    "Copy invitation",
+    "Start with one decision.",
+    "Choose one change near you. Listen to people wey e affect and ask person wey fit change the decision one question.",
+    "Choose your role",
+    "Neighbour",
+    "Ask your library to host discussion about local service. Invite people wey depend on am.",
+    "Worker",
+    "Ask your manager or union how time wey dem save go affect pay, shifts and number of workers.",
+    "Business leader",
+    "Test the change with staff. Publish costs and savings, then agree how una go share the gains.",
+    "Public official",
+    "Before buying system, publish other options and name person wey fit correct mistakes.",
+    "Teacher or researcher",
+    "Compare promises with evidence. Explain wetin no sure for everyday language.",
+    "For every role, ask wetin this go cost the planet and wetin future generations fit still choose.",
+    "How progress suppose feel?",
+    "Time to care for family, work hours wey you fit trust and a way to correct mistakes.",
+    "Today",
+    "Protect livelihoods. Give people wey e affect voice and a way to appeal.",
+    "Tomorrow",
+    "Share gains through time, income or better services. Check who dem leave out.",
+    "Beyond",
+    "Protect freedom, restore ecosystems and keep opportunities open for future generations.",
+    "No final answer dey.",
+    "Na proposals be these. Publish results and disagreements. Check again wetin fair and realistic. Change or stop wetin dey cause harm.",
+    "Resources for English",
+    "Download discussion guide",
+    "Language",
+    "Independent civic proposal. No paid placement.",
+    "Wetin you go change?",
+    "Who gain, who carry the risk, and who fit change the decision?",
+    "We want progress to give us more time with people we love, freedom to choose how we live, and healthy planet for future generations.",
+    "Wetin we fit do together?",
+    "Wetin progress fit make possible?",
+    "Imagine more time with loved ones, economic security, healthcare and education wey people fit access, healthier planet and opportunities for future generations. Scientific discovery and responsible exploration fit expand these opportunities.",
+    "Na possibilities be these, no be promises. To reach dem, public participation, evidence, fair access and accountability matter."
+  ],
+  "ar-EG": [
+    "ليه التغيير؟",
+    "ابدأ خطوة",
+    "اتجاهنا",
+    "مش لازم نخاف",
+    "من المستقبل اللي بنصنعه.",
+    "الذكاء الاصطناعي بيغيّر عالمنا. من الطبيعي نقلق على شغلنا واستقلالنا ومستقبل أولادنا. الناس والشركات والحكومات يقدروا يشتغلوا مع بعض عشان يحسنوا الحياة ويحاسبوا أصحاب القرار.",
+    "مش محتاج تسجيل أو تبرعات أو بيانات شخصية.",
+    "ليه دلوقتي؟",
+    "قبل ما نظام جديد يحدد وردياتك أو يراجع طلب مساعدة، اسأل مين يقدر يغيّر القواعد. ضمان حق الاعتراض أسهل قبل ما حد يخسر أجره.",
+    "لو الذكاء الاصطناعي وفّر وقت، مين هيستفيد بالوقت ده؟",
+    "شارك مع شخص",
+    "عدّل الدعوة على جهازك. ما تكتبش بيانات خاصة. الرابط هيتضاف تلقائيًا.",
+    "تحب تستخدم الوقت اللي الذكاء الاصطناعي يوفّره في إيه؟ أحب أسمع رأيك.",
+    "انسخ الدعوة",
+    "ابدأ بقرار واحد.",
+    "اختار تغيير قريب منك، واسمع الناس المتأثرة، واسأل الشخص اللي يقدر يغيّر القرار.",
+    "اختار دورك",
+    "من سكان المنطقة",
+    "اطلب من المكتبة تنظيم نقاش عن خدمة محلية، وادع الناس اللي بيعتمدوا عليها.",
+    "عامل أو موظف",
+    "اسأل المدير أو النقابة إزاي الوقت المتوفّر هيأثر على الأجور والورديات وعدد العاملين.",
+    "صاحب أو مدير عمل",
+    "جرّب التغيير مع العاملين. انشر التكاليف والوفورات واتفقوا على طريقة تقسيم المكاسب.",
+    "مسؤول عام",
+    "قبل شراء نظام، انشر البدائل وحدد شخص يقدر يصحح الأخطاء.",
+    "معلّم أو باحث",
+    "قارن الوعود بالأدلة، واشرح الأمور غير المؤكدة بلغة بسيطة.",
+    "في كل دور، اسأل عن التكلفة على الكوكب والاختيارات اللي هتفضل للأجيال الجاية.",
+    "المفروض التقدم يكون عامل إزاي؟",
+    "وقت لرعاية أهلنا، ومواعيد شغل مستقرة، وطريقة لتصحيح الأخطاء.",
+    "النهارده",
+    "نحمي مصادر الرزق وندي الناس المتأثرة صوت وطريقة للاعتراض.",
+    "بكرة",
+    "نتقاسم المكاسب في وقت أو دخل أو خدمات أحسن، ونشوف مين اتساب برّه.",
+    "بعد كده",
+    "نحمي الحرية ونصلّح النظم البيئية ونحافظ على فرص الأجيال الجاية.",
+    "مفيش إجابة نهائية.",
+    "دي مقترحات. انشروا النتائج والاختلافات، وراجعوا إيه العادل والواقعي. غيّروا أو أوقفوا اللي بيسبب ضرر.",
+    "موارد بالإنجليزي",
+    "نزّل دليل النقاش",
+    "اللغة",
+    "مقترح مدني مستقل. مفيش ترويج مدفوع.",
+    "تحب تغيّر إيه؟",
+    "مين بيستفيد، ومين بيتحمل المخاطر، ومين يقدر يغيّر القرار؟",
+    "نفسنا التقدم يدينا وقت أكتر مع الناس اللي بنحبهم، وحرية نختار حياتنا، وكوكب سليم للأجيال الجاية.",
+    "نقدر نعمل إيه مع بعض؟",
+    "التقدم ممكن يخلّي إيه ممكن؟",
+    "تخيّل وقت أكتر مع أحبابك، وأمان اقتصادي، ورعاية صحية وتعليم متاحين، وكوكب أصح، وفرص للأجيال الجاية. الاكتشافات العلمية والاستكشاف المسؤول ممكن يوسّعوا الفرص دي.",
+    "دي إمكانات مش وعود. تحقيقها محتاج مشاركة الناس، وأدلة، وفرص عادلة، ومحاسبة."
+  ],
+  "mr": [
+    "बदल का?",
+    "कृती करा",
+    "आपली दिशा",
+    "आपण घाबरायला नको",
+    "आपण घडवत असलेल्या भविष्याला.",
+    "एआय आपले जग बदलत आहे. नोकरी, स्वातंत्र्य आणि मुलांच्या भविष्याची चिंता स्वाभाविक आहे. लोक, व्यवसाय आणि सरकार मिळून जीवन सुधारू शकतात आणि निर्णय घेणाऱ्यांना जबाबदार धरू शकतात.",
+    "नोंदणी, देणगी किंवा वैयक्तिक माहिती आवश्यक नाही.",
+    "आत्ताच का?",
+    "नवी प्रणाली तुमच्या कामाच्या पाळ्या ठरवण्यापूर्वी किंवा मदतीचा अर्ज तपासण्यापूर्वी नियम कोण बदलू शकते ते विचारा. कोणाचा पगार जाण्यापूर्वी अपीलचा हक्क निश्चित करणे सोपे असते.",
+    "एआयने वेळ वाचवला तर तो वेळ कोणाला मिळेल?",
+    "एका व्यक्तीबरोबर शेअर करा",
+    "हे निमंत्रण तुमच्या उपकरणावर बदला. खासगी माहिती लिहू नका. लिंक जोडली जाईल.",
+    "एआयने वाचवलेला वेळ तुम्हाला कशासाठी वापरायचा आहे? तुमचे मत ऐकायला आवडेल.",
+    "निमंत्रण कॉपी करा",
+    "एका निर्णयापासून सुरुवात करा.",
+    "जवळचा बदल निवडा. प्रभावित लोकांचे ऐका आणि निर्णय बदलू शकणाऱ्या व्यक्तीला प्रश्न विचारा.",
+    "तुमची भूमिका निवडा",
+    "शेजारी",
+    "स्थानिक सेवेवर चर्चा आयोजित करण्यास ग्रंथालयाला सांगा. त्या सेवेवर अवलंबून लोकांना बोलवा.",
+    "कामगार",
+    "वाचलेल्या वेळेचा वेतन, पाळ्या आणि कर्मचाऱ्यांच्या संख्येवर काय परिणाम होईल हे व्यवस्थापक किंवा संघटनेला विचारा.",
+    "व्यवसाय प्रमुख",
+    "कर्मचाऱ्यांसह बदलाची चाचणी करा. खर्च आणि बचत जाहीर करा व लाभ कसे वाटायचे ते ठरवा.",
+    "सार्वजनिक अधिकारी",
+    "प्रणाली खरेदी करण्यापूर्वी पर्याय जाहीर करा आणि चुका दुरुस्त करू शकणारी व्यक्ती ठरवा.",
+    "शिक्षक किंवा संशोधक",
+    "आश्वासनांची पुराव्याशी तुलना करा. अनिश्चितता साध्या भाषेत समजावून सांगा.",
+    "प्रत्येक भूमिकेत पृथ्वीला किती किंमत मोजावी लागेल आणि भावी पिढ्यांसाठी कोणते पर्याय उरतील हे विचारा.",
+    "प्रगती कशी वाटली पाहिजे?",
+    "आप्तांची काळजी घेण्यासाठी वेळ, विश्वासार्ह कामाची वेळ आणि चुका दुरुस्त करण्याचा मार्ग.",
+    "आज",
+    "उपजीविका जपा. प्रभावित लोकांना आवाज आणि अपीलचा मार्ग द्या.",
+    "उद्या",
+    "लाभ वेळ, उत्पन्न किंवा चांगल्या सेवांद्वारे वाटा. कोण वंचित राहिले ते तपासा.",
+    "पुढे",
+    "स्वातंत्र्य जपा, परिसंस्था पुनर्स्थापित करा आणि भावी पिढ्यांसाठी संधी खुल्या ठेवा.",
+    "अंतिम उत्तर नाही.",
+    "हे प्रस्ताव आहेत. निकाल आणि मतभेद जाहीर करा. न्याय्य आणि वास्तववादी काय आहे याचे पुनर्मूल्यांकन करा. हानिकारक गोष्टी बदला किंवा थांबवा.",
+    "इंग्रजीतील साधने",
+    "चर्चा मार्गदर्शिका डाउनलोड करा",
+    "भाषा",
+    "स्वतंत्र नागरी प्रस्ताव. पैसे देऊन प्रसिद्धी नाही.",
+    "तुम्ही काय बदलाल?",
+    "लाभ कोणाला, धोका कोणाला आणि निर्णय कोण बदलू शकते?",
+    "प्रगतीमुळे प्रियजनांसाठी अधिक वेळ, जीवन कसे जगायचे हे निवडण्याचे स्वातंत्र्य आणि पुढील पिढ्यांसाठी निरोगी पृथ्वी मिळावी अशी आपली इच्छा आहे.",
+    "आपण एकत्र काय करू शकतो?",
+    "प्रगतीमुळे काय शक्य होऊ शकते?",
+    "प्रियजनांसाठी अधिक वेळ, आर्थिक सुरक्षितता, सुलभ आरोग्यसेवा व शिक्षण, अधिक निरोगी पृथ्वी आणि भावी पिढ्यांसाठी संधी यांची कल्पना करा. वैज्ञानिक शोध आणि जबाबदार अन्वेषण या संधी वाढवू शकतात.",
+    "या शक्यता आहेत, आश्वासने नाहीत. त्यासाठी लोकसहभाग, पुरावे, न्याय्य प्रवेश आणि उत्तरदायित्व आवश्यक आहे."
+  ],
+  "vi": [
+    "Vì sao cần thay đổi?",
+    "Hành động",
+    "Định hướng",
+    "Chúng ta không nên sợ",
+    "tương lai mình đang tạo ra.",
+    "AI đang thay đổi thế giới. Lo lắng về việc làm, sự tự chủ và tương lai con trẻ là điều dễ hiểu. Người dân, doanh nghiệp và chính phủ có thể cùng cải thiện cuộc sống và yêu cầu người ra quyết định chịu trách nhiệm.",
+    "Không cần đăng ký, quyên góp hay cung cấp thông tin cá nhân.",
+    "Tại sao là lúc này?",
+    "Trước khi một hệ thống mới xếp ca hoặc xét đơn xin hỗ trợ, hãy hỏi ai có thể thay đổi quy tắc. Bảo đảm quyền khiếu nại trước khi ai đó mất thu nhập sẽ dễ hơn.",
+    "Nếu AI tiết kiệm thời gian, ai được hưởng thời gian đó?",
+    "Chia sẻ với một người",
+    "Chỉnh sửa lời mời trên thiết bị của bạn. Đừng đưa thông tin riêng tư vào. Liên kết sẽ được thêm vào.",
+    "Bạn muốn dùng thời gian AI tiết kiệm được để làm gì? Tôi rất muốn nghe ý kiến của bạn.",
+    "Sao chép lời mời",
+    "Bắt đầu bằng một quyết định.",
+    "Chọn một thay đổi gần bạn. Lắng nghe người bị ảnh hưởng và hỏi người có thể thay đổi quyết định.",
+    "Chọn vai trò của bạn",
+    "Người dân",
+    "Đề nghị thư viện tổ chức thảo luận về một dịch vụ địa phương. Mời những người sử dụng dịch vụ đó.",
+    "Người lao động",
+    "Hỏi người quản lý hoặc công đoàn thời gian tiết kiệm được sẽ ảnh hưởng thế nào đến lương, ca làm và nhân sự.",
+    "Người điều hành doanh nghiệp",
+    "Thử nghiệm thay đổi cùng nhân viên. Công bố chi phí và khoản tiết kiệm, rồi thỏa thuận cách chia sẻ lợi ích.",
+    "Cán bộ công quyền",
+    "Trước khi mua hệ thống, công bố các phương án và chỉ định người có thể sửa sai.",
+    "Nhà giáo hoặc nhà nghiên cứu",
+    "Đối chiếu lời hứa với bằng chứng. Giải thích những điều chưa chắc chắn bằng ngôn ngữ dễ hiểu.",
+    "Ở mọi vai trò, hãy hỏi tác động đối với hành tinh và những lựa chọn còn lại cho thế hệ tương lai.",
+    "Tiến bộ nên đem lại cảm giác thế nào?",
+    "Có thời gian chăm sóc người thân, lịch làm việc ổn định và cách sửa sai.",
+    "Hôm nay",
+    "Bảo vệ sinh kế. Để người bị ảnh hưởng có tiếng nói và cách khiếu nại.",
+    "Ngày mai",
+    "Chia sẻ thành quả qua thời gian, thu nhập hoặc dịch vụ tốt hơn. Kiểm tra ai bị bỏ sót.",
+    "Xa hơn",
+    "Bảo vệ tự do, phục hồi hệ sinh thái và giữ cơ hội cho các thế hệ tương lai.",
+    "Không có câu trả lời cuối cùng.",
+    "Đây là các đề xuất. Công bố kết quả và bất đồng. Đánh giá lại điều gì công bằng và thực tế. Thay đổi hoặc dừng những cách gây hại.",
+    "Tài liệu bằng tiếng Anh",
+    "Tải hướng dẫn thảo luận",
+    "Ngôn ngữ",
+    "Đề xuất công dân độc lập. Không có nội dung trả tiền để quảng bá.",
+    "Bạn muốn thay đổi điều gì?",
+    "Ai hưởng lợi, ai chịu rủi ro và ai có thể thay đổi quyết định?",
+    "Chúng ta muốn tiến bộ mang lại thêm thời gian cho người thân, quyền tự do lựa chọn cách sống và một hành tinh khỏe mạnh cho thế hệ sau.",
+    "Chúng ta có thể cùng làm gì?",
+    "Tiến bộ có thể mở ra điều gì?",
+    "Hãy hình dung thêm thời gian cho người thân, an toàn kinh tế, dịch vụ y tế và giáo dục dễ tiếp cận, một hành tinh khỏe mạnh hơn và cơ hội cho thế hệ sau. Khám phá khoa học và thám hiểm có trách nhiệm có thể mở rộng những cơ hội đó.",
+    "Đây là những khả năng, không phải lời hứa. Để đạt được cần có sự tham gia của công chúng, bằng chứng, khả năng tiếp cận công bằng và trách nhiệm giải trình."
+  ],
+  "te": [
+    "మార్పు ఎందుకు?",
+    "చర్య తీసుకోండి",
+    "మన దిశ",
+    "మనమే నిర్మిస్తున్న భవిష్యత్తును",
+    "చూసి భయపడాల్సిన అవసరం లేదు.",
+    "ఏఐ మన ప్రపంచాన్ని మారుస్తోంది. ఉద్యోగాలు, స్వాతంత్ర్యం, పిల్లల భవిష్యత్తు గురించి ఆందోళన సహజం. ప్రజలు, వ్యాపారాలు, ప్రభుత్వాలు కలిసి జీవితాన్ని మెరుగుపరచి నిర్ణయాధికారులను జవాబుదారీగా చేయవచ్చు.",
+    "నమోదు, విరాళాలు లేదా వ్యక్తిగత వివరాలు అవసరం లేదు.",
+    "ఇప్పుడే ఎందుకు?",
+    "కొత్త వ్యవస్థ మీ పని వేళలను నిర్ణయించే ముందు లేదా సహాయం కోసం దరఖాస్తును పరిశీలించే ముందు నియమాలను ఎవరు మార్చగలరో అడగండి. ఎవరైనా వేతనం కోల్పోయే ముందు అప్పీలు హక్కును నిర్ధారించడం సులభం.",
+    "ఏఐ సమయాన్ని ఆదా చేస్తే ఆ సమయం ఎవరికి దక్కుతుంది?",
+    "ఒక వ్యక్తితో పంచుకోండి",
+    "ఈ ఆహ్వానాన్ని మీ పరికరంలో మార్చండి. వ్యక్తిగత వివరాలు రాయకండి. లింక్ జోడించబడుతుంది.",
+    "ఏఐ ఆదా చేసిన సమయాన్ని దేనికి ఉపయోగించాలనుకుంటున్నారు? మీ అభిప్రాయం తెలుసుకోవాలనుకుంటున్నాను.",
+    "ఆహ్వానాన్ని కాపీ చేయండి",
+    "ఒక నిర్ణయంతో ప్రారంభించండి.",
+    "మీ దగ్గరి మార్పును ఎంచుకోండి. ప్రభావితుల మాట విని, నిర్ణయాన్ని మార్చగల వ్యక్తిని ప్రశ్నించండి.",
+    "మీ పాత్రను ఎంచుకోండి",
+    "పొరుగువారు",
+    "స్థానిక సేవపై చర్చను నిర్వహించమని గ్రంథాలయాన్ని అడగండి. ఆ సేవపై ఆధారపడేవారిని ఆహ్వానించండి.",
+    "కార్మికుడు",
+    "ఆదా చేసిన సమయం వేతనం, పని వేళలు, సిబ్బంది సంఖ్యను ఎలా ప్రభావితం చేస్తుందో నిర్వాహకుడిని లేదా కార్మిక సంఘాన్ని అడగండి.",
+    "వ్యాపార నాయకుడు",
+    "సిబ్బందితో కలిసి మార్పును పరీక్షించండి. ఖర్చులు, ఆదా చేసిన మొత్తాన్ని ప్రకటించి ప్రయోజనాలు ఎలా పంచుకోవాలో అంగీకరించండి.",
+    "ప్రభుత్వ అధికారి",
+    "వ్యవస్థను కొనుగోలు చేసే ముందు ప్రత్యామ్నాయాలను ప్రకటించి, తప్పులను సరిచేయగల వ్యక్తిని నియమించండి.",
+    "ఉపాధ్యాయుడు లేదా పరిశోధకుడు",
+    "వాగ్దానాలను ఆధారాలతో పోల్చండి. అనిశ్చితిని సులభమైన భాషలో వివరించండి.",
+    "ప్రతి పాత్రలోనూ భూమిపై ప్రభావం ఏమిటి, భవిష్యత్ తరాలకు ఏ ఎంపికలు మిగులుతాయో అడగండి.",
+    "పురోగతి ఎలా అనిపించాలి?",
+    "కుటుంబాన్ని చూసుకునే సమయం, నమ్మకమైన పని వేళలు, తప్పులను సరిచేసే మార్గం.",
+    "ఈ రోజు",
+    "జీవనోపాధిని రక్షించండి. ప్రభావితులకు మాట్లాడే అవకాశం, అప్పీలు చేసే మార్గం కల్పించండి.",
+    "రేపు",
+    "సమయం, ఆదాయం లేదా మెరుగైన సేవల ద్వారా లాభాలను పంచండి. ఎవరు మిగిలిపోయారో పరిశీలించండి.",
+    "ఆ తరువాత",
+    "స్వేచ్ఛను రక్షించండి, పర్యావరణ వ్యవస్థలను పునరుద్ధరించండి, భవిష్యత్ తరాలకు అవకాశాలు ఉంచండి.",
+    "అంతిమ సమాధానం లేదు.",
+    "ఇవి ప్రతిపాదనలు. ఫలితాలను, విభేదాలను ప్రకటించండి. ఏది న్యాయమైనదో, ఆచరణ సాధ్యమో తిరిగి పరిశీలించండి. హాని కలిగించే వాటిని మార్చండి లేదా ఆపండి.",
+    "ఆంగ్లంలో వనరులు",
+    "చర్చ మార్గదర్శిని డౌన్‌లోడ్ చేయండి",
+    "భాష",
+    "స్వతంత్ర పౌర ప్రతిపాదన. చెల్లింపు ప్రచారం లేదు.",
+    "మీరు ఏమి మార్చాలనుకుంటున్నారు?",
+    "ఎవరికి లాభం, ఎవరు ప్రమాదం భరిస్తారు, నిర్ణయాన్ని ఎవరు మార్చగలరు?",
+    "పురోగతి మన ప్రియమైన వారితో ఎక్కువ సమయం, జీవితాన్ని ఎంచుకునే స్వేచ్ఛ, భవిష్యత్ తరాలకు ఆరోగ్యకరమైన భూమిని ఇవ్వాలని కోరుకుంటున్నాం.",
+    "మనమంతా కలిసి ఏమి చేయగలం?",
+    "పురోగతి ఏమి సాధ్యం చేయగలదు?",
+    "ప్రియమైన వారితో ఎక్కువ సమయం, ఆర్థిక భద్రత, అందుబాటులో ఆరోగ్య సేవలు మరియు విద్య, ఆరోగ్యకరమైన భూమి, భావితరాలకు అవకాశాలను ఊహించండి. శాస్త్రీయ ఆవిష్కరణ మరియు బాధ్యతాయుత అన్వేషణ ఈ అవకాశాలను పెంచవచ్చు.",
+    "ఇవి అవకాశాలు, వాగ్దానాలు కాదు. వీటికి ప్రజల భాగస్వామ్యం, ఆధారాలు, న్యాయమైన ప్రాప్యత మరియు జవాబుదారీతనం అవసరం."
+  ],
+  "ha": [
+    "Me ya sa a canza?",
+    "Ɗauki mataki",
+    "Alkiblarmu",
+    "Bai kamata mu ji tsoron",
+    "makomar da muke ginawa ba.",
+    "AI na canza duniyarmu. Damuwa kan aiki, yancin kai da makomar yaranmu abu ne na fahimta. Mutane, kasuwanci da gwamnati za su iya inganta rayuwa tare da sa masu yanke shawara su ba da lissafi.",
+    "Ba sai an yi rajista ko gudummawa ko bayar da bayanan mutum ba.",
+    "Me ya sa yanzu?",
+    "Kafin sabon tsarin ya tsara lokutan aikinka ko ya duba buƙatar taimako, tambayi wanda zai iya canza ƙa’idodin. Ya fi sauƙi a tabbatar da haƙƙin ɗaukaka ƙara kafin mutum ya rasa albashinsa.",
+    "Idan AI ya tanadi lokaci, wa zai samu lokacin?",
+    "Raba wa mutum ɗaya",
+    "Gyara wannan gayyata a na’urarka. Kada ka saka bayanan sirri. Za a ƙara mahaɗin.",
+    "Me za ka so ka yi da lokacin da AI ya tanada? Ina son jin ra’ayinka.",
+    "Kwafi gayyatar",
+    "Fara da shawara ɗaya.",
+    "Zaɓi canji kusa da kai. Saurari waɗanda abin ya shafa kuma ka tambayi wanda zai iya canza shawarar.",
+    "Zaɓi rawarka",
+    "Maƙwabci",
+    "Ka nemi ɗakin karatu ya shirya tattaunawa game da sabis na gida. Ka gayyaci masu dogaro da sabis ɗin.",
+    "Ma’aikaci",
+    "Ka tambayi manaja ko ƙungiyar ma’aikata yadda lokacin da aka tanada zai shafi albashi, jadawali da yawan ma’aikata.",
+    "Shugaban kasuwanci",
+    "A gwada canjin tare da ma’aikata. A buga kuɗin da aka kashe da aka tanada, sannan a yarda da yadda za a raba fa’ida.",
+    "Jami’in gwamnati",
+    "Kafin sayen tsari, a buga sauran zaɓuɓɓuka kuma a sanya mutumin da zai iya gyara kuskure.",
+    "Malam ko mai bincike",
+    "A gwada alkawura da hujjoji. A bayyana abin da ba a tabbatar da shi ba cikin sauƙi.",
+    "A kowace rawa, a tambayi tasirin ga duniya da kuma zaɓuɓɓukan da za su rage wa al’ummomi masu zuwa.",
+    "Yaya ci gaba ya kamata ya kasance?",
+    "Lokacin kula da iyali, tabbatattun lokutan aiki da hanyar gyara kuskure.",
+    "Yau",
+    "A kare hanyoyin samun abin rayuwa. A ba waɗanda abin ya shafa dama su faɗi ra’ayinsu da ɗaukaka ƙara.",
+    "Gobe",
+    "A raba fa’ida ta lokaci, kuɗin shiga ko ingantattun ayyuka. A duba waɗanda aka bari a baya.",
+    "Nan gaba",
+    "A kare ’yanci, a farfaɗo da muhalli, a kuma kiyaye dama ga al’ummomi masu zuwa.",
+    "Babu amsa ta ƙarshe.",
+    "Waɗannan shawarwari ne. A buga sakamako da bambance-bambancen ra’ayi. A sake duba abin da ya dace da abin da zai yiwu. A canza ko a dakatar da abin da ke cutarwa.",
+    "Bayanai cikin Turanci",
+    "Sauke jagorar tattaunawa",
+    "Harshe",
+    "Shawara mai zaman kanta ta jama’a. Babu talla da aka biya.",
+    "Me za ka canza?",
+    "Wa ke amfana, wa ke ɗaukar haɗari, kuma wa zai iya canza shawarar?",
+    "Muna son ci gaba ya ba mu ƙarin lokaci tare da ƙaunatattu, ’yancin zaɓar yadda za mu rayu da duniya mai lafiya ga masu zuwa.",
+    "Me za mu iya yi tare?",
+    "Me ci gaba zai iya sa ya yiwu?",
+    "Ka yi tunanin ƙarin lokaci tare da ƙaunatattu, tsaro na tattalin arziki, lafiya da ilimi masu sauƙin samu, duniya mai lafiya da dama ga al’ummomi masu zuwa. Binciken kimiyya da bincike mai alhaki na iya faɗaɗa waɗannan damammaki.",
+    "Waɗannan abubuwa ne masu yiwuwa, ba alkawura ba. Ana buƙatar sa hannun jama’a, hujjoji, daidaitacciyar dama da ba da lissafi."
   ]
 };
   const translations = {
+    id: { skip_to_content: "Lewati ke konten utama", language_label: "Pilih bahasa", larger_text: "Perbesar teks", high_contrast: "Kontras tinggi", reduced_motion: "Kurangi gerakan", share_page: "Bagikan", share_shared: "Dibagikan", share_copied: "Disalin", share_failed: "Gagal menyalin", accessibility_title: "Aksesibilitas", accessibility_text: "Ubah bahasa antarmuka, perbesar teks, tingkatkan kontras, atau kurangi gerakan. Konten halaman tetap dalam bahasa Inggris." },
     en: {
       site_name: "OneTomorrow",
       tagline: "Integrity builds tomorrow.",
@@ -656,8 +1218,46 @@
     }
   };
 
+  // Every available content language must be recognized even when its controls
+  // still fall back to English.
+  Object.keys(copy).forEach(language => {
+    if (!translations[language]) translations[language] = {};
+  });
+  Object.assign(translations["ar-EG"], {language_label:"اللغة", skip_to_content:"روح للمحتوى الرئيسي", larger_text:"كبّر الخط", high_contrast:"تباين أعلى", reduced_motion:"قلّل الحركة", share_page:"شارك", share_shared:"تمت المشاركة", share_copied:"اتنسخ", share_failed:"النسخ ما تمّش", accessibility_title:"إمكانية الوصول"});
+  Object.assign(translations.vi, {language_label:"Ngôn ngữ", skip_to_content:"Chuyển đến nội dung chính", larger_text:"Chữ lớn hơn", high_contrast:"Tương phản cao", reduced_motion:"Giảm chuyển động", share_page:"Chia sẻ", share_shared:"Đã chia sẻ", share_copied:"Đã sao chép", share_failed:"Không thể sao chép", accessibility_title:"Trợ năng"});
+  Object.assign(translations.mr, {language_label:"भाषा", skip_to_content:"मुख्य मजकुराकडे जा", larger_text:"मोठा मजकूर", high_contrast:"जास्त कॉन्ट्रास्ट", reduced_motion:"हालचाल कमी करा", share_page:"शेअर करा", share_shared:"शेअर केले", share_copied:"कॉपी केले", share_failed:"कॉपी झाले नाही", accessibility_title:"सुलभता"});
+  Object.assign(translations.te, {language_label:"భాష", skip_to_content:"ప్రధాన విషయానికి వెళ్లండి", larger_text:"పెద్ద అక్షరాలు", high_contrast:"అధిక కాంట్రాస్ట్", reduced_motion:"కదలిక తగ్గించండి", share_page:"పంచుకోండి", share_shared:"పంచుకున్నారు", share_copied:"కాపీ అయింది", share_failed:"కాపీ కాలేదు", accessibility_title:"సౌలభ్యం"});
+  Object.assign(translations.pcm, {language_label:"Language", skip_to_content:"Go main content", larger_text:"Make text bigger", high_contrast:"Increase contrast", reduced_motion:"Reduce movement", share_page:"Share", share_shared:"Shared", share_copied:"Copied", share_failed:"Copy no work", accessibility_title:"Accessibility"});
+  Object.assign(translations.ha, {language_label:"Harshe", skip_to_content:"Je zuwa babban bayani", larger_text:"Ƙara girman rubutu", high_contrast:"Ƙara bambancin launi", reduced_motion:"Rage motsi", share_page:"Raba", share_shared:"An raba", share_copied:"An kwafa", share_failed:"Ba a kwafa ba", accessibility_title:"Sauƙin amfani"});
+  Object.assign(translations.ur, {language_label:"زبان", skip_to_content:"مرکزی مواد پر جائیں", larger_text:"متن بڑا کریں", high_contrast:"زیادہ تضاد", reduced_motion:"حرکت کم کریں", share_page:"شیئر کریں", share_shared:"شیئر ہو گیا", share_copied:"کاپی ہو گیا", share_failed:"کاپی نہ ہو سکا", accessibility_title:"رسائی"});
+  Object.assign(translations.ru, {language_label:"Язык", skip_to_content:"Перейти к основному содержимому", larger_text:"Увеличить текст", high_contrast:"Высокая контрастность", reduced_motion:"Меньше движения", share_page:"Поделиться", share_shared:"Отправлено", share_copied:"Скопировано", share_failed:"Не удалось скопировать", accessibility_title:"Доступность"});
+  Object.assign(translations.ja, {language_label:"言語", skip_to_content:"本文へ移動", larger_text:"文字を大きく", high_contrast:"高コントラスト", reduced_motion:"動きを減らす", share_page:"共有", share_shared:"共有しました", share_copied:"コピーしました", share_failed:"コピーできませんでした", accessibility_title:"アクセシビリティ"});
+  Object.assign(translations.bn, {
+    language_label: "ভাষা", skip_to_content: "মূল বিষয়বস্তুতে যান",
+    larger_text: "লেখা বড় করুন", high_contrast: "বেশি বৈসাদৃশ্য",
+    reduced_motion: "গতি কমান", share_page: "ভাগ করুন",
+    share_shared: "ভাগ করা হয়েছে", share_copied: "কপি হয়েছে",
+    share_failed: "কপি করা যায়নি", accessibility_title: "সুবিধাজনক ব্যবহার"
+  });
   const fallback = translations.en;
-  const rtlLangs = ["ar", "fa", "he", "ur", "ps", "sd", "ug", "yi"];
+  // These draft locales currently translate only the listed core strings.
+  const partialLocales = ["bn","ur","ru","ja","pcm","ar-EG","mr","vi","te","ha"];
+  const partialNotices = {"bn": "কিছু বিষয়বস্তু অনূদিত। বাকি অংশ ইংরেজিতে। অনুবাদগুলো পর্যালোচনার অপেক্ষায় থাকা খসড়া।", "ur": "کچھ مواد ترجمہ شدہ ہے اور باقی انگریزی میں ہے۔ ترجمے مسودے ہیں جن کا جائزہ باقی ہے۔", "ru": "Часть текста переведена, остальное на английском. Переводы черновые и ожидают проверки.", "ja": "一部を翻訳しています。その他の内容は英語です。翻訳は確認前の下書きです。", "pcm": "Some content don get translation. The rest dey English. The translations na draft wey need review.", "ar-EG": "بعض المحتوى مترجم والباقي بالإنجليزي. الترجمات مسودات ولسه محتاجة مراجعة.", "mr": "काही मजकूर अनुवादित आहे. इतर मजकूर इंग्रजीत आहे. अनुवाद मसुदे असून त्यांचे परीक्षण बाकी आहे.", "vi": "Một số nội dung đã được dịch, phần còn lại bằng tiếng Anh. Bản dịch là bản nháp đang chờ xem xét.", "te": "కొంత విషయం అనువదించబడింది. మిగతాది ఆంగ్లంలో ఉంది. అనువాదాలు సమీక్షించాల్సిన ముసాయిదాలు.", "ha": "An fassara wasu bayanai. Sauran suna cikin Turanci. Fassarar farko ce da ake bukatar a duba."};
+  const defaultPartialIndices = new Set(["0","1","2","3","4","5","6","14","15","28","29","40","45"]);
+  // Every non-English main-page translation is a draft; detailed sections remain English.
+  Object.assign(partialNotices, {
+    id:"Sebagian konten diterjemahkan; sisanya dalam bahasa Inggris. Terjemahan masih berupa draf yang menunggu peninjauan.",
+    es:"Parte del contenido está traducido; el resto está en inglés. Las traducciones son borradores pendientes de revisión.",
+    fr:"Une partie du contenu est traduite ; le reste est en anglais. Les traductions sont des ébauches à réviser.",
+    pt:"Parte do conteúdo está traduzida; o restante está em inglês. As traduções são rascunhos que aguardam revisão.",
+    de:"Ein Teil des Inhalts ist übersetzt; der Rest ist auf Englisch. Die Übersetzungen sind ungeprüfte Entwürfe.",
+    "zh-CN":"部分内容已翻译，其余内容为英语。译文为尚待审核的草稿。",
+    ar:"بعض المحتوى مترجم والباقي باللغة الإنجليزية. الترجمات مسودات لم تُراجع بعد.",
+    hi:"कुछ सामग्री का अनुवाद किया गया है; बाकी अंग्रेज़ी में है। अनुवाद समीक्षा की प्रतीक्षा में मसौदे हैं।",
+    sw:"Baadhi ya maudhui yametafsiriwa; mengine yako kwa Kiingereza. Tafsiri ni rasimu zinazosubiri ukaguzi."
+  });
+  const fullCoreDraftLocales = ["bn","ru","ja","ur","vi","ar-EG","mr","te","pcm","ha"];
+  const rtlLangs = ["ar-EG", "ar", "fa", "he", "ur", "ps", "sd", "ug", "yi"];
   const langSelect = document.getElementById("languageSelect");
 
   function getStored(key){
@@ -700,28 +1300,46 @@
   function applyTranslations(lang){
     const chosen = normalizeLang(lang);
     const dict = getDict(chosen);
-    const dir = rtlLangs.includes(chosen.split("-")[0]) ? "rtl" : "ltr";
+    const dir = rtlLangs.includes(chosen) || rtlLangs.includes(chosen.split("-")[0]) ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(element => {
       const key = element.getAttribute("data-i18n");
       if(Object.prototype.hasOwnProperty.call(dict, key)) {
         element.textContent = dict[key];
-        tagElement(element, chosen, dir);
+        const actual = chosen !== "en" && (!translations[chosen] || !Object.prototype.hasOwnProperty.call(translations[chosen], key)) ? "en" : chosen;
+        tagElement(element, actual, actual === "en" ? "ltr" : dir);
       }
     });
     const core = document.body.classList.contains("core");
     const strings = copy[chosen];
     document.querySelectorAll("[data-copy]").forEach(el => {
       el.textContent = strings[el.dataset.copy];
-      tagElement(el, chosen, dir);
+      const actual = partialLocales.includes(chosen) && !fullCoreDraftLocales.includes(chosen) && !defaultPartialIndices.has(el.dataset.copy) ? "en" : chosen;
+      tagElement(el, actual, actual === "en" ? "ltr" : dir);
     });
+    const notice = document.querySelector("#partial-language-notice");
+    if(notice) {
+      notice.hidden = chosen === "en";
+      if(!notice.hidden){
+        const noticeLanguage = partialNotices[chosen] ? chosen : "en";
+        notice.textContent = partialNotices[chosen] || "Some content is translated. Other content is in English. Translations are drafts awaiting review.";
+        tagElement(notice, noticeLanguage, noticeLanguage === "en" ? "ltr" : dir);
+        notice.setAttribute("dir", noticeLanguage === "en" ? "ltr" : dir);
+      }
+    }
     if(core){
       document.documentElement.lang = chosen;
       document.documentElement.dir = dir;
       document.title = document.querySelector("h1").textContent + " | OneTomorrow";
       document.querySelector("meta[name=description]").content = document.querySelector(".lead p").textContent;
-      document.querySelector("label[for=languageSelect]").textContent = strings[40];
+      const languageLabel = document.querySelector("label[for=languageSelect]");
+      languageLabel.textContent = strings[40];
+      tagElement(languageLabel, chosen, dir);
       const note = document.querySelector("#note");
-      if(!note.dataset.edited) note.value = strings[12];
+      if(!note.dataset.edited) {
+        note.value = strings[12];
+        tagElement(note, partialLocales.includes(chosen) && !fullCoreDraftLocales.includes(chosen) ? "en" : chosen, partialLocales.includes(chosen) && !fullCoreDraftLocales.includes(chosen) ? "ltr" : dir);
+        note.setAttribute("dir", "auto");
+      }
       document.querySelector("#result").textContent = "";
     }
     const share = document.querySelector("[data-share-page]");
@@ -807,9 +1425,11 @@
 
   function initShareButton(){
     const header = document.querySelector(".site-header");
-    if(!header || header.querySelector("[data-share-page]")) return;
-    const button = document.createElement("button");
-    const status = document.createElement("span");
+    if(!header) return;
+    const button = header.querySelector("[data-share-page]");
+    const status = header.querySelector(".share-status");
+    if(!button || !status) return;
+    button.disabled = false;
     button.type = "button";
     button.className = "share-button";
     button.setAttribute("data-share-page", "");
@@ -818,8 +1438,6 @@
     button.textContent = fallback.share_page;
     status.className = "share-status sr-only";
     status.setAttribute("aria-live", "polite");
-    header.appendChild(button);
-    header.appendChild(status);
     button.addEventListener("click", () => {
       sharePage()
         .then(key => showShareResult(button, status, key || "share_page"))
@@ -963,6 +1581,12 @@
   });
 
   initShareButton();
+  // The optional share-consent prototype never creates a tracking link.
+  if (/^#ot-share=/.test(window.location.hash)) {
+    const consentScript = document.createElement('script');
+    consentScript.src = '/assets/share-consent-v1.js';
+    document.head.appendChild(consentScript);
+  }
   const note = document.querySelector("#note");
   if(note){
     const result = document.querySelector("#result");
@@ -970,6 +1594,7 @@
     button.hidden = false;
     note.addEventListener("input", () => {
       note.dataset.edited = "yes";
+      note.removeAttribute("lang");
       result.textContent = "";
     });
     button.addEventListener("click", async () => {

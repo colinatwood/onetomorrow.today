@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const {prepare}=require('./review-contact-suggestion.js');
+const register={schema_version:1,records:[]};
+const review={suggested_url:'https://example.gov/officials',id:'example-office',country_code:'us',jurisdiction:'Example region',level:'Local',role:'Council',scope:'Example area only',email:'office@example.gov',source_url:'https://example.gov/officials',date:'2026-12-22',review_after:'2027-03-22',note:'Official source checked',checklist:{official_authority:true,jurisdiction_and_role:true,public_email:true,no_private_data:true},evidence:{authority_url:'https://example.gov/officials',jurisdiction_url:'https://example.gov/officials',email_url:'https://example.gov/officials'},reviewers:['reviewer-one','reviewer-two']};
+const added=prepare(register,review);
+assert.equal(register.records.length,0);
+assert.equal(added.records[0].events[0].email,'office@example.gov');
+const amended=prepare(added,{...review,email:'new@example.gov',date:'2027-01-01'});
+assert.deepEqual(amended.records[0].events.map(e=>e.email),['office@example.gov','new@example.gov']);
+assert.throws(()=>prepare(register,{...review,suggested_url:'https://example.gov/lookup?address=private'}));
+assert.throws(()=>prepare(register,{...review,source_url:'https://elsewhere.example/'}));
+assert.throws(()=>prepare(register,{...review,street_address:'not allowed'}));
+assert.throws(()=>prepare(register,{...review,reviewers:['same','SAME']}));
+assert.throws(()=>prepare(register,{...review,evidence:{...review.evidence,email_url:'http://example.gov'}}));
+assert.throws(()=>prepare(register,{...review,checklist:{...review.checklist,public_email:false}}));
+assert.throws(()=>prepare(added,{...review,date:'2026-01-01'}));
+assert.throws(()=>prepare(added,{...review,jurisdiction:'Different area'}));
+console.log('Contact suggestion: review gating, minimization, source match and history tests passed.');

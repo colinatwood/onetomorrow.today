@@ -1,39 +1,31 @@
-# Historical handoff — superseded
+# OneTomorrow draft: review and release handoff
 
-This document describes the earlier reply-form version. The current draft retires the form and endpoint. Do not use this historical handoff as current deployment instructions.
+Prepared December 21, 2026. This is a handoff for the cumulative local draft, not proof that it has been published. The website owner intends to update the site when ready. No release is authorized by this document.
 
-# OneTomorrow website review and deployment handoff
+## What is in the draft
 
-Draft prepared December 18, 2026. The supplied source archive identifies base commit `7277fc76135149c9e477f692638a5ccdabefa807`. The remote branch and actual hosting configuration have not been verified. The complete cumulative review ZIP and patch are alternatives for reviewing the same work; the patch is relative to the supplied archive, not to any later remote changes.
+The draft includes the five-horizon roadmap and backlog, transparency and AGE decision materials, representative directory and Maine pathway, seven outreach templates, a limited government-action tracker, and accessibility and language drafts. It retires the old signup endpoint without reading submissions. The optional direct-email and directory-review services are separate, disabled-by-default proposals. They are not demonstrated production services. No mailing list is provided.
 
-## What this change contains
+## Reconcile before applying
 
-- A simpler homepage, Start here pathway, existing-response comparison, community conversation guide, proposed AI accountability and shared-benefits commitments, and a decision worksheet.
-- Clearer governance, status, privacy and accessibility language, with unverified claims identified as such.
-- A reply-only contact form: email and affirmative permission for one reply; no newsletter subscription. The email provider accepting a request is not proof of inbox delivery. Existing project-side analytics are disabled; host and provider logs may still exist.
-- Planning documents for transparency, privacy features and accessibility verification. Weekly updates, full-page translation, aggregate location/visit analytics and verified deletion operations are not implemented.
+1. In an authenticated repository checkout, identify the actual current production branch and commit, working-tree changes and Cloudflare Pages production deployment. Keep existing work intact. The local patch was generated from a synthetic local baseline described as “baseline after PR 29”; its local commit ID is not necessarily present on GitHub. Do not assume that current `main` or the deployed version matches it.
+2. Create a review branch from the actual production branch. Save the latest cumulative patch outside the repository. Run `git apply --check /absolute/path/to/latest-cumulative.patch` before applying it. If the check fails, inspect and reconcile the affected files deliberately; do not force-apply. A passing check establishes applicability, not complete equivalence, safety or deployment readiness.
+3. Inspect the whole diff, new files, build output, retired routes, security headers, accessibility and privacy wording, generated assets and external links. Confirm current provider configuration and operational ownership. The code and simulated provider tests cannot verify those settings.
 
-## Review against the real repository
+## Validate in a preview
 
-1. Identify the actual repository, the production branch, current HEAD, existing deployment trigger and any open work. Do not assume the archive equals current production. Retrieve the current branch through a normal authenticated GitHub session with certificate verification enabled; do not share passwords or tokens.
-2. Create a separate review branch from the current production branch. Compare its history with base commit `7277fc76135149c9e477f692638a5ccdabefa807`; if the commit is unavailable or history differs, compare source files carefully. Preserve intervening work.
-3. Save the cumulative patch outside the repository and run `git apply --check /absolute/path/to/OneTomorrow_Website_Changes_v15.patch` from the review branch. A passing check only means the patch applies cleanly; it does not prove the branch is equivalent to the original base or that the result is safe. If it fails or upstream changes overlap, reconcile changes deliberately; do not force-apply or replace the remote branch with the ZIP.
-4. Apply only after review of compatibility; inspect `git diff` and untracked files, including changes to contact behavior, `_redirects`, sitemap, configuration and privacy statements. Confirm new route links and that `/start-here` replacing the older redirect is intended. Review the actual provider configuration and content claims with the owner.
-5. Prepare a reviewable pull request or equivalent; do not merge into an automatically deployed branch until the checks and review below are complete and the publisher is ready.
+- Install dependencies using the repository lockfile. Run `npm test` and `npm run build`; run Playwright and axe where a working browser is installed. Test navigation, keyboard, screen readers, zoom, mobile, language fallbacks and no-JavaScript behavior with appropriate reviewers. Automated checks do not establish accessibility.
+- Check the five-horizon status page, transparency page, directory filtering, Maine ambiguity guidance, outreach templates, review worksheets, privacy and deletion notices, and the disabled-service messages. Verify external sources separately. The current translations are drafts and not fully reviewed.
+- Confirm actual Cloudflare Pages build command and output directory, production branch, custom-domain status, headers and redirect behavior. This repository intends `npm run build` and `dist`, but account settings must be inspected. Confirm rollback and who can perform it.
+- Inventory actual logging, rate limits, security, email-provider retention, historic data, backups, deletion and access. Avoid recording visitor message bodies. Verify project contact and response capacity. Update public statements to match evidence.
+- Keep optional direct sending and directory reviews disabled until their separate setup and validation in `DIRECT_SENDING_SETUP.md` and `DIRECTORY_REVIEW_SETUP.md` are complete, including controlled test resources, abuse and cost limits, provider privacy settings, responsible operators and accessible error handling. The review queue does not automatically notify an AI or maintainer. Do not use real constituents or send messages to representatives as test data.
 
-## Verification before a release decision
+## When the owner requests release
 
-- Run `npm ci`, `npm test`, `npm run build`, and `npx playwright install --with-deps chromium` followed by `npm run test:a11y` in an appropriate environment. The existing browser suite fails only on serious/critical axe findings: inspect all findings. Complete the manual tests in `docs/ACCESSIBILITY_VERIFICATION_PLAN.md`, including keyboard, screen readers, zoom, language and tests with disabled people.
-- Test all new routes and internal links in the real preview, including `/start-here`, `/responses`, `/conversation`, `/shared-benefits`, `/decision-guide`, `/governance`, `/privacy` and `/accessibility`. Confirm actual redirect behavior and no JavaScript operation.
-- Use a non-production inbox and sandbox credentials to test valid and invalid reply requests, origin handling, provider rejection, timeouts and no-JavaScript feedback. Do not use real visitor addresses. A successful provider response does not confirm a message reached the inbox. Verify Cloudflare Pages functions are deployed with the build output and that `RESEND_API_KEY`, `JOIN_FROM` and `JOIN_TO` are configured as appropriate, without exposing secrets.
-- Inventory all hosting, email and security providers, their actual logs, data flows, retention, backups, location, access and deletion capabilities; verify the public privacy notice against that evidence. Inspect both code and provider settings, including any historical analytics or existing data. Determine who handles access and deletion requests. Disable any feature whose public commitments cannot be met.
-- Check the real Cloudflare build command and output directory, preview behavior, production domain and rollback procedure. The source repository says the intended output is `dist`; actual deployment settings are unknown. Review CSP, headers and third-party requests in the preview. No traffic or impact measurement should be enabled without addressing the privacy gates in `docs/PRIVACY_FUTURE_FEATURE_GATES.md`.
-- Verify funding, roles, correction/contact capacity and public claims before representing them as established. Record unresolved review findings, independent criticism, decisions and accessibility limitations.
+Open a reviewable PR against the verified branch, wait for required checks and resolve review findings. Confirm before merging that the actual repository and hosting settings match the intended release. Record the deployed commit, build, domain and review limitations. Run the production smoke check only after deployment and from a trusted environment; bot protection may block automated requests. `npm run test:live` checks pages and headers; `VERIFY_CONTENT=1` additionally compares listed assets, but neither proves privacy, accessibility or live service operation. Test both hostnames separately if both are intended to work.
 
-## Release and rollback
+A rollback must use the verified hosting or repository procedure and must be checked afterward. Rolling back code does not erase messages, logs or backups already processed.
 
-After the authorized publisher decides the reviewed changes are ready, follow the repository's actual release procedure. Record the before and after commits and the deployment ID. Check the live routes and privacy, contact and accessibility behavior using test data. Monitor for errors without collecting unnecessary personal data. If a release fails or causes a serious regression, use the verified hosting rollback procedure or revert the relevant commit; verify the prior version returns. A rollback does not automatically remove emails, logs or other records already processed, so handle those separately under verified provider procedures.
+## Current limits
 
-## Current evidence
-
-For the supplied archive and local draft, `npm test`, `npm run build`, ZIP integrity and `git apply --check` passed. Browser/axe and manual accessibility checks were not run: the available environment lacks the necessary installed Playwright dependencies and Chromium executable. The live site, real provider settings and current repository have not been verified by this handoff.
+Local automated checks and the build have passed for the draft. Browser/assistive-technology testing, production settings, actual deployment, old data, translation quality, maintainers and budgets remain unverified. The latest cumulative patch is an alternative delivery artifact, not a statement that a PR has been created or the site updated.

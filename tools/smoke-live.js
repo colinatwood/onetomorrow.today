@@ -15,6 +15,8 @@ const pages = {
   "/topics": /Searchable topic index/i,
   "/status": /Program status/i,
   "/governance": /Public contribution paths/i,
+  "/transparency": /Trust begins with what you can see/i,
+  "/find-representatives": /Find an office and prepare a message/i,
   "/why": /transparent by design/i,
   "/plan": /First 90 days/i,
   "/learn": /cognitive sovereignty/i,
@@ -40,7 +42,7 @@ async function checkRevision() {
   if (process.env.VERIFY_CONTENT !== "1") return;
   // Cloudflare may rewrite HTML to inject challenge and email-protection code,
   // so compare an unmodified static asset to confirm the new revision landed.
-  for(const asset of ["script.js","assets/together-v1.css","assets/resources-v1.css","assets/together-card.png","assets/conversation-kit.txt"]){
+  for(const asset of ["script.js","assets/together-v2.css","assets/resources-v1.css","assets/together-card.png","assets/conversation-kit.txt","assets/representative-composer-v5.js","assets/direct-representative-send-v1.js","assets/directory-review-v1.js","assets/outreach-templates-v1.json","assets/representative-templates.txt","assets/local-outreach-guide.txt","assets/community-conversation-worksheet.txt","assets/adaptive-review-worksheet.txt","assets/government-actions-v1.json"]){
   const response = await fetch(`${ORIGIN}/${asset}`);
   if (!response.ok) throw new Error(`${asset}: HTTP ${response.status}`);
   const expected = fs.readFileSync(path.join(ROOT, asset));

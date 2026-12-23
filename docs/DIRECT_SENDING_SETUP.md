@@ -1,0 +1,31 @@
+# Direct representative email — deployment and deletion notes
+
+The feature is unfinished and disabled unless explicitly configured. It sends from an authenticated project address and uses a visitor-supplied, unverified Reply-To address. It does not establish the visitor's identity or guarantee delivery. The existing email-app draft works independently.
+
+## Privacy facts and open limits
+
+Cloudflare documents individual Email Service events, including sender, recipient, subject and message ID, retained for 31 days. New sending domains have email preview enabled by default. Preview may store full text and headers for about seven days while enabled. Before sending any real message, the operator can turn off preview in Cloudflare Email Sending > sending domain > Settings. The application cannot verify that dashboard setting. MAIL_PREVIEW_OFF_ACK is an operator attestation only, not a technical check.
+
+The application is designed not to store messages, reply addresses, or references in a project database, filesystem, queue or application logs. Cloudflare's sending, challenge, rate-limiting, networking and security services and the receiving office process information and may retain records. Cloudflare's documented event dataset is not aggregate-only. Check actual account settings, optional webhooks and logging integrations, backups, access controls, and retention before use. Do not enable request-body or email-preview logging.
+
+The delete-data page provides a clear-fields control for drafts and explains how to request deletion from the project, Cloudflare and the receiving office. A provider reference is returned to the visitor once if Cloudflare supplies one. The project does not store it. We have not verified whether a provider will use that reference to identify and delete an event. The project contact address was inherited from the prior privacy page and its delivery and response capability are unverified. There is no confirmed ability to recall sent messages or delete every provider record, backup or public record. Do not promise these abilities.
+
+## Technical configuration
+
+The static site is a Cloudflare Pages project. The Pages Function at /api/representative-send forwards to a separate Worker through the REPRESENTATIVE_SENDER service binding. The Worker source is workers/representative-sender.js. Cloudflare documents only a subset of Worker bindings for Pages Functions; validate the service binding and deployment in the actual account. No Worker configuration is installed by this draft.
+
+The Worker requires MAIL_ENABLED=true; MAIL_PREVIEW_OFF_ACK=true; EMAIL as a Cloudflare send_email binding; SEND_LIMITER as a rate-limit binding; TURNSTILE_SITE_KEY and TURNSTILE_SECRET; SITE_ORIGIN as one exact HTTPS origin; MAIL_FROM as an authenticated project sending address; and MAIL_RECIPIENTS as a comma-separated list of verified public office email addresses. The secret belongs in Cloudflare's secret store, not source control. Keep MAIL_ENABLED unset or false unless configuration, privacy settings and operation have been checked. The ACK is an attestation and cannot detect later configuration drift.
+
+Turnstile's action must be representative_send and its widget must allow the chosen hostname. The endpoint checks origin, content type, a bounded JSON body, approved recipient, address and message validity, rate limit, and the server-side Turnstile result including hostname and action. Rate limiting uses the connecting IP, which Cloudflare processes. Cloudflare describes its rate limits as approximate and per location, so they are not a complete anti-abuse solution. The approved-recipient list intentionally restricts the pilot; verify each address from a current public official source and expand it as practical. No address is preconfigured. Reply-To ownership is not verified.
+
+Cloudflare says the Workers Free plan can send only to verified destination addresses, while arbitrary recipients require a Workers Paid plan with a sending domain. Check the account's plan, quotas and current pricing. Recurring costs are operational expenses and do not require project-specific monetization.
+
+## Verify without contacting a public office
+
+1. Run npm test and npm run build. Run npm run test:a11y with an installed browser. The unit tests use fake addresses and a mocked sending binding. They do not send mail.
+2. In a preview environment, configure only a test sending domain and a destination mailbox controlled by the operator. Check email preview is off in that domain's settings, then set the attestation. Configure the Worker and Pages service binding for that preview. Do not use a real constituent's information.
+3. Check blocked origin, missing safeguards, expired challenge, invalid or unapproved recipient, rate-limit response, provider error and unavailable service. Confirm the UI accurately says accepted rather than delivered. Test keyboard access, screen-reader announcements, mobile layout and clearing the fields. Confirm no request body or secret is recorded in project logs.
+4. Inspect the provider dashboard and request configuration and deletion details from Cloudflare. Confirm whether a single sending-event record or preview can be removed early, how a visitor can request it without disclosing excessive information, and whether the project mailbox actually receives and answers requests. Update public text with what is verified.
+5. Review the unresolved privacy and abuse risks, translate the interface and notices, and publish only after the user has an accurate account of the limits. Keep the existing email-app path available. Production activation requires account-specific service setup; this draft does not configure or enable it.
+
+References: https://developers.cloudflare.com/email-service/observability/metrics-analytics/ ; https://developers.cloudflare.com/email-service/configuration/domains/ ; https://developers.cloudflare.com/pages/functions/bindings/ ; https://developers.cloudflare.com/email-service/api/send-emails/workers-api/ ; https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/ ; https://developers.cloudflare.com/turnstile/get-started/server-side-validation/ ; https://www.cloudflare.com/privacypolicy/

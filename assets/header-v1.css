@@ -1,0 +1,16 @@
+.site-header.mast{display:block;min-width:0}
+.site-header .header-primary,.site-header .header-secondary{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;min-width:0;width:100%}
+.site-header .header-primary{justify-content:space-between}
+.site-header .header-secondary{justify-content:flex-end;margin-top:.55rem}
+.site-header .site-nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:.6rem;max-width:100%;min-width:0;white-space:normal}
+.site-header .site-nav a,.site-header .header-secondary>a,.site-header .share-button{min-height:2.75rem;display:inline-flex;align-items:center;padding:.55rem .65rem}
+.site-header .header-options{max-width:100%;min-width:0;border:0;padding:0;position:static}
+.site-header .header-options summary{cursor:pointer;min-height:2.75rem;padding:.55rem .7rem;border:1px solid;border-radius:.6rem}
+.site-header .header-options-content{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;padding:.75rem 0;max-width:100%}
+.site-header .header-options-content label{display:block}
+.site-header .header-options-content select{max-width:100%}
+.site-header .header-toggles,.site-header .header-policies{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;max-width:100%}
+.site-header .header-policies{width:100%;justify-content:flex-start;font-size:.9rem}
+.site-header .header-policies a{padding:.45rem}
+.site-header :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:850px){.site-header .header-primary,.site-header .header-secondary{justify-content:flex-start}.site-header .header-primary .site-nav{order:initial;width:auto;justify-content:flex-start}.site-header .header-options{flex:0 1 auto}}

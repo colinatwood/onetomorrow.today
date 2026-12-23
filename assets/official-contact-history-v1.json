@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "us-me-frenchboro-town-office",
+      "jurisdiction": "Frenchboro, Maine, United States",
+      "level": "Local",
+      "role": "Town Office — general contact",
+      "scope": "A starting point for Frenchboro municipal matters. Confirm the office or board responsible for your issue.",
+      "events": [
+        {
+          "date": "2026-12-22",
+          "status": "unverified",
+          "email": "frenchboro@gmail.com",
+          "source_url": "https://frenchboro.maine.gov/contact-information-2/",
+          "note": "Town website identifies this as its general office email. Directly reviewed; a fresh review is needed before outreach. Awaiting independent second review.",
+          "review_after": "2027-03-22"
+        }
+      ],
+      "country_code": "us"
+    },
+    {
+      "id": "gh-ashaiman-parliament-seat",
+      "jurisdiction": "Ashaiman constituency, Ghana",
+      "level": "National",
+      "role": "Member of Parliament for Ashaiman — Ernest Henry Norgbey",
+      "scope": "National parliamentary representative for Ashaiman. Constituency boundaries and officeholders can change.",
+      "events": [
+        {
+          "date": "2026-12-22",
+          "status": "unverified",
+          "email": "ehnorgbey@parliament.gh",
+          "source_url": "https://www.parliament.gh/members?mp=94035",
+          "note": "Official parliamentary profile lists the constituency and email. Directly reviewed; confirm the current officeholder and address before outreach. Awaiting independent second review.",
+          "review_after": "2027-03-22"
+        }
+      ],
+      "country_code": "gh"
+    },
+    {
+      "id": "gb-house-commons-enquiry-service",
+      "jurisdiction": "United Kingdom",
+      "level": "National",
+      "role": "House of Commons Enquiry Service",
+      "scope": "Information service for questions about the Commons and finding an MP; not an elected representative and not a channel guaranteed to advance policy proposals.",
+      "country_code": "gb",
+      "events": [
+        {
+          "date": "2026-12-22",
+          "status": "unverified",
+          "email": "hcenquiries@parliament.uk",
+          "source_url": "https://www.parliament.uk/site-information/contact-us/house-of-commons-enquiry-service/",
+          "note": "Parliament describes an enquiry service and publishes this email. Checked once; independent review is pending.",
+          "review_after": "2027-03-22"
+        }
+      ]
+    },
+    {
+      "id": "nz-parliament-information-service",
+      "jurisdiction": "New Zealand",
+      "level": "National",
+      "role": "Parliamentary Information Service",
+      "scope": "Information about the New Zealand Parliament; not an individual MP. The office asks people emailing to include a contact telephone number, which is the visitor’s choice.",
+      "country_code": "nz",
+      "events": [
+        {
+          "date": "2026-12-22",
+          "status": "unverified",
+          "email": "parlinfo@parliament.govt.nz",
+          "source_url": "https://www.parliament.nz/Contact-us",
+          "note": "Parliament lists this information service and email on its contact page. Checked once; independent review is pending.",
+          "review_after": "2027-03-22"
+        }
+      ]
+    },
+    {
+      "id": "global-itu-general-inquiries",
+      "jurisdiction": "International — International Telecommunication Union",
+      "level": "Global",
+      "role": "International Telecommunication Union — general enquiries",
+      "scope": "General enquiries for a United Nations specialized agency; this is not an elected representative or a guaranteed route for policy proposals.",
+      "country_code": "global",
+      "events": [
+        {
+          "date": "2026-12-22",
+          "status": "unverified",
+          "email": "itumail@itu.int",
+          "source_url": "https://www.itu.int/en/about/Pages/contact.aspx",
+          "note": "ITU contact page identifies the general enquiries email. Checked once; independent review is pending.",
+          "review_after": "2027-03-22"
+        }
+      ]
+    },
+    {
+      "id": "global-ilo-general-inquiries",
+      "jurisdiction": "International — International Labour Organization",
+      "level": "Global",
+      "role": "International Labour Organization — general enquiries",
+      "scope": "General contact for an international labour organization; this is not a constituency representative or a guaranteed route for policy proposals.",
+      "country_code": "global",
+      "events": [
+        {
+          "date": "2026-12-22",
+          "status": "unverified",
+          "email": "ilo@ilo.org",
+          "source_url": "https://www.ilo.org/about-ilo/ilo-headquarters-access-and-facilities-practical-information",
+          "note": "ILO headquarters information lists the general email. Checked once; independent review is pending.",
+          "review_after": "2027-03-22"
+        }
+      ]
+    }
+  ]
+}

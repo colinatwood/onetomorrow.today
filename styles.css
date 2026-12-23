@@ -319,6 +319,15 @@ strong {
   border-bottom: 1px solid var(--line);
 }
 
+/* The transparency link is outside the primary navigation on a light masthead. */
+.site-header.mast .header-secondary > a {
+  color: #103c37;
+}
+
+body.high-contrast .site-header.mast .header-secondary > a {
+  color: #000;
+}
+
 .brand {
   display: flex;
   align-items: center;
