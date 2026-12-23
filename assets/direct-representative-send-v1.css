@@ -1,0 +1,4 @@
+#directSendArea { margin-top: 1.5rem; }
+#directConsent { width: auto; margin-inline-end: .4rem; }
+#directFields[hidden], #composeEmail[hidden], #composer[hidden] { display: none; }
+#directChallenge { margin: 1rem 0; }

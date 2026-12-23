@@ -1,0 +1,46 @@
+# Representative directory coverage
+
+Initial review 21 December 2026; Ghana and Nigeria entries reviewed 22 December 2026. These are official starting points, not a guarantee that every person, office or government level is represented. A visitor independently decides whether to open a directory. The page filters links locally; it does not send the selection or community field to directory sites. Once a visitor opens another site or enters information there, its privacy practices apply.
+
+| Area | Level shown | Official source | Limits |
+| --- | --- | --- | --- |
+| United States, Maine | State | https://www.legislature.maine.gov/house/house/MemberProfiles/ContactYourLegislator | Maine only; House and Senate contact guidance, check district and current office. |
+| United States, Vermont | State | https://legislature.vermont.gov/people/ | Vermont only; search legislature by name or town. |
+| Chile | National | https://www.camara.cl/diputados/diputados.aspx | Chamber of Deputies; filter by region, commune or district; Spanish. Other offices and levels require separate sources. |
+| Sri Lanka | National | https://www.parliament.lk/en/members-of-parliament/mp-listing | Parliamentary directory with district filter; other levels need separate sources. |
+| United States | Local, state and national starting points | https://www.usa.gov/elected-officials | Links lead to separate directories. Check actual jurisdiction and contact methods. |
+| United Kingdom | Local | https://www.gov.uk/find-local-council | Finds council websites, which determine their own contact routes. |
+| United Kingdom | State/provincial selection | https://members.parliament.uk/Help/FindYourMp | Guidance linking to devolved parliaments and assemblies, not a single matched official. |
+| Canada, British Columbia | Provincial | https://www.leg.bc.ca/members/ | British Columbia only; find an MLA by community or constituency. |
+| Canada | Provincial and territorial starting points | https://library-biblio.parl.ca/sites/ParlInfo/default/fr_CA/InformationSite/indexaz | French-language Library of Parliament A–Z index; find the provincial and territorial legislatures section, then verify current representatives. |
+| Australia, Victoria | Local, state and national area starting point | https://findelectorate.parliament.vic.gov.au/ | Victoria only; maps show council and federal areas and link to state members. External map asks for an address or other location and uses third-party services. Verify current contacts separately. |
+| South Africa | National | https://www.parliament.gov.za/parliamentary-constituency-offices | Parliamentary map may be incomplete or under revision; an address or device location can be entered on the external site. |
+| Canada, Ontario | Provincial | https://www.ola.org/en/office-assembly/whats-happening/how-contact-your-mpp | Ontario only. Other provinces and territories need separate sources. |
+| Australia | National | https://electorate.aec.gov.au/ | Australian Electoral Commission. Finds federal electorate and House member; verify contact details separately. |
+| Australia, New South Wales | State | https://www.parliament.nsw.gov.au/members-and-electorates | New South Wales only. Other states and territories need separate sources. |
+| Ghana | National | https://www.parliament.gh/members | Official Parliament list shows names and constituencies; sampled member profiles list an email. Verify current office and email. Other levels need separate sources. Reviewed 22 December 2026; browser interaction and accessibility not verified. |
+| Nigeria | National | https://www.nass.gov.ng/mps/members | Official National Assembly House member directory has a state/constituency list. The public data may be incomplete or stale; verify current representative and email through the Assembly. Other levels require separate sources. Reviewed 22 December 2026; dynamic loading and browser accessibility not verified. |
+| Kenya | National | https://parliament.go.ke/index.php/the-national-assembly/mps | National Assembly. County and other institutions need separate sources. |
+| Canada | National | https://www.ourcommons.ca/members/en/search | House of Commons. Provincial, territorial, Senate and municipal offices need other sources. |
+| United Kingdom | National | https://members.parliament.uk/FindYourMP | UK Parliament MP. Other parliaments, assemblies and councils need separate sources. |
+| Brazil | National | https://www.camara.leg.br/deputados/quem-sao | Chamber of Deputies. Interface is Portuguese. |
+| France | National | https://www.assemblee-nationale.fr/dyn/vos-deputes | National Assembly. Interface is French. |
+| Germany | National | https://www.bundestag.de/en/members | Bundestag member directory. District-specific and other-level routes need checking. |
+| India | National | https://sansad.in/ls/members | Lok Sabha member directory. State and local offices need other sources. |
+| New Zealand | National | https://www.parliament.nz/en/get-involved/have-your-say/contact-an-mp/ | Parliament guidance for contacting MPs. |
+| South Africa | National | https://www.parliament.gov.za/group-details | Parliamentary member directory. Verify current entries and contact methods. |
+| European Union | Regional or supranational | https://www.europarl.europa.eu/meps/en/home | MEP search by member state. A European Parliament member is not a local or national official. |
+
+The European Parliament link is shown for all 27 EU member countries under the regional selection, and for European Union. Those additional country entries provide regional coverage only unless a separate local, state or national directory is listed. Most countries, subnational jurisdictions and global bodies still have no directory results. The interface labels matching links as starting points, warns that they may not cover the visitor's community, and provides a fallback guide for finding the right office through an official institution or library. Do not claim comprehensive matching.
+
+## Updating
+
+See [the Maine pilot source register](MAINE_PILOT_SOURCES.md) for source-by-source scope, reuse limitations, maintenance and privacy review criteria.
+
+Verify that the page is an official public directory, is reachable, identifies the right jurisdiction, and still serves the stated government level. Record the review date and language. Check whether it uses a contact form or public address, and whether any restrictions or accessibility barriers apply. Do not put a visitor's chosen location, personal details or search text into an external URL. An outside service receives information a visitor enters on that site and may have its own logs and privacy policy.
+
+When adding countries, update the selector, directory item attributes, this inventory and browser tests. Keep all links available without JavaScript. Recheck them periodically and when a visitor reports an error. Changes to representative-composer-v5.js must use a new filename after deployment because the assets directory is cached as immutable.
+
+## Source follow-up, 22 December 2026
+
+Spain’s Congress search at https://www.congreso.es/en/busqueda-de-diputados appeared in official search results with province and autonomous-community filters, but the review tool could not load the page directly. It remains a candidate, not a published finder link, until someone checks it in a browser, verifies current member profiles and contact methods, and documents accessibility. Ireland’s Oireachtas search results pointed to a prelive hostname; confirm the public production directory before adding it. No outreach was sent.

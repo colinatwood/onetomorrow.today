@@ -17,6 +17,8 @@ const fail = (file, message) => failures.push(`${file}: ${message}`);
 
 const pages = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
 if (!pages.length) fail(".", "no HTML pages found");
+const {missingFragments} = require('./check-fragments.js');
+for (const error of missingFragments(Object.fromEntries(pages.map(file=>[file,fs.readFileSync(path.join(ROOT,file),'utf8')])))) failures.push(error);
 
 // Asset budgets, in KB. The heroes are CSS backgrounds and therefore LCP.
 const ASSET_BUDGET_KB = 450;
@@ -303,7 +305,7 @@ function checkAccountabilityLayer() {
   }
   for (const page of pages) {
     const html = fs.readFileSync(path.join(ROOT, page), "utf8");
-    if (!html.includes('href="/governance"')) fail(page, "footer is missing Governance");
+    if (!html.includes('href="/governance"')) fail(page, "header is missing Governance");
   }
   const plan = fs.readFileSync(path.join(ROOT, "plan.html"), "utf8");
   for (const phrase of ["Purpose and baseline", "People and authority", "Resources and dependencies", "Safeguards", "Proof", "Exit and learning"]) {

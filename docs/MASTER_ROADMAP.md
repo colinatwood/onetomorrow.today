@@ -1,36 +1,30 @@
-# OneTomorrow.Today — shared roadmap and master backlog
+# OneTomorrow.Today — one mission, five horizons
 
-Working coordination record · 18 December 2026. This is the cross-project index, not a replacement for source-specific technical backlogs. Owners, budget and schedules remain unconfirmed unless explicitly stated. All future dates and reviews are unassigned.
+Planning baseline: December 21, 2026. OneTomorrow is a public civic proposal to inform, educate, mobilize, motivate and help people guide implementation. The aim is a future in which people can meet essential needs, exercise freedom and choice, influence decisions, share benefits, protect the living world and preserve opportunities for future generations. People, governments, businesses, communities and the environment all matter; their interests can conflict and decisions must remain open to challenge and revision.
 
-## Outcome map
+Time ranges below are planning aids, measured from this baseline, not promised dates or funded programs. Horizons overlap and should be revised with evidence and stakeholders. The desired end-state is an ongoing public capacity for inclusive, accountable adaptation—not a final policy or a claim that society will reach consensus.
 
-| Outcome | Today | Tomorrow | Future | Shared dependency |
-| --- | --- | --- | --- | --- |
-| Access to essentials | Examine provision, funding and distribution | Consider who benefits from technology | Study habitat food, water and energy | Evidence, fair distribution and resource limits |
-| Choice and accountability | Support affected people in decisions | Consent, autonomy and disconnection | Crew governance and mission responsibility | Meaningful participation and ways to challenge decisions |
-| Ecological resilience | Earth protection and repair | Assess material and energy costs | Study resource closure and waste | Measured inputs, impacts and uncertain transfers |
-| Continuity of life | Community resilience | Preserve autonomy and individual identity | Habitat, Ark and exploratory transport | Independent review and limitations of models |
+| Horizon | Indicative window | Outcome sought | Evidence to advance |
+| --- | --- | --- | --- |
+| Immediate | Today to ~3 months | Make the message clear, trustworthy and usable; help people take one informed, voluntary local action. Resolve release, privacy, accessibility and governance gaps. | Verified production configuration; reviewable site; representative route and outreach materials tested; actual owners and limits disclosed. |
+| Near future | ~3–12 months | Learn with affected people around one real decision; identify existing initiatives and improve guidance from their experiences. | A willing community and decision-maker, legitimate opportunity to influence, safeguards, resources, accessible participation and a public account of results or nonresponse. No pilot is presently confirmed. |
+| Mid term | ~1–3 years | Help communities and institutions compare, adapt and evaluate approaches to AI transition, participation, essential needs and shared benefits. | Independently reviewable evidence, diverse participation, accountable institutions, resources, safeguards and results that justify broader use. |
+| Far term | ~3–10 years | Support cooperation across jurisdictions to protect rights, ecological resilience and fair access while technology and institutions evolve. | Participating institutions, transparent governance, measurable outcomes and a sustained ability to revise or stop harmful approaches. |
+| Long term | ~10+ years and beyond | Maintain an adaptable, free and resilient society that protects life and future generations while responsibly exploring new capabilities and possible life beyond Earth. | Continual consent, scientific and ethical scrutiny, public accountability and independently verified capabilities. Speculative research is not an operational commitment or a prerequisite for today's work. |
 
-## Prioritized backlog
+## Non-negotiable operating principles
 
-| ID | Priority and horizon | Work and next action | Status / evidence | Dependency or review trigger |
-| --- | --- | --- | --- | --- |
-| U-01 | 1 · Shared | Maintain the hub, this roadmap and decision record; reconcile subsequent changes against detailed sources. | Active coordination; records drafted in this repository. | Review when new evidence, decisions or releases change status. |
-| U-02 | 1 · Shared | Verify contact delivery using a non-production inbox and verify provider logs, retention, deletion, permissions and public privacy claims. | Blocked on access to provider settings and suitable test inbox; deployed code and automated mock tests do not establish inbox delivery. | Hosting/email access and a real operating owner. |
-| U-03 | 1 · Shared | Perform manual keyboard, screen-reader, zoom and disability-led accessibility review; document findings. | Automated PR checks passed; manual and assistive-technology review unverified. | Reviewers, devices and consent. |
-| U-04 / SA-01 | 1 · Today | Select a real, timely AI-related decision. Record source, location, authority, timing, alternatives and existing efforts. | Proposed; no case selected. | A genuine opportunity and willing affected people. See `OneTomorrow_First_Decision_Support_Plan.md` in the export. |
-| U-05 / SA-02–05 | 2 · Today | Review materials with affected people; confirm organizer, accessibility, privacy and authority; then decide voluntarily whether to discuss and make one request. | Proposed; no participants, partner, meeting or outreach confirmed. | U-04, workable arrangements and explicit authorization before messaging. A decision not to proceed is valid. |
-| U-06 / SA-06 | 2 · Today | Define a baseline with participants and record response, disagreement, costs and outcomes or nonresponse. | Proposed; no impact measured. | U-05 and permission to collect relevant information. |
-| U-07 | 2 · Today / Future | Reconcile reserve-sharing scenarios with terrestrial resource and habitat water, power and logistics assumptions. | Modeling/research; export's scenario counts are not probabilities or operational proof. | Compare assumptions, failure cases and limits before transferring conclusions. |
-| U-08 | 2 · Tomorrow | Consolidate research questions on voluntary human–AI cooperation, potential entity consideration, cybernetics and safe exit. | Research proposal; no claim of AI consciousness or clinical validation. | Independent specialist and affected-person critique before human or clinical research. |
-| U-09 | 3 · Future | Reconcile habitat mass, power, thermal, food, water, maintenance and recovery models with a reference mission. | Research/modeling; no closed system or flight readiness established. | Mission assumptions, independent engineering review and explicit uncertainty. |
-| U-10 | 3 · Future | Continue theoretical transport/gate source, conservation, first-endpoint and subject-continuity research using the detailed export backlog. | Speculative research; no self-consistent gate source or demonstrated transport. | Reproducible calculations, independent review and failed-case reporting. |
-| U-11 | Ongoing · Shared | Update public status, source links and corrections when facts change; keep dissent and uncertainty visible. | Active editorial coordination; no regular publication schedule claimed. | Evidence and review by the person responsible for publication. |
+- Seek an adaptable balance among freedom and responsibility, innovation and care, stability and change, and present and future needs. Examine who benefits, who bears harm and who holds power. Balance never requires ignoring rights, treating unequal evidence as equal or forcing consensus; revise decisions as evidence and circumstances change.
+- Use AGE in every decision: Adam for human perspectives, Gaia for animal perspectives, and Enki for artificial perspectives. These are review prompts, not individual representatives or proof of artificial sentience. Include ecosystems, governments, businesses, future generations and other affected interests; record disagreement and uncertainty.
+- Public transparency without exposing people; no paid placement, sale of personal data or project-specific monetization. Actual costs, influence, owners and provider practices require verification.
+- No automatic claim of universal agreement or representation. Include workers, service users, communities, public institutions, businesses, ecological concerns and future generations; make disagreement visible.
+- Separate established facts, hypotheses and values. Verify claims and public contacts; show source, date, uncertainty and corrections. A public announcement is not proof of impact.
+- Keep participation voluntary and accessible. Guard against intimidation, harassment, manipulation and misleading reports. Do not promise complete anonymity or deletion from outside systems.
+- Protect existing human rights and review potential wider moral consideration with evidence; autonomous behavior alone does not establish sentience. Maintain responsible technology oversight.
+- Each decision needs an accountable authority, realistic resources, safeguards, review date or trigger, a way to challenge harm and the ability to adapt. Do not claim these exist before verification.
 
-## First demonstration: selection and stop conditions
+## Work from today to the end-state
 
-The recommended first test is one real decision about an AI system affecting workers, residents or service users. Select only when a real decision and an open route to influence can be verified, affected people want support, and accessible participation and appropriate privacy can be arranged. Record the decision, authority, deadline, existing efforts, alternatives and evidence. Do not claim a case, partner, organizer or participant exists until confirmed. If these conditions are absent, continue research or stop rather than manufacture a pilot. No outreach is authorized by this document.
+The actionable, ordered delivery queue is [BACKLOG.md](BACKLOG.md). Highest priority is a dependable public explanation and a safe route to action. Later work depends on real-world evidence and consent, not simply the passage of time. Detailed historical research remains available for review, but it does not establish a capability or override the current priorities.
 
-## Completion and evidence rules
-
-Separate a proposed objective from a simulation, observation, independently reviewed finding and implemented capability. Record sources, dates, assumptions, adverse findings, dissent and boundaries. Publish only information participants agree may be shared; do not promise anonymity or deletion capabilities that have not been verified. Review proposed changes against the decision record.
+Status vocabulary: **drafted** means work exists in the local project draft; **proposed** means not yet done; **blocked** names a missing dependency; **verified** requires documented evidence; **deployed** requires confirmed production behavior. Owners, funding, institutional partners and review dates remain unassigned unless explicitly recorded. No messages or outreach are authorized by this planning document.

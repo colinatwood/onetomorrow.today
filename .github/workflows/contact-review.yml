@@ -1,0 +1,14 @@
+name: Public contact review worklist
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * 1'
+permissions:
+  contents: read
+jobs:
+  review-worklist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report records needing review
+        run: node tools/contact-review-worklist.js

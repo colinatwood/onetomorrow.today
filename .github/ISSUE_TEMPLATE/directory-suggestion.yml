@@ -1,0 +1,35 @@
+name: Suggest a government directory
+description: Suggest a public government source for the representative finder.
+title: "Directory suggestion: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue and your GitHub account name are public. GitHub may retain submission and network data. Do not include a street address, email address, name, message, share token, or other personal details. Paste only a public government page link without personal search results, query strings, or fragments. A suggestion is not automatically verified or added; review timing is not guaranteed.
+  - type: input
+    id: jurisdiction
+    attributes:
+      label: Country and broad area
+      description: For example, Canada, Ontario. Do not enter a street address or postal code.
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Government level
+      options:
+        - Local or municipal
+        - State or provincial
+        - Regional or cross-border
+        - National
+        - Global or international
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public government page URL
+      description: Use an https link without a query string or fragment. Do not include a personal lookup result.
+      placeholder: https://example.gov/representatives
+    validations:
+      required: true

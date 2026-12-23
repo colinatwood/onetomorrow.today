@@ -1,0 +1,72 @@
+# Public office email register
+
+Draft pilot · 22 December 2026. `assets/official-contact-history-v1.json` records publicly published government contact information and the history of source reviews. It is not a contact list of visitors, correspondents, supporters or people who shared the site. A listed office has not necessarily been contacted and listing it is not evidence of endorsement, a reply, an outcome, or jurisdiction over a particular issue. The visitor chooses whom to contact; no automatic escalation, bulk sending or direct-sending authorization is provided by this register.
+
+The initial records are starting examples, not comprehensive coverage. The ITU and ILO general email contacts were each checked once against the organizations’ own public contact pages on 22 December 2026; they are international general-enquiry offices, not constituency representatives. Frenchboro's municipal website explicitly presents a general office email; Ghana's Parliament publishes the Ashaiman member's official email and constituency. Both were checked once against those sources on the date shown and are marked unverified until an independent second review. UK House of Commons and New Zealand Parliament information-service entries were also checked once against official contact pages on 22 December 2026; they are information services, not individual representatives. The New Zealand office asks senders to include a telephone contact; visitors decide what they disclose. The user's government level, community and issue must be checked independently. A source's contact information can change after review.
+
+## Maintenance
+
+1. A maintainer checks the public official source, current officeholder, level, jurisdiction and purpose. Use only a public email published by the office in an official capacity. Do not infer email addresses, scrape private contact information, or add street addresses, telephone numbers or visitor details. Do not introduce an association with the movement without separate, public, verifiable evidence.
+2. Append a dated event to the relevant record for a new review, correction, replacement or retirement. Preserve earlier events; Git history also helps review edits, but neither is tamper-proof. Every event requires a source, status, email, note and suggested recheck date. Do not overwrite earlier events to disguise a correction. A weekly workflow drafts a review worklist after it is deployed and enabled; it has no assigned reviewer, notification, external source checks or automatic updates. Review dates are reminders, not evidence of an actual review.
+3. If information is inconsistent, stale or no longer appropriate, set a new event to `unverified` or `retired`. The rendered record shows the latest address as non-clickable with a warning; earlier addresses appear only as history. Confirm the source before switching back to `active`. An `active` record is still a reviewed snapshot, not proof it is current or accepted by its recipient.
+4. Run `node tools/render-official-contacts.js`, `npm test`, and `npm run build`. Inspect the public page, download, old-address history, source link, jurisdiction and privacy wording. A build validates syntax and structure, not truth, accessibility or email deliverability. A normal project review and release is still required. No email is sent during verification.
+5. Record requests to correct the public register separately from any personal correspondence. The directory-review prototype is disabled and only covers its fixed list; the public repository's correction route may identify its author. Do not claim an anonymous or staffed reporting channel exists.
+
+The Government of Ghana contact page displayed two different spellings of its general email on 22 December 2026. The register deliberately omits that general address pending clarification from an authoritative source. An official profile for a specific constituency is recorded separately. Spain and Ireland candidates remain documented in `REPRESENTATIVE_DIRECTORIES.md` pending browser review. These gaps are not evidence that either office supports or opposes the project.
+
+This public JSON is distributed with the site for reuse. Its history is intended for publicly sourced government contact facts only, so updating it requires human editorial judgment and source review. Do not put message contents, email senders, visitor location, IP addresses, share tokens, replies, or personally identifying activity into the register. Public-record rules and outside provider practices may still affect correspondence sent to an office.
+
+## Suggested directories and review workflow
+
+If the selected country and government level have no directory or office record, a visitor may open the linked GitHub issue template and suggest an official directory. Each existing directory or office has a separate “Check this” link. The finder matches only broad country and level, not a street address or an individual constituency; a directory may still not cover a particular community. The finder does not accept or match street addresses; a visitor who uses an outside address lookup should not copy its personalized result URL. The form asks for only a broad jurisdiction, government level and public page link, but GitHub issues and the account name are public, GitHub can retain metadata, and neither anonymity nor a review date is promised. The template is a GitHub route, not an in-site anonymous submission service. A reviewer should remove and avoid copying any accidentally submitted personal information, following GitHub's applicable controls; deletion from all copies cannot be promised.
+
+A maintainer manually reviews each suggested source. `node tools/review-contact-suggestion.js reviewed.json` prepares a candidate register on standard output; adding `--apply` updates the local JSON file and preserves older contact events. Then run `node tools/render-official-contacts.js`, `npm test`, and `npm run build`, and have a person review the resulting diff before a release. Nothing monitors the issue tracker, opens suggested URLs, automatically checks facts, authenticates the reviewer, commits, deploys, sends messages or guarantees ongoing coverage. The checklist, evidence links and two distinct reviewer identifiers are human assertions, not authenticated proof of independent review. Repository rules and actual reviewer participation must be configured and verified separately. Never feed untrusted links into a server-side fetcher; a future ingestion service needs separate SSRF, abuse, logging and retention review.
+
+The local `reviewed.json` should contain exactly these fields; use an actual official source and a current public office email, never placeholder values or information about a visitor:
+
+```json
+{
+  "suggested_url": "https://example.gov/representatives",
+  "id": "area-office-role",
+  "jurisdiction": "Broad jurisdiction",
+  "country_code": "us",
+  "level": "Local",
+  "role": "Official public role",
+  "scope": "Limits on the office and its jurisdiction",
+  "email": "office@example.gov",
+  "source_url": "https://example.gov/representatives",
+  "date": "2026-12-22",
+  "review_after": "2027-03-22",
+  "note": "What the reviewer actually checked",
+  "evidence": {
+    "authority_url": "https://example.gov/representatives",
+    "jurisdiction_url": "https://example.gov/representatives",
+    "email_url": "https://example.gov/representatives"
+  },
+  "reviewers": ["reviewer-one", "reviewer-two"],
+  "checklist": {
+    "official_authority": false,
+    "jurisdiction_and_role": false,
+    "public_email": false,
+    "no_private_data": false
+  }
+}
+```
+
+Use a two-letter lowercase country code for country-specific contacts, or `global` for a `Global` contact, and use `Local`, `State / provincial`, `Regional`, `National` or `Global` as the level. Global entries are starting points for everyone, not constituency representatives. The tool rejects incomplete checklists, personal query strings or fragments in the suggested URL, non-HTTPS sources, mismatched source hosts and extra fields. This validation does not prove the site is official or prevent identifying information in free text. Maintainers must independently check the source, public nature of the email, dates, text and legal/accessibility context. Updating existing records preserves their previous events; substantial jurisdiction changes require a separate record or explicit review. A changed or retired contact can be represented by appending a reviewed event in the register as described above.
+
+## Automated worklist and source comparison
+
+The weekly `.github/workflows/contact-review.yml` job and `node tools/contact-review-worklist.js` list unverified, retired or overdue records in a GitHub Actions summary. They do not send alerts or requests to government websites and are not active until the workflow is deployed and enabled. No reviewer is assigned. The tool can also compare a manually supplied JSON array against the local register: `node tools/contact-review-worklist.js 2027-01-01 observations.json`. Each object must contain only `id`, `role`, `email` and boolean `source_reachable`. Differences or a reported unreachable page are flags for human review, not evidence that a source is broken, official, complete or changed. The tool does not alter the register. Do not include visitor details.
+
+The renderer rejects an active event unless it includes source URLs for authority, jurisdiction and email plus two distinct reviewer identifiers. These checks are syntactic and cannot authenticate reviewers, confirm independence, or establish source truth. The identifiers are publicly visible in the downloadable data; reviewers should use agreed public contributor identifiers. All six current records are unverified until genuinely independently reviewed. An active entry is not emitted as a `mailto:` link because a static page may remain cached beyond its review date. With JavaScript, a visitor's local calendar highlights overdue reviews; without it the page displays the date and directs visitors to check the source. A wrong device clock can mislabel freshness.
+
+Before activation, set repository controls so a second authorized person actually reviews the change. An external source should be examined through a safe browser or a dedicated hardened review system, never fetched automatically from a submitted URL without a separate security and privacy review. Election and vacancy schedules should trigger manual rechecks; there is no global election-calendar feed or automatic event detection here.
+
+## AI-assisted checking prototype
+
+`workers/ai-contact-review-prototype.js` is a model-independent, in-memory adapter. It accepts a structured public office record and a small set of excerpts supplied by a reviewer, asks an injected evaluator for findings, and checks that any quoted evidence occurs verbatim in those excerpts. Its output always requires human review and is never applied to the register. An additional in-memory feedback-routing prototype accepts a check or suggestion identifier, matches it to a supplied public record, and routes it through the adapter; provider or validation failures return verification-unavailable. Its tests use a mock evaluator. There is no configured AI provider, issue monitor, persistent queue, automatic retrieval or scheduled AI verification. User feedback does not currently trigger it.
+
+Before connecting it to a provider: identify a responsible operator; choose and document the model, cost limits, data retention, regional processing and deletion practices; strip reporter identity, GitHub metadata, contact details and private URLs before any model request; prevent the model from treating source text as instructions; use verified official sources rather than arbitrary submitted URLs; and implement a hardened retrieval service with controls for redirects, DNS rebinding, private addresses, timeouts, content size and SSRF. Evaluate accuracy and language coverage using representative real-world samples, including conflicts, stale pages, missing email, hallucinated citations, misleading sources and untrusted instructions. Literal quotes alone do not prove that a source is official, current, applicable or correctly interpreted.
+
+Only a reviewed, accepted record should reach `review-contact-suggestion.js` and the existing two-reviewer workflow. Failed retrieval, provider error, uncertain evidence or disagreement must remain pending rather than becoming a verified contact. Provider processing and human handling still have privacy and retention implications; do not promise complete anonymity.

@@ -1,0 +1,33 @@
+name: Check an existing directory or contact
+description: Flag a listed public government source or office for review.
+title: "Check this: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue and your GitHub account name are public. Do not enter a street address, postal code, personal email, name, or message. No automated review or response time is guaranteed. A report is not proof that a record is wrong.
+  - type: input
+    id: listed_entry
+    attributes:
+      label: Which listed office or directory should be checked?
+      description: Copy its public name or page link; do not include personal search results.
+    validations:
+      required: true
+  - type: input
+    id: official_source
+    attributes:
+      label: Public government source (optional)
+      description: Include an official page only; remove any personal data, query string or fragment.
+    validations:
+      required: false
+  - type: dropdown
+    id: reason
+    attributes:
+      label: What should be checked?
+      options:
+        - Current officeholder or jurisdiction
+        - Public email
+        - Source link or availability
+        - Another concern
+    validations:
+      required: true

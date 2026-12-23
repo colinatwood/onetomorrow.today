@@ -4,8 +4,8 @@
   "version": "4.3.0",
   "scripts": {
     "start": "npx serve .",
-    "build": "node tools/render-topics.js && node tools/build.js",
-    "test": "node tools/check-site.js && node tools/test-metrics.mjs && node tools/test-labels.mjs && node tools/test-no-collection.mjs && node tools/test-movement.js",
+    "build": "node tools/render-official-contacts.js && node tools/render-topics.js && node tools/render-government-tracker.js && node tools/render-outreach-templates.js && node tools/build.js",
+    "test": "node tools/check-site.js && node tools/test-fragments.js && node tools/test-metrics.mjs && node tools/test-labels.mjs && node tools/test-no-collection.mjs && node tools/test-movement.js && node tools/test-composer.js && node tools/test-direct-send.mjs && node tools/test-direct-client.js && node tools/test-directory-review.mjs && node tools/test-directory-review-client.js && node tools/test-share-consent.mjs && node tools/test-share-aggregate.mjs && node tools/test-action-language.mjs && node tools/test-share-retirement.mjs && node tools/test-official-contacts.js && node tools/test-contact-suggestion.js && node tools/test-contact-worklist.js && node tools/test-contact-status.js && node tools/test-ai-contact-review.mjs && node tools/test-ai-review-queue.mjs",
     "test:a11y": "playwright test",
     "test:live": "node tools/smoke-live.js",
     "optimize:images": "node tools/optimize-images.js"

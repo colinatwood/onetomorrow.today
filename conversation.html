@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/script.js"></script>
 <link rel="stylesheet" href="/assets/resources-v1.css">
+  <link rel="stylesheet" href="/assets/header-v1.css">
 </head>
 <body class="space-page page-about">
   <a class="skip-link" href="#main" data-i18n="skip_to_content">Skip to main content</a>
-  <header class="site-header mast"><a class="brand" href="/"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M3 20a19 19 0 0 1 38 0" fill="#f6612d"/><path stroke="currentColor" stroke-width="3" d="M0 22H44M7 28H37"/></svg>OneTomorrow</a>
-<nav class="site-nav" aria-label="Main"><a href="/"><span data-copy="0">Why change?</span></a><a href="/start-here"><span data-copy="1">Take action</span></a><a href="/direction"><span data-copy="2">Our direction</span></a></nav></header>
+  <header class="site-header mast"><div class="header-primary"><a class="brand" href="/"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M3 20a19 19 0 0 1 38 0" fill="#f6612d"/><path stroke="currentColor" stroke-width="3" d="M0 22H44M7 28H37"/></svg>OneTomorrow</a><nav class="site-nav" aria-label="Main" lang="en"><a href="/today" data-i18n="nav_today">Today</a><a href="/tomorrow" data-i18n="nav_tomorrow">Tomorrow</a><a href="/future" data-i18n="nav_future">Future</a></nav></div><div class="header-secondary"><a href="/transparency" lang="en">Transparency</a><button type="button" class="share-button" data-share-page data-i18n="share_page" disabled>Share</button><span class="share-status sr-only" aria-live="polite"></span><details class="header-options"><summary data-i18n="accessibility_title">Accessibility</summary><div class="header-options-content"><label for="languageSelect" data-i18n="language_label">Language</label><select id="languageSelect"><option lang="en" value="en">English</option><option lang="id" value="id">Bahasa Indonesia</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="pt" value="pt">Português</option><option lang="de" value="de">Deutsch</option><option lang="zh-CN" value="zh-CN">简体中文</option><option lang="ar" value="ar">العربية</option><option lang="hi" value="hi">हिन्दी</option><option lang="sw" value="sw">Kiswahili</option><option lang="bn" value="bn">বাংলা (partial)</option><option lang="ur" value="ur">اردو (partial)</option><option lang="ru" value="ru">Русский (partial)</option><option lang="ja" value="ja">日本語 (partial)</option><option lang="pcm" value="pcm">Naijá (partial)</option><option lang="ar-EG" value="ar-EG">مصري (partial)</option><option lang="mr" value="mr">मराठी (partial)</option><option lang="vi" value="vi">Tiếng Việt (partial)</option><option lang="te" value="te">తెలుగు (partial)</option><option lang="ha" value="ha">Hausa (partial)</option></select><div class="header-toggles"><button class="toggle" data-toggle="large-text" type="button" data-i18n="larger_text">Larger text</button><button class="toggle" data-toggle="high-contrast" type="button" data-i18n="high_contrast">High contrast</button><button class="toggle" data-toggle="reduced-motion" type="button" data-i18n="reduced_motion">Less motion</button></div><nav class="header-policies" aria-label="Policies" lang="en" dir="ltr"><a href="/governance">Governance</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/accessibility">Accessibility statement</a></nav></div></details></div></header>
   <main id="main" class="main-content">
     <section class="hero page-hero">
       <p class="eyebrow">Work together</p>
@@ -50,6 +50,21 @@
           <li><strong>5 minutes — Decide next steps.</strong> Agree on specific questions, who has actually volunteered to follow up, and whether and when to meet again.</li>
         </ol>
       </section>
+      <section class="charter-panel" aria-labelledby="requestTitle">
+        <h2 id="requestTitle">Turn the discussion into a clear request</h2>
+        <p>Use these prompts together. You can keep them on paper, in a document you control, or discuss them without taking notes. This page does not submit answers.</p>
+        <ol>
+          <li><strong>The question:</strong> What specific decision or issue are we discussing, and what is already known?</li>
+          <li><strong>The people and interests:</strong> Who could be affected, who is missing, and what environmental and future impacts need consideration? Use <a href="/decision-guide#affectedTitle">AGE</a> to consider Adam (human), Gaia (animal) and Enki (artificial) perspectives alongside other stakeholders.</li>
+          <li><strong>The choices:</strong> What is happening now, what alternatives are available, and what are their benefits, costs, risks and unknowns?</li>
+          <li><strong>The request:</strong> Which office or organization can consider the issue, and what one concrete action are we asking it to take?</li>
+          <li><strong>Accountability:</strong> What public explanation, way to challenge problems, and review date would help people assess the response?</li>
+          <li><strong>Different views and next steps:</strong> What remains disputed, who has voluntarily agreed to follow up, and what will they actually do?</li>
+        </ol>
+        <blockquote><p>We are asking [office] to [specific action] concerning [issue]. We would like the people affected to have an accessible way to participate, and ask for a public explanation and a review by [suggested date]. The views and uncertainties we discussed include [brief, agreed summary].</p></blockquote>
+        <p>Use “we” only for people who have agreed to the request. Check who can use or share the summary, and allow corrections before sharing. Do not include names, identifying stories or contact details without permission.</p>
+        <p><a href="/assets/community-conversation-worksheet.txt" download>Download the conversation worksheet</a> · <a href="/find-representatives">Find an office and prepare a message</a> · <a href="/outreach-templates">Choose a message for the next stage</a></p>
+      </section>
       <section class="integrity-panel" aria-labelledby="followTitle">
         <h2 id="followTitle">Close the loop with care</h2>
         <p>With participants’ agreement, prepare a short summary: the question, options, key concerns, disagreements, missing information, any requests and the response received or still awaited. Do not name or quote someone without permission. Do not publish private details. Explain how people can correct or withdraw material before it is shared, within the organizer’s actual capabilities.</p>
@@ -58,33 +73,5 @@
       </section>
     </section>
   </main>
-  <footer class="site-footer" aria-label="Accessibility tools">
-    <section class="footer-accessibility" aria-labelledby="footerAccessTitle">
-      <h2 id="footerAccessTitle" data-i18n="accessibility_title">Accessibility</h2>
-      <p data-i18n="accessibility_text">Choose a language, enlarge text, increase contrast, or reduce motion.</p>
-      <div class="top-tools footer-tools">
-        <label for="languageSelect" class="sr-only" data-i18n="language_label">Choose interface language; page content remains English</label>
-        <select id="languageSelect">
-          <option value="en">English</option>
-          <option value="es">Spanish</option>
-          <option value="fr">French</option>
-          <option value="pt">Portuguese</option>
-          <option value="ar">Arabic</option>
-          <option value="hi">Hindi</option>
-          <option value="sw">Swahili</option>
-          <option value="zh-CN">Chinese</option>
-          <option value="de">German</option>
-        </select>
-        <button class="toggle" data-toggle="large-text" type="button" data-i18n="larger_text">Larger text</button>
-        <button class="toggle" data-toggle="high-contrast" type="button" data-i18n="high_contrast">High contrast</button>
-        <button class="toggle" data-toggle="reduced-motion" type="button" data-i18n="reduced_motion">Less motion</button>
-      </div>
-    </section>
-    <nav class="footer-legal" aria-label="Site policies"><a href="/governance">Governance</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="/accessibility">Accessibility statement</a>
-    </nav>
-  </footer>
 </body>
 </html>
