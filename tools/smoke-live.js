@@ -46,7 +46,7 @@ async function checkRevision() {
   // Cloudflare may rewrite HTML to inject challenge and email-protection code,
   // so compare an unmodified static asset to confirm the new revision landed.
   const scriptRef=fs.readFileSync(path.join(ROOT,"index.html"),"utf8").match(/src="\/(script\.js\?[^"]+)"/)?.[1] || "script.js";
-  for(const asset of ["script.js","assets/together-v3.css","assets/header-v2.css","assets/resources-v1.css","assets/together-card.png","assets/conversation-kit.txt","assets/representative-composer-v11.js","assets/direct-representative-send-v1.js","assets/directory-review-v1.js","assets/outreach-templates-v5.json","assets/representative-templates-v5.txt","assets/local-outreach-guide-v3.txt","assets/community-conversation-worksheet.txt","assets/adaptive-review-worksheet.txt","assets/government-actions-v2.json"]){
+  for(const asset of ["script.js","assets/together-v3.css","assets/header-v2.css","assets/resources-v1.css","assets/together-card.png","assets/conversation-kit.txt","assets/representative-composer-v11.js","assets/direct-representative-send-v1.js","assets/directory-review-v1.js","assets/outreach-templates-v5.json","assets/representative-templates-v5.txt","assets/local-outreach-guide-v3.txt","assets/community-conversation-worksheet.txt","assets/adaptive-review-worksheet.txt","assets/government-actions-v3.json"]){
   const response = await fetch(`${ORIGIN}/${asset === "script.js" ? scriptRef : asset}`);
   if (!response.ok) throw new Error(`${asset}: HTTP ${response.status}`);
   const expected = fs.readFileSync(path.join(ROOT, asset));

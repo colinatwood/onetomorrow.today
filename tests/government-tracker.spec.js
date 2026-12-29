@@ -16,10 +16,18 @@ test('Government tracker distinguishes statutory and rule dates and discloses in
   await expect(colorado.getByRole('link',{name:'Colorado Secretary of State rule docket, 2026-00360'})).toHaveAttribute('referrerpolicy','no-referrer');
   await expect(page.locator('section[aria-labelledby="nl-amsterdam-register-2020"]')).toContainText('historical evidence');
   await expect(page.locator('section[aria-labelledby="br-vitoria-ai-working-group-2024"]')).toContainText('plan was presented');
-  for(const id of ['un-general-assembly-78-265','ca-ontario-ai-directive-2024','in-tamil-nadu-ai-policy-2020']){
-    await expect(page.locator('section[aria-labelledby="'+id+'"]')).toContainText('Earlier review date retained');
-  }
-  await expect(page.getByRole('link',{name:'View current source data'})).toHaveAttribute('href','/assets/government-actions-v2.json');
+  const un=page.locator('section[aria-labelledby="un-general-assembly-78-265"]');
+  await expect(un).toContainText('Reviewed 2026-12-29');
+  await expect(un).toContainText('official Assembly action date (2024)');
+  await expect(un.getByRole('link',{name:'UN Mandate Registry resolution text'})).toHaveAttribute('referrerpolicy','no-referrer');
+  const tamil=page.locator('section[aria-labelledby="in-tamil-nadu-ai-policy-2020"]');
+  await expect(tamil).toContainText('Reviewed 2026-12-29');
+  await expect(tamil).toContainText('No current implementation verified');
+  await expect(tamil.getByRole('link',{name:'Source: Tamil Nadu treasury portal full 2020 policy PDF'})).toHaveAttribute('referrerpolicy','no-referrer');
+  const ontario=page.locator('section[aria-labelledby="ca-ontario-ai-directive-2024"]');
+  await expect(ontario).toContainText('Earlier review date retained');
+  await expect(ontario).toContainText('Reviewed 2026-12-22');
+  await expect(page.getByRole('link',{name:'View current source data'})).toHaveAttribute('href','/assets/government-actions-v3.json');
   await expect(page.locator('body')).toContainText('No responses to OneTomorrow outreach are recorded');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   expect(external).toEqual([]);

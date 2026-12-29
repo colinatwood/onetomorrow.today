@@ -29,7 +29,7 @@ for(const file of fs.readdirSync(".").filter(f=>f.endsWith(".html"))){
 }
 used.add(12);used.add(40);
 assert.ok(used.size > 40);
-const actions=JSON.parse(read("assets/government-actions-v2.json"));
+const actions=JSON.parse(read("assets/government-actions-v3.json"));
 assert.ok(actions.records.length>0);
 assert.equal(new Set(actions.records.map(record=>record.id)).size,actions.records.length);
 for(const record of actions.records){
@@ -51,9 +51,17 @@ for(const level of outreach.levels) assert.ok(outreachText.includes(level.wordin
 assert.doesNotMatch(outreachPage,/<form\b/i);
 const tracker=read("government-tracker.html");
 const previousActions=JSON.parse(read("assets/government-actions-v1.json"));
+const priorSnapshot=JSON.parse(read("assets/government-actions-v2.json"));
+assert.deepEqual(actions.records.map(r=>r.id),priorSnapshot.records.map(r=>r.id));
+for(const record of actions.records){
+ const before=priorSnapshot.records.find(r=>r.id===record.id);
+ for(const key of ["action_date","stage","outcome","one_tomorrow_connection","record_type"])assert.equal(record[key],before[key]);
+ if(!["un-general-assembly-78-265","in-tamil-nadu-ai-policy-2020","ca-ontario-ai-directive-2024"].includes(record.id))assert.deepEqual(record,before);
+ if(record.id==="ca-ontario-ai-directive-2024")assert.equal(record.last_reviewed,before.last_reviewed);
+}
 assert.deepEqual(actions.records.map(r=>r.id),previousActions.records.map(r=>r.id),"Preserve stable record anchors");
 assert.match(tracker,/Latest review:<\/strong> 29 December 2026/);
-assert.match(tracker,/href="\/assets\/government-actions-v2.json"/);
+assert.match(tracker,/href="\/assets\/government-actions-v3.json"/);
 for(const record of actions.records) {
   for(const source of record.supporting_sources || []) {
     const url=new URL(source.url);
@@ -69,7 +77,7 @@ assert.match(colorado.implementation,/January 14, 2027/);
 assert.equal(colorado.suggested_recheck,"2027-01-15");
 for(const id of ["un-general-assembly-78-265","ca-ontario-ai-directive-2024","in-tamil-nadu-ai-policy-2020"]) {
   const record=actions.records.find(r=>r.id===id);
-  assert.equal(record.last_reviewed,previousActions.records.find(r=>r.id===id).last_reviewed);
+  assert.equal(record.last_reviewed,id==="ca-ontario-ai-directive-2024"?previousActions.records.find(r=>r.id===id).last_reviewed:"2026-12-29");
   assert.ok(record.review_note);
 }
 for(const record of actions.records) assert.ok(tracker.includes('id="'+record.id+'"'));
