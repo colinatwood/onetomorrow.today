@@ -30,8 +30,11 @@ const pages = {
 async function check(path) {
   const response = await fetch(`${ORIGIN}${path}`, { redirect: "follow" });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
-  if (!response.headers.get("content-security-policy")) throw new Error(`${path}: missing Content-Security-Policy`);
+  const csp = response.headers.get("content-security-policy");
+  if (!csp) throw new Error(`${path}: missing Content-Security-Policy`);
+  if (/static\.cloudflareinsights\.com/.test(csp)) throw new Error(`${path}: analytics origin unexpectedly allowed by policy`);
   const html = await response.text();
+  if (/<script\b[^>]*\bsrc=["']https:\/\/static\.cloudflareinsights\.com\//i.test(html)) throw new Error(`${path}: analytics beacon unexpectedly injected`);
   if (!html.includes("site-header mast") || /<a[^>]*href="\/join"/i.test(html) || (path === "/join" && /<form\b/i.test(html))) throw new Error(path + ": unexpected navigation or signup");
   if (!/<main\b[^>]*id="main"/.test(html)) throw new Error(`${path}: main landmark missing`);
   if (!/<link rel="canonical"/.test(html)) throw new Error(`${path}: canonical URL missing`);
