@@ -10,6 +10,8 @@ The [five-horizon roadmap](MASTER_ROADMAP.md) and [delivery backlog](BACKLOG.md)
 
 ## Current records
 
+- [First-visit and participation QA](FIRST_VISIT_QA_2026-12-28.md): phone first-action visibility, compact header, privacy, keyboard and language preservation; independent reader review remains open.
+
 - [Release readiness and hosting isolation](RELEASE_READINESS_2026-12-28.md): 76 local browser checks; owner-approved rebuild of existing production only; cache and provider retention follow-up.
 
 - [Master consolidation and full-checkout reconciliation](MASTER_CONSOLIDATION_2026-12-28.md): authoritative development baseline, provenance, differences and release gates.

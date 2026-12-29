@@ -1297,6 +1297,14 @@
     }
   }
 
+  // Split only the existing homepage paragraph at its first sentence boundary.
+  // No words are translated or discarded; Urdu, Bengali and CJK punctuation
+  // are included. A future unsplit locale retains the full paragraph as its cue.
+  function splitCoreIntro(value){
+    const match=value.match(/^(.+?[.!?。！？।؟۔])(?:\s+|(?=\S)|$)/u);
+    return match ? [match[1], value.slice(match[0].length)] : [value, ""];
+  }
+
   function applyTranslations(lang){
     const chosen = normalizeLang(lang);
     const dict = getDict(chosen);
@@ -1312,8 +1320,17 @@
     const core = document.body.classList.contains("core");
     const strings = copy[chosen];
     document.querySelectorAll("[data-copy]").forEach(el => {
-      el.textContent = strings[el.dataset.copy];
+      const value = strings[el.dataset.copy];
+      el.textContent = el.dataset.copyPart === "first" ? splitCoreIntro(value)[0] : value;
       const actual = partialLocales.includes(chosen) && !fullCoreDraftLocales.includes(chosen) && !defaultPartialIndices.has(el.dataset.copy) ? "en" : chosen;
+      tagElement(el, actual, actual === "en" ? "ltr" : dir);
+    });
+    document.querySelectorAll("[data-copy-detail]").forEach(el => {
+      const key = el.dataset.copyDetail;
+      const detail = splitCoreIntro(strings[key])[1];
+      el.textContent = detail;
+      el.hidden = !detail;
+      const actual = partialLocales.includes(chosen) && !fullCoreDraftLocales.includes(chosen) && !defaultPartialIndices.has(key) ? "en" : chosen;
       tagElement(el, actual, actual === "en" ? "ltr" : dir);
     });
     const notice = document.querySelector("#partial-language-notice");
@@ -1330,7 +1347,7 @@
       document.documentElement.lang = chosen;
       document.documentElement.dir = dir;
       document.title = document.querySelector("h1").textContent + " | OneTomorrow";
-      document.querySelector("meta[name=description]").content = document.querySelector(".lead p").textContent;
+      document.querySelector("meta[name=description]").content = document.querySelector("[data-copy-detail='5']") ? strings[5] : document.querySelector(".lead p").textContent;
       const languageLabel = document.querySelector("label[for=languageSelect]");
       languageLabel.textContent = strings[40];
       tagElement(languageLabel, chosen, dir);
