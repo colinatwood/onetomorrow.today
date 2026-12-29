@@ -14,7 +14,7 @@ const endpoints = [
  ['/api/global-activity',503,'application/json','Global activity counting is not configured.'],
  ['/api/link-reach',503,'application/json','Link results are not configured.'],
 ];
-const assets = ['/assets/government-actions-v3.json','/assets/official-contact-history-v1.json'];
+const assets = ['/assets/government-actions-v4.json','/assets/official-contact-history-v1.json'];
 export const contract = [
  ...pagePaths.map(path=>({path,method:'GET',status:200,kind:'page'})),
  ...internalPaths.flatMap(path=>[false,true].map(fresh=>({path,method:'HEAD',status:404,kind:'internal',fresh}))),

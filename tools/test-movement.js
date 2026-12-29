@@ -29,7 +29,7 @@ for(const file of fs.readdirSync(".").filter(f=>f.endsWith(".html"))){
 }
 used.add(12);used.add(40);
 assert.ok(used.size > 40);
-const actions=JSON.parse(read("assets/government-actions-v3.json"));
+const actions=JSON.parse(read("assets/government-actions-v4.json"));
 assert.ok(actions.records.length>0);
 assert.equal(new Set(actions.records.map(record=>record.id)).size,actions.records.length);
 for(const record of actions.records){
@@ -52,6 +52,20 @@ assert.doesNotMatch(outreachPage,/<form\b/i);
 const tracker=read("government-tracker.html");
 const previousActions=JSON.parse(read("assets/government-actions-v1.json"));
 const priorSnapshot=JSON.parse(read("assets/government-actions-v2.json"));
+const immediatePrior=JSON.parse(read("assets/government-actions-v3.json"));
+assert.deepEqual(actions.records.map(r=>r.id),immediatePrior.records.map(r=>r.id));
+for(const record of actions.records){
+ const before=immediatePrior.records.find(r=>r.id===record.id);
+ if(record.id!=="ca-ontario-ai-directive-2024") assert.deepEqual(record,before);
+ else {
+   for(const key of ["action_date","stage","outcome","one_tomorrow_connection","record_type","last_reviewed","source_url","action"]) assert.equal(record[key],before[key]);
+   assert.match(record.implementation,/three self-reported internal tools/);
+   assert.match(record.implementation,/not comprehensive coverage/);
+   assert.match(record.review_note,/actual rollout and results are not verified/);
+   assert.equal(record.supporting_sources.length,before.supporting_sources.length+2);
+ }
+}
+
 assert.deepEqual(actions.records.map(r=>r.id),priorSnapshot.records.map(r=>r.id));
 for(const record of actions.records){
  const before=priorSnapshot.records.find(r=>r.id===record.id);
@@ -61,7 +75,7 @@ for(const record of actions.records){
 }
 assert.deepEqual(actions.records.map(r=>r.id),previousActions.records.map(r=>r.id),"Preserve stable record anchors");
 assert.match(tracker,/Latest review:<\/strong> 29 December 2026/);
-assert.match(tracker,/href="\/assets\/government-actions-v3.json"/);
+assert.match(tracker,/href="\/assets\/government-actions-v4.json"/);
 for(const record of actions.records) {
   for(const source of record.supporting_sources || []) {
     const url=new URL(source.url);

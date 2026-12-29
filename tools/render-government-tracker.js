@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'assets/government-actions-v3.json'), 'utf8'));
+const data = JSON.parse(fs.readFileSync(path.join(root, 'assets/government-actions-v4.json'), 'utf8'));
 const file = path.join(root, 'government-tracker.html');
 const source = fs.readFileSync(file, 'utf8');
 const begin = '<!-- TRACKER RECORDS START -->';
