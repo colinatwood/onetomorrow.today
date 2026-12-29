@@ -29,7 +29,7 @@ for(const file of fs.readdirSync(".").filter(f=>f.endsWith(".html"))){
 }
 used.add(12);used.add(40);
 assert.ok(used.size > 40);
-const actions=JSON.parse(read("assets/government-actions-v1.json"));
+const actions=JSON.parse(read("assets/government-actions-v2.json"));
 assert.ok(actions.records.length>0);
 assert.equal(new Set(actions.records.map(record=>record.id)).size,actions.records.length);
 for(const record of actions.records){
@@ -50,6 +50,28 @@ for(const template of outreach.templates){
 for(const level of outreach.levels) assert.ok(outreachText.includes(level.wording));
 assert.doesNotMatch(outreachPage,/<form\b/i);
 const tracker=read("government-tracker.html");
+const previousActions=JSON.parse(read("assets/government-actions-v1.json"));
+assert.deepEqual(actions.records.map(r=>r.id),previousActions.records.map(r=>r.id),"Preserve stable record anchors");
+assert.match(tracker,/Latest review:<\/strong> 29 December 2026/);
+assert.match(tracker,/href="\/assets\/government-actions-v2.json"/);
+for(const record of actions.records) {
+  for(const source of record.supporting_sources || []) {
+    const url=new URL(source.url);
+    assert.equal(url.protocol,"https:");
+    assert.equal(url.username+url.password,"");
+    assert.ok(tracker.includes('href="'+source.url.replaceAll('&','&amp;')+'" referrerpolicy="no-referrer"'));
+  }
+  if(record.review_note) assert.ok(tracker.includes(record.review_note.replaceAll('&','&amp;')));
+}
+const colorado=actions.records.find(r=>r.id==="us-co-admt-2026");
+assert.match(colorado.implementation,/January 1, 2027/);
+assert.match(colorado.implementation,/January 14, 2027/);
+assert.equal(colorado.suggested_recheck,"2027-01-15");
+for(const id of ["un-general-assembly-78-265","ca-ontario-ai-directive-2024","in-tamil-nadu-ai-policy-2020"]) {
+  const record=actions.records.find(r=>r.id===id);
+  assert.equal(record.last_reviewed,previousActions.records.find(r=>r.id===id).last_reviewed);
+  assert.ok(record.review_note);
+}
 for(const record of actions.records) assert.ok(tracker.includes('id="'+record.id+'"'));
 for(const level of new Set(actions.records.map(record=>record.level))) assert.ok(tracker.includes(">"+level+"</h2>"));
 assert.match(tracker,/No responses to OneTomorrow outreach are recorded/);
