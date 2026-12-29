@@ -1,0 +1,25 @@
+# Release readiness and hosting isolation — December 28, 2026 (Eastern time)
+
+## Candidate verification (not deployed)
+
+- Exact locked npm dependencies installed successfully using writable cache. Playwright's own Chromium binary download failed and the system Chromium wrapper had no executable. Used a separately installed same-major Chromium 153.0.8010.0 runtime with the project's pinned Playwright 1.63 and Axe dependency. This is a genuine browser run, not the exact pinned browser build used in CI. No fallback dependency was added to repository package files.
+- 46 existing tests passed. Added explicit all-page 320/375/430/1024 px reflow and large-text 320/430 px tests; added transparency to automated accessibility coverage and tested each page at 320 and 1280 px. Final combined local browser suite: **76 passed, 0 failed, 0 skipped**, including 58 axe scans over 29 pages and 29 reflow tests. Only serious/critical tagged automated violations are gating; this does not certify WCAG compliance, real-device use or screen-reader usability.
+- `npm test`, SQLite simulation and `npm run build` passed. Build now has explicit public inventory (86 files), verifies internal HTML/CSS references and 13 redirects, and rejects invalid/missing entries. Synthetic unapproved root, nested asset and archive files never enter dist. Private references remain outside the repository; future public files require inventory review.
+- Existing language tests cover 20 selectable languages and English fallback notices on key pages. This is not a fluent translation review.
+
+## Current production (separate, authorized hosting repair)
+
+The Cloudflare Pages project serves GitHub `colinatwood/onetomorrow.today`, production branch main. Before repair, active deployment 38b1136f pointed at PR #30 commit `7fdb09ee5d1b0b25aee75ae710ec829ecca421b1`; both build command and output directory were blank. HTTP HEAD showed README, package.json, tools/check-site.js and docs/BACKLOG.md were served as public files. These are repository files; no secret or private payload was inspected.
+
+Owner explicitly approved fixing the hosting settings and redeploying only that existing main. Locally tested the exact previously deployed SHA's own build (79 dist files; root docs/tools/package excluded), confirmed main was unchanged, set build command `npm run build` and output `dist` leaving root, branch, provider secrets, DNS and other settings unchanged. Retried that exact deployment, not the consolidated candidate. Cloudflare reported successful production deployment `aec7b1b8-e457-44ee-8fb5-71596e12073f` at 21:51 Eastern; build log showed 35 root files plus assets, and new deployment is active for the custom domains.
+
+Fresh cache-busted HEAD requests to the new immutable deployment, the production pages.dev alias and custom domain all return 404 for the four internal paths, and 200 for home. Production `/`, `/today`, `/tomorrow`, `/future`, `/status` returned 200; representative legacy redirects `/about`, `/chapters`, `/faq`, `/platform` reached expected destinations. Read-only API checks after redeploy: `/api/join` 410, `/api/representative-send` 503, `/api/directory-review` GET 405, `/api/share-impact` 503. No collection or email sent. No application feature or billing change was authorized or made.
+
+Plain unparameterized URL probes continued to return older 200 responses with cache age and a long shared-cache TTL despite fresh origin evidence. The OneTomorrow zone only was purged; Cloudflare confirmed the request. Rechecked exact URLs and still observed cached prior copies. This may reflect an intermediary cache outside the zone purge or legacy cache configuration; do not claim every cached copy gone. Old immutable deployment returned 200 for README, and previews are public by default. Avoid deleting historical deployments or changing access without owner direction; confirm scope and retention. Do not assume historical public docs contain secrets. Production remains unchanged at the same Git SHA aside from the build isolation setting and deployment/caching.
+
+## Release gates still open
+
+- Exact candidate GitHub CI and Cloudflare review preview, then explicit approval before merging/deploying the consolidated site; no new content released to the production domain.
+- Recheck plain public URLs and historical deployment access. Audit provider/hosting logs, legacy signup records, old join/email credentials, retention and access settings. Old signup sender/recipient variables and a masked Resend secret remain configured; do not expose secret values, revoke or change without checking whether dependency exists. No real data accessed. Provider retention claims remain unverified.
+- Manual keyboard/screen-reader tests, actual iOS/Android devices, independent language review, real consent and directory source checks remain required before making accessibility/completeness claims.
+- Optional live direct email, collection, activity metrics and AI review remain locked pending separate runtime/privacy/operational approval.

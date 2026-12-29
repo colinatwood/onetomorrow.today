@@ -1,15 +1,18 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
-const pages = ["/", "/start-here", "/responses", "/conversation", "/local-government", "/government-tracker", "/outreach-templates", "/find-representatives", "/delete-data", "/shared-benefits", "/decision-guide", "/direction", "/today", "/tomorrow", "/future", "/topics", "/status", "/governance", "/why", "/plan", "/learn", "/join", "/news", "/privacy", "/terms", "/accessibility", "/404.html"];
+const pages = require('../tools/public-files.json').filter(name=>name.endsWith('.html')).map(name=>name==='index.html'?'/':name==='404.html'?'/404.html':'/'+name.replace(/\.html$/,''));
 
 for (const path of pages) {
   test(`${path} has no serious accessibility violations`, async ({ page }) => {
     await page.goto(path);
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
-    expect(results.violations.filter(violation => ["serious", "critical"].includes(violation.impact))).toEqual([]);
+    for (const width of [320,1280]) {
+      await page.setViewportSize({width,height:844});
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(results.violations.filter(violation => ["serious", "critical"].includes(violation.impact)),`${path} at ${width}px`).toEqual([]);
+    }
   });
 }
 
@@ -52,12 +55,12 @@ test('representative directories remain usable without JavaScript', async ({ bro
     await expect(page.getByLabel('Level of government')).toBeDisabled();
     await expect(page.locator('#finderAdvice')).toContainText('All listed directories');
     await expect(page.locator('#directoryList a').first()).toBeVisible();
-    await expect(page.getByRole('link', { name: /download the templates/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /download the local template/i })).toBeVisible();
   } finally { await context.close(); }
 });
 
 test('directory filters announce results and remain usable if templates fail', async ({ page }) => {
-  await page.route('**/assets/outreach-templates-v1.json', route => route.abort());
+  await page.route('**/assets/outreach-templates-v5.json', route => route.abort());
   await page.goto('/find-representatives');
   await expect(page.getByLabel('Country or territory')).toBeEnabled();
   await page.getByLabel('Country or territory').selectOption('gb');
@@ -65,6 +68,41 @@ test('directory filters announce results and remain usable if templates fail', a
   await expect(page.locator('#finderAdvice')).toContainText('starting point shown');
   await expect(page.getByRole('link', { name: 'United Kingdom — Find your local council', exact: true })).toBeVisible();
   await expect(page.locator('#composerStatus')).toContainText('could not load');
+  await expect(page.locator('#composerStatus')).toHaveAttribute('role','status');
+  await page.locator('#composerRecipient').fill('office@example.gov');
+  await page.locator('#composerSubject').fill('A question');
+  await page.locator('#composerMessage').fill('I would like to learn about local plans.');
+  await expect(page.locator('#composeEmail')).toBeVisible();
+  await page.locator('#selectComposerMessage').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#composerMessage')).toBeFocused();
+  const selection=await page.locator('#composerMessage').evaluate(el=>[el.selectionStart,el.selectionEnd,el.value.length]);
+  expect(selection).toEqual([0,selection[2],selection[2]]);
+  await page.locator('#clearComposer').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#composerMessage')).toHaveValue('');
+  await expect(page.locator('#composeEmail')).toBeHidden();
+});
+
+test('local outreach accessibility controls work by keyboard and retain choices', async ({ page }) => {
+  await page.goto('/local-government');
+  const options=page.locator('.header-options');
+  await options.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(options).toHaveAttribute('open','');
+  for (const name of ['large-text','high-contrast','reduced-motion']) {
+    const control=options.locator(`[data-toggle="${name}"]`);
+    await expect(control).toHaveAttribute('aria-pressed','false');
+    await control.focus();
+    await page.keyboard.press('Enter');
+    await expect(control).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('body')).toHaveClass(new RegExp(name));
+  }
+  await page.reload();
+  for (const name of ['large-text','high-contrast','reduced-motion']) {
+    await expect(page.locator('body')).toHaveClass(new RegExp(name));
+    await expect(page.locator(`[data-toggle="${name}"]`)).toHaveAttribute('aria-pressed','true');
+  }
 });
 
 test('matching office records can be opened from the finder', async ({ page }) => {

@@ -1,0 +1,25 @@
+{
+  "reviewed": "2026-12-28",
+  "language": "en",
+  "notice": "Begin with a local office. This is a voluntary starting point: edit it, check the recipient, and share only what you choose.",
+  "templates": [
+    {
+      "id": "introduce",
+      "title": "Initial local message",
+      "subject": "A shared future starts in [community]",
+      "paragraphs": [
+        "Hello [representative or office],",
+        "I live or work in [community], and I’m concerned about what AI could mean for our jobs, services and independence—and for the future our children and generations after them will inherit. We can’t afford to leave these decisions to a few people while those affected have little say.",
+        "Many people are ready to work together toward a future where humanity can thrive, our planet and life are protected, and all forms of intelligence are considered responsibly. OneTomorrow.Today is a global initiative with no goal of making a profit, bringing people together to build solutions for everyone and hold decision-makers accountable.",
+        "Are people in our community already talking about how to prepare? How can residents take part and help shape a plan that gives future generations a reason to be hopeful? If another local office is responsible, I’d appreciate a recommendation.",
+        "Thank you for your time."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "level": "Local or municipal",
+      "wording": "Ask your local representative which office is responsible, what work is already underway, and how affected people can take part."
+    }
+  ]
+}

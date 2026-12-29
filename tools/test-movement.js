@@ -39,9 +39,9 @@ for(const record of actions.records){
   if(record.record_type==="independent_action") assert.ok(record.one_tomorrow_connection);
   if(record.suggested_recheck) assert.ok(read('government-tracker.html').includes('Suggested recheck after '+record.suggested_recheck+'; no reviewer or review is scheduled.'));
 }
-const outreach=JSON.parse(read("assets/outreach-templates-v1.json"));
+const outreach=JSON.parse(read("assets/outreach-templates-v5.json"));
 const outreachPage=read("outreach-templates.html");
-const outreachText=read("assets/representative-templates.txt");
+const outreachText=read("assets/representative-templates-v5.txt");
 assert.equal(new Set(outreach.templates.map(template=>template.id)).size,outreach.templates.length);
 for(const template of outreach.templates){
   assert.ok(outreachPage.includes('id="'+template.id+'"'));
@@ -56,9 +56,10 @@ assert.match(tracker,/No responses to OneTomorrow outreach are recorded/);
 assert.doesNotMatch(tracker,/<form\b/i);
 const localGuide = read("local-government.html");
 assert.match(localGuide, /public records/i);
-assert.match(localGuide, /depend on people and institutions choosing to act/i);
+assert.match(localGuide, /initial effort focused on local outreach/i);
+assert.match(localGuide, /Ordinary sharing does not measure who shares or visits/i);
 assert.match(read("start-here.html"), /href="\/local-government"/);
-assert.ok(fs.existsSync("assets/local-outreach-guide.txt"));
+assert.ok(fs.existsSync("assets/local-outreach-guide-v3.txt"));
 const {execFileSync} = require("node:child_process");
 const vm = require("node:vm");
 const source = read("script.js");

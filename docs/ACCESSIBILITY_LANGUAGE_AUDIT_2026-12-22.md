@@ -1,6 +1,10 @@
 # Accessibility and language review — December 22, 2026
 
-## Scope and conclusion
+## Update — December 28, 2026
+
+The owner reported that PR #30’s GitHub site checks passed after the shared header contrast fix. That provides automated browser-check evidence for that PR’s checked commit, not for this later follow-up draft or for manual accessibility, assistive-technology, disability-user or language review. The follow-up adds keyboard tests for the outreach page’s accessibility controls and manual-email fallback. Those new browser tests still need to run in an environment with the project’s Playwright dependencies and browser. Provider settings and current live deployment remain unverified.
+
+## Original scope and conclusion
 
 Reviewed the local cumulative draft, not the live deployment. The review covers the three primary pages and the 28 source HTML pages through automated structural checks, a source-level check of form labels and ARIA references, plus targeted inspection of the language selector, phase illustrations, privacy notices and representative/share controls. It is not a complete WCAG conformance audit: no usable Chromium executable or JavaScript Playwright test runner was available, no screen reader or real mobile device was tested, no disabled testers were engaged, and no translations were independently reviewed by fluent speakers. Do not claim WCAG conformance or legal compliance based on these results.
 

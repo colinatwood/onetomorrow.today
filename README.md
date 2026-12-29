@@ -90,7 +90,7 @@ preview deployment:
 The mechanism that does work is a build output directory:
 
 ```sh
-npm run build   # assembles dist/ with only the site's own files
+npm run build   # assembles and verifies dist/ from tools/public-files.json
 ```
 
 To switch it on, set these in **Pages → Settings → Builds**:
@@ -101,7 +101,7 @@ To switch it on, set these in **Pages → Settings → Builds**:
 | Build output directory | `dist` |
 
 `functions/` stays at the repository root either way; Pages compiles it from
-there regardless of the output directory. `tools/build.js` fails the build if
+there regardless of the output directory. Add any intended new page or asset to `tools/public-files.json` after reviewing its contents; unlisted files never ship. `tools/test-build-output.js` checks the exact output inventory, redirects, HTML/CSS references and synthetic unapproved files. `tools/build.js` fails the build if
 anything that should not ship reaches the output, and CI runs it on every pull
 request. Actual dashboard settings remain to be verified.
 

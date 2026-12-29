@@ -1,65 +1,31 @@
 #!/usr/bin/env node
 /**
- * Assembles the deployable site into dist/.
- *
- * Cloudflare Pages serves whatever directory it is pointed at. Pointed at the
- * repository root it also serves README.md, package.json and tools/ -- and
- * neither .assetsignore (a Workers Static Assets feature Pages ignores) nor a
- * _redirects rule can prevent that, because a static file always wins over a
- * redirect rule. Giving Pages a build output directory is the only mechanism
- * that actually keeps non-site files off the origin.
- *
- * Enable it in Pages > Settings > Builds:
- *   Build command:           npm run build
- *   Build output directory:  dist
- *
- * functions/ stays at the repository root; Pages compiles it from there
- * regardless of the output directory.
+ * Assemble the explicit public inventory into dist/; Cloudflare Pages must use
+ * npm run build and dist. Functions are compiled separately from functions/.
+ * An unreviewed file anywhere in the checkout, including under assets/, must
+ * never become public merely because it happens to be present.
  */
-
-const fs = require("fs");
-const path = require("path");
-
-const ROOT = path.join(__dirname, "..");
-const OUT = path.join(ROOT, "dist");
-
-// Everything the site needs, and nothing else.
-const FILES = ["robots.txt", "sitemap.xml", "site.webmanifest", "styles.css", "script.js", "_redirects", "_headers"];
-const DIRS = ["assets"];
-
-// Anything matching these must never reach the output.
-const FORBIDDEN = [/^README/i, /^package(-lock)?\.json$/, /^tools$/, /^node_modules$/, /^\.git/, /^functions$/, /^dist$/];
-
-function copyDir(from, to) {
-  fs.mkdirSync(to, { recursive: true });
-  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
-    const src = path.join(from, entry.name);
-    const dest = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(src, dest);
-    else fs.copyFileSync(src, dest);
-  }
+const fs = require('fs');
+const path = require('path');
+const ROOT = fs.realpathSync(path.join(__dirname, '..'));
+const OUT = path.join(ROOT, 'dist');
+const approved = require('./public-files.json');
+const fixed = new Set(['robots.txt','sitemap.xml','site.webmanifest','styles.css','script.js','_redirects','_headers']);
+const assetExt = new Set(['.js','.css','.json','.txt','.png','.jpg','.jpeg','.webp','.svg','.woff2','.ico']);
+function validPublicPath(name) {
+  if (typeof name !== 'string' || name !== path.posix.normalize(name) || name.split('/').some(segment=>segment==='..'||segment==='.'||segment.startsWith('.')) || name.includes('\\')) return false;
+  if (fixed.has(name) || /^[a-z0-9-]+\.html$/.test(name)) return true;
+  return /^assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+$/.test(name) && assetExt.has(path.extname(name).toLowerCase());
 }
-
-fs.rmSync(OUT, { recursive: true, force: true });
-fs.mkdirSync(OUT, { recursive: true });
-
-const pages = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
-for (const file of [...pages, ...FILES]) {
-  const src = path.join(ROOT, file);
-  if (!fs.existsSync(src)) {
-    console.error(`missing expected file: ${file}`);
-    process.exit(1);
-  }
-  fs.copyFileSync(src, path.join(OUT, file));
+if (!Array.isArray(approved) || new Set(approved).size !== approved.length || approved.some(name=>!validPublicPath(name)) || !approved.includes('index.html') || [...fixed].some(name=>!approved.includes(name))) throw new Error('Invalid public file inventory');
+for (const name of approved) {
+  const src = path.join(ROOT,name);
+  if (!fs.existsSync(src) || !fs.lstatSync(src).isFile() || fs.realpathSync(src)!==src) throw new Error(`Invalid or missing approved public file: ${name}`);
 }
-for (const dir of DIRS) copyDir(path.join(ROOT, dir), path.join(OUT, dir));
-
-// Fail loudly rather than quietly publishing something that should not ship.
-const leaked = fs.readdirSync(OUT).filter(name => FORBIDDEN.some(re => re.test(name)));
-if (leaked.length) {
-  console.error(`build output contains files that must not be served: ${leaked.join(", ")}`);
-  process.exit(1);
+fs.rmSync(OUT,{recursive:true,force:true});
+for (const name of approved) {
+  const dest=path.join(OUT,name);
+  fs.mkdirSync(path.dirname(dest),{recursive:true});
+  fs.copyFileSync(path.join(ROOT,name),dest);
 }
-
-const count = pages.length + FILES.length;
-console.log(`dist/: ${count} files + ${DIRS.join(", ")}/`);
+console.log(`dist/: ${approved.length} explicitly approved files`);

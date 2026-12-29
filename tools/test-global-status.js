@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const status = fs.readFileSync('status.html', 'utf8');
+const panel = status.match(/<section id="global-totals"[\s\S]*?<\/section>/);
+assert.ok(panel, 'global activity panel exists');
+for (const label of ['Consented visits', 'Contact emails', 'Visits from shared links']) assert.ok(panel[0].includes(label));
+assert.equal((panel[0].match(/<strong>Not available<\/strong>/g) || []).length, 3);
+assert.match(panel[0], /not be a count of unique people/i);
+assert.match(panel[0], /do not prove delivery/i);
+assert.match(panel[0], /not count every share/i);
+console.log('Global activity panel avoids unsupported counts and explains limitations.');

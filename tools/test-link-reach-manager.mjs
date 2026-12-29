@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const source=await readFile(new URL('../assets/link-reach-manager-v1.js',import.meta.url),'utf8');
+const {mountLinkReachManager}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const token='p'.repeat(43);
+function scenario({hash='#ot-manage='+token, fetcher=async()=>({status:503}), confirmDelete=()=>false, failHistory=false}={}) {
+  const calls=[], events=[];
+  const make=tag=>({tag,children:[],attrs:{},disabled:false,textContent:'',append(...xs){this.children.push(...xs)},prepend(x){this.children.unshift(x)},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this[k]=f},remove(){this.removed=true}});
+  const root=make('main'),document={createElement:make};
+  const result=mountLinkReachManager({document,root,location:{pathname:'/link-reach',search:'',hash},
+    history:{state:null,replaceState(...args){events.push(args);if(failHistory)throw Error('blocked');}},
+    fetcher:async (...args)=>{calls.push(args);return fetcher(...args);},confirmDelete});
+  return {root,result,calls,events};
+}
+let s=scenario();
+assert.equal(s.result.status,'mounted');
+assert.equal(s.events.length,1);assert.equal(s.events[0][2],'/link-reach');
+assert.equal(s.calls.length,0,'opening link does not contact lookup endpoint');
+let panel=s.root.children[0];
+assert.equal(panel.children.some(x=>x.textContent.includes(token)),false,'secret is not displayed');
+await panel.children[3].click();
+assert.equal(s.calls.length,0,'cancelled deletion sends nothing');
+await panel.children[2].click();
+assert.equal(s.calls.length,1);assert.equal(s.calls[0][0],'/api/link-reach');
+assert.equal(s.calls[0][1].credentials,'omit');assert.equal(s.calls[0][1].referrerPolicy,'no-referrer');
+assert.deepEqual(JSON.parse(s.calls[0][1].body),{action:'view',capability:token});
+assert.match(panel.children[5].textContent,/could not be confirmed/i);
+panel.children[4].click();await panel.children[2].click();
+assert.equal(s.calls.length,1,'closed panel cannot submit');
+s=scenario({hash:'#ot-manage=bad'});
+assert.equal(s.result.status,'unavailable');assert.equal(s.events.length,1);assert.equal(s.calls.length,0);
+s=scenario({hash:'#ot-manage='+token+'&ot-manage='+token});
+assert.equal(s.result.status,'unavailable');assert.equal(s.calls.length,0);
+s=scenario({failHistory:true});
+assert.equal(s.result.status,'unavailable');assert.equal(s.calls.length,0);assert.equal(s.root.children.length,0);
+let finish;
+s=scenario({fetcher:()=>new Promise(resolve=>{finish=resolve;})});
+panel=s.root.children[0];
+const first=panel.children[2].click(), second=panel.children[2].click();
+assert.equal(s.calls.length,1,'concurrent activations send once');
+finish({status:503});await Promise.all([first,second]);
+s=scenario({fetcher:async()=>({status:200,json:async()=>({status:'ready',optedInVisits:20,countries:{US:10,CA:10}})})});
+panel=s.root.children[0];await panel.children[2].click();
+assert.match(panel.children[5].textContent,/20 consented visits/);assert.match(panel.children[5].textContent,/CA: 10/);
+s=scenario({fetcher:async()=>({status:200,json:async()=>({status:'ready',optedInVisits:11,countries:{US:10,CA:1}})})});
+panel=s.root.children[0];await panel.children[2].click();
+assert.match(panel.children[5].textContent,/could not be confirmed/i,'small country groups rejected');
+s=scenario({confirmDelete:()=>true,fetcher:async()=>({status:200,json:async()=>({status:'primary-delete-requested'})})});
+panel=s.root.children[0];await panel.children[3].click();
+assert.match(panel.children[5].textContent,/Backups, provider records and combined global totals may remain/);
+assert.equal(panel.children[2].disabled,true);assert.equal(panel.children[3].disabled,true);
+await panel.children[2].click();assert.equal(s.calls.length,1,'deleted capability cannot be reused');
+console.log('Link management prototype: fragment removal, explicit requests, suppression and deletion disclosure passed.');

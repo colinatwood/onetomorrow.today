@@ -11,7 +11,7 @@
   <link rel="icon" href="/assets/logo-120.png">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/script.js"></script>
-  <script defer src="/assets/representative-composer-v5.js"></script>
+  <script defer src="/assets/representative-composer-v11.js"></script>
   <script defer src="/assets/contact-status-v2.js"></script>
   <script defer src="/assets/direct-representative-send-v1.js"></script>
 <link rel="stylesheet" href="/assets/resources-v1.css">
@@ -100,22 +100,23 @@
     </details>
     </section>
     <section class="charter-panel" aria-labelledby="composeTitle"><h2 id="composeTitle">2. Prepare your email</h2>
-    <p>Enter a public office’s email address after checking it against an official source. Some offices use contact forms instead. If so, copy your message into their form. Public offices may retain messages or disclose them under applicable public-records rules.</p>
+    <p>Start with a local representative. Check the public office’s email against an official source before entering it. The finder does not automatically verify the recipient’s jurisdiction. Some offices use contact forms instead. Public offices may retain messages or disclose them under applicable public-records rules.</p>
     <div id="composer" class="simple-form" hidden>
       <label for="composerPlace">Community or region <span>(optional, included in your draft)</span></label><input id="composerPlace" type="text" maxlength="100" autocomplete="off">
       <label for="composerRecipient">Representative’s public email address <span>(one address, using standard Latin email characters)</span></label><input id="composerRecipient" type="email" inputmode="email" maxlength="254" autocomplete="off">
-      <label for="composerStage">Stage of the conversation <span>(changing the stage replaces the subject and message)</span></label><select id="composerStage"></select>
+      <label for="composerStage">Message <span>(the initial local message is available now)</span></label><select id="composerStage"></select>
       <label for="composerSubject">Subject</label><input id="composerSubject" type="text" maxlength="180" autocomplete="off">
       <label for="composerMessage">Message <span>(edit the template before sending)</span></label><textarea id="composerMessage" rows="12" maxlength="6000" autocomplete="off"></textarea>
+      <p><button id="selectComposerMessage" type="button" class="button button-secondary">Select message to copy</button> <span>Copy the subject, recipient and any community separately. Your clipboard may retain copied text.</span></p>
       <p id="composerStatus" role="status" aria-live="polite">Enter one public recipient email address to prepare a draft.</p>
       <p><a id="composeEmail" class="button" hidden>Open draft in my email app</a></p>
       <p>Your email app chooses the sending account. Select or sign in to the address you want there, then review and send. Opening a draft does not send it. Email apps may have length limits or be unavailable on a device.</p>
       <button id="clearComposer" class="button button-secondary" type="button">Clear fields</button>
     </div>
-    <noscript><p>JavaScript is needed for the optional draft tool. You can still <a href="/assets/representative-templates.txt" download>download the templates</a> and use any email or contact method.</p></noscript>
+    <noscript><p>JavaScript is needed for the optional draft tool. You can still <a href="/assets/representative-templates-v5.txt" download>download the local template</a> and use any email or contact method.</p></noscript>
     <div class="integrity-panel" id="directSendArea">
     <h3>Optional direct sending through OneTomorrow</h3>
-    <p>OneTomorrow sends from its own verified address. Your address is used for replies and is not verified by this tool. Cloudflare documents individual sending-event records, including the recipient and subject, retained for 31 days. Its email-preview feature can store the full message for about seven days and is enabled by default for newly onboarded sending domains. The recipient and other providers may retain records; public offices may disclose correspondence under local rules.</p>
+    <p>If configured, OneTomorrow would send from a verified project address. Your address would be used for replies and is not verified by this tool. Cloudflare documents individual sending-event records, including the recipient and subject, retained for 31 days. Its email-preview feature can store the full message for about seven days and is enabled by default for newly onboarded sending domains. The recipient and other providers may retain records; public offices may disclose correspondence under local rules.</p>
     <p>Available only when the project configures the service and the office is on its published approved-recipient list. Cloudflare Turnstile loads only when you request verification and processes device and network information under Cloudflare’s practices.</p>
     <button id="enableDirectSend" type="button" class="button button-secondary" disabled aria-describedby="directInfo">Check direct sending availability</button>
     <p id="directInfo" role="status" aria-live="polite">Direct sending availability has not been checked.</p>
