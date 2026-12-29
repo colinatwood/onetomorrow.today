@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+async function load(path){const src=await readFile(new URL(path,import.meta.url),'utf8');return import(`data:text/javascript;base64,${Buffer.from(src).toString('base64')}`);}
+const policy=await load('../workers/share-aggregate-policy.js');
+const {createReachLookup}=await load('../workers/link-reach-lookup-prototype.js');
+const day=86400000, start=100, end=start+30*day, secret='m'.repeat(40), publicToken='s'.repeat(40);
+let aggregate=policy.emptyAggregate(start), reads=0;
+const lookup=createReachLookup({readAuthorized:async token=>{reads++;return token===secret?aggregate:null;},reportAggregate:policy.reportAggregate,clock:()=>end});
+assert.deepEqual(await lookup('invalid'),{status:'unavailable'});assert.equal(reads,0);
+assert.deepEqual(await lookup(publicToken),{status:'unavailable'});
+assert.deepEqual(await lookup(secret),{status:'unavailable'},'open periods are not disclosed');
+for(let i=0;i<10;i++)aggregate=policy.addOptedInVisit(aggregate,'US',start);
+aggregate=policy.addOptedInVisit(aggregate,'CA',start);
+aggregate=policy.closeAggregate(aggregate,end);
+const report=await lookup(secret);
+assert.deepEqual(report,{status:'ready',optedInVisits:11,countries:null});
+assert.equal(JSON.stringify(report).includes(secret),false,'management capability is never returned');
+assert.deepEqual(Object.keys(report).sort(),['countries','optedInVisits','status']);
+const failure=createReachLookup({readAuthorized:async()=>{throw Error('database details');},reportAggregate:policy.reportAggregate,clock:()=>end});
+assert.deepEqual(await failure(secret),{status:'unavailable'},'failures do not expose internals');
+const {onRequest}=await load('../functions/api/link-reach.js');
+let bodyRead=false;
+const response=onRequest({request:{get body(){bodyRead=true;throw Error('must not read');}}});
+assert.equal(response.status,503);assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(bodyRead,false);
+console.log('Private link reach prototype: withheld results, authorization boundary and fail-closed route passed.');

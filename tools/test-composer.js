@@ -2,7 +2,10 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 const calls = [];
-const templates = JSON.parse(fs.readFileSync('assets/outreach-templates-v1.json','utf8'));
+const templates = JSON.parse(fs.readFileSync('assets/outreach-templates-v5.json','utf8'));
+assert.equal(templates.templates.length,1,'only the initial local template is offered');
+// Synthetic second template exercises cancellation if more stages are introduced later.
+templates.templates.push({...templates.templates[0],id:'test-next',title:'Test only',subject:'Test subject',paragraphs:['Test message']});
 const finderHtml = fs.readFileSync('find-representatives.html','utf8');
 assert.match(finderHtml, /<select id="finderCountry" disabled aria-describedby="finderAdvice">/);
 assert.match(finderHtml, /<select id="finderLevel" disabled aria-describedby="finderAdvice">/);
@@ -46,17 +49,21 @@ class Element {
   addEventListener(type, fn) { this.listeners[type]=fn; }
   appendChild(child) { this.children.push(child); if (this.children.length===1) this.value=child.value; }
   removeAttribute(key) { delete this.attributes[key]; if(key==='href') this.href=''; }
+  focus() { this.focused=true; }
+  select() { this.selected=true; }
   trigger(type) { if(this.listeners[type]) this.listeners[type]({target:this}); }
 }
-const ids = ['finderCountry','finderLevel','finderAdvice','noDirectorySuggestion','contactResultsLink','openContactResults','public-contact-register','composer','composerPlace','composerRecipient','composerStage','composerSubject','composerMessage','composerStatus','composeEmail','clearComposer'];
+const ids = ['finderCountry','finderLevel','finderAdvice','noDirectorySuggestion','contactResultsLink','openContactResults','public-contact-register','composer','composerPlace','composerRecipient','composerStage','composerSubject','composerMessage','composerStatus','composeEmail','clearComposer','selectComposerMessage'];
 const elements=Object.fromEntries(ids.map(id=>[id,new Element(id)]));
 const directory = (countries,levels) => ({dataset:{countries,levels},hidden:false});
 const directories=[directory('us','local state national'),directory('ca','national'),directory('de eu','regional'),directory('ca','state'),directory('gb','local'),directory('au','state'),directory('gh','national'),directory('ng','national')];
 const contacts=[{dataset:{contactCountries:'us',contactLevels:'local'},hidden:false},{dataset:{contactCountries:'mx',contactLevels:'local'},hidden:false},{dataset:{contactCountries:'global',contactLevels:'global'},hidden:false},{dataset:{contactCountries:'br',contactLevels:'local',contactState:'retired'},hidden:false}];
 const document={getElementById:id=>elements[id],createElement:()=>new Element('option'),querySelectorAll:selector=>selector==='[data-directory]'?directories:contacts};
 async function run() {
-  const context={document,fetch:async (...args)=>{calls.push(args); return {ok:true,json:async()=>templates};},encodeURIComponent,Error};
-  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v5.js','utf8'),context);
+  let acceptChange=false, confirmations=0;
+  const window={confirm:()=>{confirmations++;return acceptChange;}};
+  const context={document,window,fetch:async (...args)=>{calls.push(args); return {ok:true,json:async()=>templates};},encodeURIComponent,Error};
+  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v11.js','utf8'),context);
   await new Promise(resolve=>setImmediate(resolve));
   const e=elements;
   assert.equal(e.composer.hidden,false);
@@ -65,8 +72,20 @@ async function run() {
   assert.match(e.finderAdvice.textContent,/Choose a country and level/);
   assert.ok(directories.every(item=>!item.hidden));
   assert.equal(e.noDirectorySuggestion.hidden,true);
-  assert.deepEqual(calls.map(x=>x[0]),['/assets/outreach-templates-v1.json']);
+  assert.deepEqual(calls.map(x=>x[0]),['/assets/outreach-templates-v5.json']);
   assert.equal(calls[0][1].credentials,'omit');
+  const originalStage=e.composerStage.value;
+  e.composerMessage.value='A draft I want to keep';
+  e.composerStage.value=templates.templates[1].id;
+  e.composerStage.trigger('change');
+  assert.equal(confirmations,1);
+  assert.equal(e.composerStage.value,originalStage);
+  assert.equal(e.composerMessage.value,'A draft I want to keep');
+  acceptChange=true;
+  e.composerStage.value=templates.templates[1].id;
+  e.composerStage.trigger('change');
+  assert.equal(confirmations,2);
+  assert.equal(e.composerMessage.value,templates.templates[1].paragraphs.join('\n\n'));
   e.finderCountry.value='ca';e.finderLevel.value='national';e.finderCountry.trigger('change');
   assert.match(e.finderAdvice.textContent,/1 starting point shown/);
   assert.match(e.finderAdvice.textContent,/may not cover your community/);
@@ -121,14 +140,18 @@ async function run() {
   e.composerRecipient.value='office@example.gov';e.composerMessage.value='a'.repeat(1900);e.composerMessage.trigger('input');
   assert.equal(e.composeEmail.hidden,true);
   assert.match(e.composerStatus.textContent,/too long/);
+  e.selectComposerMessage.trigger('click');
+  assert.equal(e.composerMessage.focused,true);
+  assert.equal(e.composerMessage.selected,true);
+  assert.match(e.composerStatus.textContent,/copy the subject, recipient and community separately/);
   e.clearComposer.trigger('click');
   for(const id of ['finderCountry','composerPlace','composerRecipient','composerSubject','composerMessage']) assert.equal(e[id].value,'');
   assert.equal(e.composeEmail.hidden,true);
   assert.equal(calls.length,1);
   const fallback=Object.fromEntries(ids.map(id=>[id,new Element(id)]));
   const fallbackDocument={getElementById:id=>fallback[id],createElement:()=>new Element('option'),querySelectorAll:()=>[]};
-  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v5.js','utf8'),{
-    document:fallbackDocument,fetch:async()=>{throw new Error('offline');},encodeURIComponent,Error
+  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v11.js','utf8'),{
+    document:fallbackDocument,window,fetch:async()=>{throw new Error('offline');},encodeURIComponent,Error
   });
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(fallback.composer.hidden,false);

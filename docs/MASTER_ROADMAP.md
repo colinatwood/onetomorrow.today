@@ -20,6 +20,7 @@ Time ranges below are planning aids, measured from this baseline, not promised d
 - No automatic claim of universal agreement or representation. Include workers, service users, communities, public institutions, businesses, ecological concerns and future generations; make disagreement visible.
 - Separate established facts, hypotheses and values. Verify claims and public contacts; show source, date, uncertainty and corrections. A public announcement is not proof of impact.
 - Keep participation voluntary and accessible. Guard against intimidation, harassment, manipulation and misleading reports. Do not promise complete anonymity or deletion from outside systems.
+- Keep reciprocal adaptation voluntary: refusal, delay, modification and exit must be viable, with no loss of essentials or retaliation. Responsibilities should be proportionate to control and resources. Keep OneTomorrow civic policy, Entity research and Ark engineering separately governed.
 - Protect existing human rights and review potential wider moral consideration with evidence; autonomous behavior alone does not establish sentience. Maintain responsible technology oversight.
 - Each decision needs an accountable authority, realistic resources, safeguards, review date or trigger, a way to challenge harm and the ability to adapt. Do not claim these exist before verification.
 

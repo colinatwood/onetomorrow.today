@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html=fs.readFileSync('link-reach.html','utf8');
+assert.match(html, /Where did this link go\?/);
+assert.match(html, /Link results are not available yet/);
+assert.match(html, /does not create a tracking code, count visits, or provide a link history/);
+assert.match(html, /could not show who opened a link/i);
+assert.doesNotMatch(html, /<input\b|<form\b/i, 'unavailable lookup must not collect secrets');
+assert.match(fs.readFileSync('start-here.html','utf8'), /href="\/link-reach"/);
+console.log('Shared-link reach page clearly reports unavailable without collecting a code.');

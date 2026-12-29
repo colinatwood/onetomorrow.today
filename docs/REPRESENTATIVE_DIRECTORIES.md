@@ -39,8 +39,21 @@ See [the Maine pilot source register](MAINE_PILOT_SOURCES.md) for source-by-sour
 
 Verify that the page is an official public directory, is reachable, identifies the right jurisdiction, and still serves the stated government level. Record the review date and language. Check whether it uses a contact form or public address, and whether any restrictions or accessibility barriers apply. Do not put a visitor's chosen location, personal details or search text into an external URL. An outside service receives information a visitor enters on that site and may have its own logs and privacy policy.
 
-When adding countries, update the selector, directory item attributes, this inventory and browser tests. Keep all links available without JavaScript. Recheck them periodically and when a visitor reports an error. Changes to representative-composer-v5.js must use a new filename after deployment because the assets directory is cached as immutable.
+When adding countries, update the selector, directory item attributes, this inventory and browser tests. Keep all links available without JavaScript. Recheck them periodically and when a visitor reports an error. Changes to representative-composer-v11.js must use a new filename after deployment because the assets directory is cached as immutable.
 
 ## Source follow-up, 22 December 2026
 
 Spain’s Congress search at https://www.congreso.es/en/busqueda-de-diputados appeared in official search results with province and autonomous-community filters, but the review tool could not load the page directly. It remains a candidate, not a published finder link, until someone checks it in a browser, verifies current member profiles and contact methods, and documents accessibility. Ireland’s Oireachtas search results pointed to a prelive hostname; confirm the public production directory before adding it. No outreach was sent.
+
+## Candidates for browser review, 28 December 2026
+
+Search-index results from the official institutions identify these potential starting points. Direct page requests from the research tool failed, so reachability, current coverage, accessibility, contact methods and privacy behavior remain **unverified**. These are not yet offered in the visitor-facing finder and no individual contact details have been copied. An index can be stale or describe an earlier version.
+
+| Area | Official candidate | What indexed material suggests | Before adding |
+| --- | --- | --- | --- |
+| Malaysia | https://www.parlimen.gov.my/ahli-dewan.html?uweb=dr | The House of Representatives list identifies members and constituencies; indexed individual profiles sometimes list email. | Open in a normal browser, verify jurisdiction and current members, check which profiles actually provide public email, record language and accessibility, and check any privacy prompts. |
+| Nepal | https://hr.parliament.gov.np/en/members | The House of Representatives page offers member-name searches in Nepali or English. | Check the current House, search, profile details, public email availability, accessible navigation and whether the external service requests personal data. |
+| Nepal | https://na.parliament.gov.np/en/members | A separate National Assembly member list appears in official search results. | Confirm current membership and appropriate scope, including whether it helps an individual find a relevant representative; verify email availability and accessibility. |
+| Singapore | https://www.parliament.gov.sg/mps/list-of-current-mps | Indexed official member profiles identify constituencies and may provide an email contact. Direct access returned a JavaScript and bot-check screen. | Confirm the list URL and current member search in a browser, evaluate whether a visitor can use it without a challenge, and identify whether public email is available. |
+
+Do not infer that a link covers a particular visitor, that every representative accepts email, or that a page is accessible from search snippets. Before publishing a candidate, follow the checks above and record the reviewer and date; retain the site's public correction route.

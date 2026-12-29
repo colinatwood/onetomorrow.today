@@ -1,6 +1,6 @@
 # OneTomorrow.Today — project hub
 
-Working coordination record · 18 December 2026
+Working coordination record · consolidated 28 December 2026 (Eastern time)
 
 ## One mission
 
@@ -10,7 +10,13 @@ The [five-horizon roadmap](MASTER_ROADMAP.md) and [delivery backlog](BACKLOG.md)
 
 ## Current records
 
+- [Release readiness and hosting isolation](RELEASE_READINESS_2026-12-28.md): 76 local browser checks; owner-approved rebuild of existing production only; cache and provider retention follow-up.
+
+- [Master consolidation and full-checkout reconciliation](MASTER_CONSOLIDATION_2026-12-28.md): authoritative development baseline, provenance, differences and release gates.
+
 - [Five-horizon roadmap](MASTER_ROADMAP.md) and [delivery backlog](BACKLOG.md): priorities, evidence and next steps.
+- [Transfer audit and reconciliation](TRANSFER_AUDIT_2026-12-28.md) and [activity preview checkpoint](ACTIVITY_PREVIEW_CHECKPOINT.md): current local development and remaining gates.
+- [Additional materials reconciliation](ADDITIONAL_MATERIALS_RECONCILIATION.md) and [shared initiative bridge](ENTITY_JOINT_EDUCATION.md): historical research, case corrections, voluntary participation and test evidence.
 - [Decision record](DECISIONS.md): decisions and unresolved questions.
 - [Website status](https://onetomorrow.today/status#shared-roadmap): public, plain-language view.
 - [Website release and verification handoff](REVIEW_AND_DEPLOYMENT_HANDOFF.md): privacy, contact and accessibility work still to verify. Its description of the v15 PR as pending is historical; PR #23 was merged and deployed on 18 December 2026.

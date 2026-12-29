@@ -31,6 +31,25 @@ Working record · 18 December 2026. Dates denote documentation, not a claim that
 - **Open questions:** Actual inbox delivery, provider settings, privacy practices and manual accessibility remain unverified. Automated checks do not establish full accessibility.
 - **Review trigger:** Provider and manual review findings or changes to delivery behavior.
 
+## D-005: Transfer reconciliation and isolated activity preview
+
+- **Decision (local development, 28 December 2026):** Continue from the verified transferred working copy; do not reapply historical patches. Keep the SQLite activity integration synthetic-only with no public routes, no visitor input and no production deployment.
+- **Evidence:** Authenticated GitHub main is PR #30 merge `7fdb09ee5d1b0b25aee75ae710ec829ecca421b1`; push CI succeeded and all 16 non-new patch base hashes match. Local import checksum and reverse-check passed.
+- **Tradeoff:** This improves reproducibility without making activity services available. Provider settings, real runtime, lifecycle, accessibility and privacy remain unresolved.
+- **Review trigger:** Successful isolated runtime tests, completed production gates and owner authorization. No deployment, sending or contact collection is authorized by this entry.
+
+## D-006: Historical and joint-initiative material reconciliation
+
+- **Decision (local draft):** Retain the no-signup and local-first outreach decisions, honor current activity holds, preserve older documents as provenance, and add corrected MyCity learning content, reserve-study limitations and voluntary adaptation as public draft resources. Entity technical research remains separate.
+- **Evidence:** See `ADDITIONAL_MATERIALS_RECONCILIATION.md` and `ENTITY_JOINT_EDUCATION.md`. Source review and simulation are not independent participant outcomes.
+- **Review trigger:** Independent editorial, accessibility, stakeholder and release review. No new collection, live outreach or publication is authorized.
+
+## D-007: Canonical source from GitHub and integrated transfer
+
+- **Decision (local consolidation, 28 December 2026):** Base the next reviewable candidate on a full copy of exact GitHub PR #30 main, apply the tested integrated cumulative patch once, then reconcile differences with the transferred working copy. Restore the T05 governance preparation already present on main and retain 12 unreferenced legacy website assets in a private historical archive rather than copying them into the public build.
+- **Evidence:** Both transfer manifests verified, patch applied cleanly to the full GitHub source, and the only content difference outside the integrated patch was the duplicated/outdated T03/T05 status. GitHub's existing current governance wording is retained. See `MASTER_CONSOLIDATION_2026-12-28.md`.
+- **Review trigger:** Exact candidate build, CI, browser accessibility and provider/deployment review. No production setting, public service, communication or collection is authorized by this record.
+
 ## Template for future decisions
 
 Record date, proposed decision, accountable decision-maker, context and source links, alternatives, reasons, affected people, dissent and unresolved questions, expected effects and tradeoffs, evidence status, decision, and review or reversal trigger. Do not invent owners or consensus.

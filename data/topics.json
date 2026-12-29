@@ -579,7 +579,16 @@
       "label": "Shared plan",
       "title": "Program status and milestones",
       "summary": "See which work is proposed, being researched, ready to test, active, or complete.",
-      "keywords": ["status", "roadmap", "milestone", "owner", "date", "budget", "dependency", "progress"],
+      "keywords": [
+        "status",
+        "roadmap",
+        "milestone",
+        "owner",
+        "date",
+        "budget",
+        "dependency",
+        "progress"
+      ],
       "href": "/status",
       "linkText": "Check program status →"
     },
@@ -590,7 +599,15 @@
       "label": "Shared plan",
       "title": "Governance and corrections",
       "summary": "Understand how decisions are made, conflicts are disclosed, and mistakes are corrected.",
-      "keywords": ["governance", "decision", "conflict", "correction", "editorial", "revision", "accountability"],
+      "keywords": [
+        "governance",
+        "decision",
+        "conflict",
+        "correction",
+        "editorial",
+        "revision",
+        "accountability"
+      ],
       "href": "/governance",
       "linkText": "Read the governance rules →"
     },
@@ -601,9 +618,73 @@
       "label": "Shared plan",
       "title": "Evidence and open questions",
       "summary": "Distinguish established evidence, working hypotheses, and public value choices.",
-      "keywords": ["evidence", "source", "citation", "hypothesis", "uncertainty", "confidence", "fact", "values"],
+      "keywords": [
+        "evidence",
+        "source",
+        "citation",
+        "hypothesis",
+        "uncertainty",
+        "confidence",
+        "fact",
+        "values"
+      ],
       "href": "/governance#evidenceLabels",
       "linkText": "Understand the evidence labels →"
+    },
+    {
+      "id": "today-reserve-evidence",
+      "branch": "today",
+      "status": "researching",
+      "label": "Today",
+      "title": "Fair essential-supply reserves",
+      "summary": "Compare shortage distribution and delivery alternatives using synthetic evidence, not a forecast.",
+      "keywords": [
+        "reserve",
+        "shortage",
+        "allocation",
+        "supply",
+        "fairness",
+        "resilience"
+      ],
+      "href": "/today#reserve-evidence",
+      "linkText": "Explore the reserve study lessons →"
+    },
+    {
+      "id": "tomorrow-voluntary-adaptation",
+      "branch": "tomorrow",
+      "status": "proposed",
+      "label": "Tomorrow",
+      "title": "Freedom to refuse technology",
+      "summary": "Ask who can decline, delay, negotiate or leave without losing essentials or facing retaliation.",
+      "keywords": [
+        "consent",
+        "choice",
+        "freedom",
+        "refusal",
+        "adaptation",
+        "non-ai"
+      ],
+      "href": "/tomorrow#voluntary-adaptation",
+      "linkText": "Explore voluntary adaptation →"
+    },
+    {
+      "id": "shared-mycity-learning",
+      "branch": "shared",
+      "status": "researching",
+      "label": "Shared plan",
+      "title": "Public AI decisions: MyCity case",
+      "summary": "Compare the historical closure, planned budget changes, access alternatives and open evidence questions.",
+      "keywords": [
+        "government",
+        "ai",
+        "mycity",
+        "budget",
+        "audit",
+        "public",
+        "accountability"
+      ],
+      "href": "/responses#mycity-case",
+      "linkText": "Read the public decision case →"
     }
   ]
 }

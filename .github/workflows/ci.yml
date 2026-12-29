@@ -32,6 +32,9 @@ jobs:
       - name: Run site checks
         run: npm test
 
+      - name: Verify synthetic activity SQLite contracts
+        run: npm run test:activity:sqlite
+
       # Proves the deployable output can still be assembled, and that nothing
       # which should not ship reaches it, even while Pages serves the repo root.
       - name: Build deployable output

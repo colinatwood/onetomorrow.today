@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'assets/outreach-templates-v1.json'), 'utf8'));
+const data = JSON.parse(fs.readFileSync(path.join(root, 'assets/outreach-templates-v5.json'), 'utf8'));
 const page = path.join(root, 'outreach-templates.html');
 const before = '<!-- OUTREACH TEMPLATES START -->';
 const after = '<!-- OUTREACH TEMPLATES END -->';
@@ -27,5 +27,5 @@ const plain = ['ONE TOMORROW — REPRESENTATIVE EMAIL TEMPLATES', '', data.notic
 plain.push('ADAPT TO THE LEVEL', '');
 for(const level of data.levels) plain.push(level.level, level.wording, '');
 for(const template of data.templates) plain.push(template.title, 'Subject: ' + template.subject, '', ...template.paragraphs.flatMap(p => [p,'']), '---', '');
-fs.writeFileSync(path.join(root,'assets/representative-templates.txt'),plain.join('\n'));
+fs.writeFileSync(path.join(root,'assets/representative-templates-v5.txt'),plain.join('\n'));
 console.log('Rendered ' + data.templates.length + ' outreach templates.');
