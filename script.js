@@ -1259,6 +1259,8 @@
   const fullCoreDraftLocales = ["bn","ru","ja","ur","vi","ar-EG","mr","te","pcm","ha"];
   const rtlLangs = ["ar-EG", "ar", "fa", "he", "ur", "ps", "sd", "ug", "yi"];
   const langSelect = document.getElementById("languageSelect");
+  let currentLanguage = "en";
+  let shareResetTimer;
 
   function getStored(key){
     try {
@@ -1290,11 +1292,8 @@
 
   function tagElement(element, lang, dir){
     element.setAttribute("lang", lang);
-    if(dir === "rtl") {
-      element.setAttribute("dir", "rtl");
-    } else {
-      element.removeAttribute("dir");
-    }
+    // An English fallback inside an Arabic/Urdu page must not inherit RTL.
+    element.setAttribute("dir", dir === "rtl" ? "rtl" : "ltr");
   }
 
   // Split only the existing homepage paragraph at its first sentence boundary.
@@ -1305,10 +1304,21 @@
     return match ? [match[1], value.slice(match[0].length)] : [value, ""];
   }
 
+  function directionFor(lang){
+    return rtlLangs.includes(lang) || rtlLangs.includes(lang.split("-")[0]) ? "rtl" : "ltr";
+  }
+
+  function tagMessage(element, lang, key){
+    const actual = lang !== "en" && !Object.prototype.hasOwnProperty.call(translations[lang] || {}, key) ? "en" : lang;
+    tagElement(element, actual, directionFor(actual));
+  }
+
   function applyTranslations(lang){
     const chosen = normalizeLang(lang);
+    currentLanguage = chosen;
+    clearTimeout(shareResetTimer);
     const dict = getDict(chosen);
-    const dir = rtlLangs.includes(chosen) || rtlLangs.includes(chosen.split("-")[0]) ? "rtl" : "ltr";
+    const dir = directionFor(chosen);
     document.querySelectorAll("[data-i18n]").forEach(element => {
       const key = element.getAttribute("data-i18n");
       if(Object.prototype.hasOwnProperty.call(dict, key)) {
@@ -1333,7 +1343,19 @@
       const actual = partialLocales.includes(chosen) && !fullCoreDraftLocales.includes(chosen) && !defaultPartialIndices.has(key) ? "en" : chosen;
       tagElement(el, actual, actual === "en" ? "ltr" : dir);
     });
-    const notice = document.querySelector("#partial-language-notice");
+    let notice = document.querySelector("#partial-language-notice");
+    // Supporting page prose stays English. Show the existing draft-coverage
+    // disclosure even when arriving with a saved non-English interface choice.
+    if(!notice && !core && chosen !== "en"){
+      const main = document.querySelector("main");
+      if(main){
+        notice = document.createElement("p");
+        notice.id = "partial-language-notice";
+        notice.className = "form-note";
+        notice.setAttribute("role", "status");
+        main.prepend(notice);
+      }
+    }
     if(notice) {
       notice.hidden = chosen === "en";
       if(!notice.hidden){
@@ -1361,6 +1383,8 @@
     }
     const share = document.querySelector("[data-share-page]");
     if(share) share.removeAttribute("aria-label");
+    const shareStatus = document.querySelector(".share-status");
+    if(shareStatus) shareStatus.textContent = "";
     setStored("siteLanguage", chosen);
     if(langSelect) langSelect.value = chosen;
   }
@@ -1429,13 +1453,18 @@
   }
 
   function showShareResult(button, status, key){
-    const dict = getDict(getStored("siteLanguage") || document.documentElement.lang || "en");
-    const defaultText = dict.share_page || fallback.share_page;
-    const resultText = dict[key] || fallback[key] || defaultText;
+    const chosen = currentLanguage;
+    const dict = getDict(chosen);
+    const resultText = dict[key] || fallback[key] || dict.share_page || fallback.share_page;
     status.textContent = resultText;
     button.textContent = resultText;
-    window.setTimeout(() => {
-      button.textContent = defaultText;
+    tagMessage(status, chosen, key);
+    tagMessage(button, chosen, key);
+    clearTimeout(shareResetTimer);
+    shareResetTimer = window.setTimeout(() => {
+      const latest = currentLanguage;
+      button.textContent = getDict(latest).share_page || fallback.share_page;
+      tagMessage(button, latest, "share_page");
       status.textContent = "";
     }, 1800);
   }
@@ -1615,14 +1644,15 @@
       result.textContent = "";
     });
     button.addEventListener("click", async () => {
-      const dict = getDict(document.documentElement.lang);
+      let key = "share_copied";
       try {
         await writeClipboard(note.value.trim() + "\nhttps://onetomorrow.today/");
-        result.textContent = dict.share_copied;
       } catch {
         note.select();
-        result.textContent = dict.share_failed;
+        key = "share_failed";
       }
+      result.textContent = getDict(currentLanguage)[key];
+      tagMessage(result, currentLanguage, key);
     });
   }
   initTopicLookup();
