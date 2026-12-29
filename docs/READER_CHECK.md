@@ -1,6 +1,6 @@
 # Can someone explain OneTomorrow to a friend?
 
-Status as of 21 December 2026 — study prepared, no participants or results yet.
+Status as of 28 December 2026 — study prepared and first-visit design candidate measured in a local Chromium browser; no independent participants or human comprehension results yet.
 
 Ask a few new readers individually, including people skeptical of AI. Participation is voluntary. Offer their preferred language and accessible format. Do not ask for names, contact details, location or demographic information. Do not record sessions. Explain that this tests the page, anyone may stop, and nobody needs to share anything. No automatic tracking. Use a fresh reader per interval if possible to avoid cueing later answers. Let assistive technology users set the reading pace and assess comprehension without a timer where helpful.
 
@@ -13,6 +13,18 @@ Ask a few new readers individually, including people skeptical of AI. Participat
 | 2 minutes | How would you explain it to a friend? | A specific example, a shared goal and room to change course. |
 
 Ask “What felt unclear or hard to trust?” and “Would you pass this on? Why?” without prompting a positive answer. Check that readers know they need not register or donate. Offer a private practice copy with placeholder text and no sending. Keep only anonymous combined counts and broad themes, discard scratch notes immediately and suppress tiny group breakdowns. No individual comments in public issues. If two readers miss the same idea, revise that passage and retest with new readers. This is a usability signal, not a public opinion poll.
+
+## First-visit tasks (no real sending)
+
+Use the candidate on a participant's preferred device and language. Do not coach; alternate versions/order if possible and record only aggregate outcomes. Offer no-timer use for people who prefer it.
+
+1. From the homepage, explain the purpose and identify the first action without scrolling if their viewport permits. Can they find it before one screen height? Record whether the action and no-signup/no-donation statement are noticed.
+2. Activate the first action and find the three practical steps. With keyboard-only input, verify focus lands on the step heading and the next tab reaches the office finder. Ask the reader which step they would choose and why; choosing not to act is a valid result.
+3. Open a representative directory in a fictional exercise, prepare only placeholder text locally, then clear it. Do not send, contact anyone or enter actual identifying details. Ask what information stays on-device versus what a chosen external site or email provider receives.
+4. Find the language, larger-text, high-contrast and reduced-motion controls; try a language with explicit draft coverage. Ask whether the translated wording and English fallbacks are understandable. No fluent-review claim comes from automated tests.
+5. Ask separately whether the public tracker represents verified OneTomorrow outreach outcomes (it does not), and whether a proposal is the same as a deployed program (it is not).
+
+Report total participants and number completing each task only when appropriate; avoid identifying or small subgroup breakdowns. Record misunderstandings, revision decisions, and remaining accessibility limitations. Do not claim that a synthetic or automated browser session is a human participant.
 
 ## Before release
 
