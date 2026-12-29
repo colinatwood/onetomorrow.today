@@ -1,0 +1,12 @@
+# Language and accessible feedback review — December 29, 2026
+R-08 candidate. The 19 non-English locales remain unreviewed drafts; this change improves behavior, not translation quality. The live December 29 PR36 had 85 passing pinned browser checks plus 46/46 immutable/fresh apex probes. Accessibility statement now describes that actual automated coverage and distinguishes it from independent conformance, manual device, screen-reader, zoom, disability-user and fluent review.
+
+## Defects and corrections
+- Supporting pages deliberately retain English document language, main prose and layout, while selected interface controls change language. Previously the partial-coverage notice appeared only on core pages. The existing generic draft/English-fallback notice now appears on supporting pages too when a non-English locale is selected or restored. It is hidden or absent for English and no JavaScript.
+- Controls and status messages now explicitly declare writing direction, so English fallbacks do not accidentally inherit RTL, and Arabic/Urdu feedback does not inherit the English document direction.
+- On supporting pages where local storage is blocked, share feedback used the page's English language instead of the user's visible choice. Language is now tracked in memory for the current page regardless of storage. Switching language cancels the prior reset timer and clears stale live feedback. Sharing is still deliberate; no new tracking, messages, locale detection or network requests.
+- The core note copy action uses the language currently selected when feedback appears; does not change the edited draft, store it or send it. Existing English fallback labels and local preference handling retained.
+- All public HTML references to the changed script receive a new cache-busting query version; no stylesheet, API, signup, payment, collection or provider setting changed.
+
+## Validation boundary
+Automated browser checks cover 320px reflow on selected supporting pages, RTL and English fallback metadata, storage-blocked feedback and language switching across a pending timeout, and a no-JavaScript statement. Existing suite covers core locales, navigation, controls and axe. The synthetic clipboard test writes no real externally visible content. Confirm source/preview CI before releasing. Actual mobile hardware, zoom and screen reader announcement, independent accessibility audit and fluent-language review are still open. Do not infer legal WCAG compliance, complete translation or reader comprehension.

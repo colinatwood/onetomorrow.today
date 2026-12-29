@@ -32,6 +32,9 @@ jobs:
       - name: Run site checks
         run: npm test
 
+      - name: Verify read-only production health monitor contracts
+        run: node tools/test-production-monitor.mjs
+
       - name: Verify synthetic activity SQLite contracts
         run: npm run test:activity:sqlite
 
