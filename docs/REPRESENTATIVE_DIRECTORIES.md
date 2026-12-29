@@ -27,6 +27,8 @@ Initial review 21 December 2026; Ghana and Nigeria entries reviewed 22 December 
 | France | National | https://www.assemblee-nationale.fr/dyn/vos-deputes | National Assembly. Interface is French. |
 | Germany | National | https://www.bundestag.de/en/members | Bundestag member directory. District-specific and other-level routes need checking. |
 | India | National | https://sansad.in/ls/members | Lok Sabha member directory. State and local offices need other sources. |
+| Ireland | National | https://www.oireachtas.ie/en/members/tds/ | Dáil Éireann; choose a constituency and check the member profile. Other offices and levels require separate sources. |
+| Singapore | National | https://www.parliament.gov.sg/mps/list-of-current-mps | Parliament; choose constituency and MP type, then check the member profile. Not local or regional offices. |
 | New Zealand | National | https://www.parliament.nz/en/get-involved/have-your-say/contact-an-mp/ | Parliament guidance for contacting MPs. |
 | South Africa | National | https://www.parliament.gov.za/group-details | Parliamentary member directory. Verify current entries and contact methods. |
 | European Union | Regional or supranational | https://www.europarl.europa.eu/meps/en/home | MEP search by member state. A European Parliament member is not a local or national official. |
@@ -57,3 +59,14 @@ Search-index results from the official institutions identify these potential sta
 | Singapore | https://www.parliament.gov.sg/mps/list-of-current-mps | Indexed official member profiles identify constituencies and may provide an email contact. Direct access returned a JavaScript and bot-check screen. | Confirm the list URL and current member search in a browser, evaluate whether a visitor can use it without a challenge, and identify whether public email is available. |
 
 Do not infer that a link covers a particular visitor, that every representative accepts email, or that a page is accessible from search snippets. Before publishing a candidate, follow the checks above and record the reviewer and date; retain the site's public correction route.
+
+
+## Source recheck, 29 December 2026 (candidate expansion)
+
+Direct production HTML review, not a guarantee of accessibility or matching:
+
+- Ireland: the production Oireachtas list, not the previously indexed prelive host, returned HTTP 200 with 43 selectable constituencies plus the all-constituencies option and 20 visible member-profile links on the first returned page. A sampled profile returned HTTP 200 with constituency information and a mailto link. The separate official [contact guidance](https://www.oireachtas.ie/en/contact-us/) returned HTTP 200 and described member contact routes. The site links to its [privacy and data protection notice](https://www.oireachtas.ie/en/privacy-and-data-protection/), which redirected to the official transparency page. No address or Eircode submitted.
+- Singapore: the official list returned HTTP 200 with 35 selectable constituency options plus all constituencies, name/type/constituency controls, and 107 distinct profile links in returned HTML; these are observed page links, not an independently certified count of sitting MPs. A sampled profile returned HTTP 200 with constituency information, an email label and a mailto link. Its [privacy statement](https://www.parliament.gov.sg/privacy-statement) returned HTTP 200. No personal details submitted.
+- Spain: both English and default candidate paths returned HTTP 403; the Spanish indexed search and FAQ describe province search but cannot establish live visitor access. Malaysia and both Nepal chamber lists returned HTTP 503. Nepal's official English indexed House search had a no-data state; an official member-details publication provides an alternate research lead, not verified contact coverage. Retain all four unpublished, and do not infer absence of members or services.
+
+Only plain, static links to the two reachable official lists are proposed. No names, addresses, email records, data import, automated sending, address matching, analytics, or new external calls from OneTomorrow. No independent fluent/assistive-technology reviewer or external directory interaction certified; review the candidate before publication and keep the original fallback. The six individually unverified office-contact records are unchanged.
