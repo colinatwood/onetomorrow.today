@@ -27,7 +27,12 @@ test('Government tracker distinguishes statutory and rule dates and discloses in
   const ontario=page.locator('section[aria-labelledby="ca-ontario-ai-directive-2024"]');
   await expect(ontario).toContainText('Earlier review date retained');
   await expect(ontario).toContainText('Reviewed 2026-12-22');
-  await expect(page.getByRole('link',{name:'View current source data'})).toHaveAttribute('href','/assets/government-actions-v3.json');
+  await expect(ontario).toContainText('three self-reported internal tools');
+  await expect(ontario).toContainText('not comprehensive coverage');
+  await expect(ontario).toContainText('actual rollout and results are not verified');
+  await expect(ontario.getByRole('link',{name:'Ontario Public Service AI use-case inventory'})).toHaveAttribute('href','https://data.ontario.ca/dataset/artificial-intelligence-ai-use-cases-in-the-ontario-public-service');
+  await expect(ontario.getByRole('link',{name:'English inventory CSV and data dictionary'})).toHaveAttribute('referrerpolicy','no-referrer');
+  await expect(page.getByRole('link',{name:'View current source data'})).toHaveAttribute('href','/assets/government-actions-v4.json');
   await expect(page.locator('body')).toContainText('No responses to OneTomorrow outreach are recorded');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   expect(external).toEqual([]);
