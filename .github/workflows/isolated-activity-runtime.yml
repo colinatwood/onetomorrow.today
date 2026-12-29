@@ -1,0 +1,44 @@
+name: Isolated activity runtime
+on:
+  pull_request:
+    paths:
+      - 'workers/**'
+      - 'functions/api/*activity*'
+      - 'functions/api/share-*.js'
+      - 'functions/api/link-reach.js'
+      - 'wrangler.activity-preview.toml'
+      - 'tools/activity-runtime/**'
+      - '.github/workflows/isolated-activity-runtime.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'workers/**'
+      - 'functions/api/*activity*'
+      - 'functions/api/share-*.js'
+      - 'functions/api/link-reach.js'
+      - 'wrangler.activity-preview.toml'
+      - 'tools/activity-runtime/**'
+      - '.github/workflows/isolated-activity-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-workerd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: tools/activity-runtime
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tools/activity-runtime/package-lock.json
+      - name: Install isolated test-only runtime
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run synthetic-only binding and restart checks
+        run: npm test
