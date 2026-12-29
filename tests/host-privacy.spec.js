@@ -12,7 +12,10 @@ test('hosting notice separates edge analytics, provider retention and disabled a
   });
   await page.goto('/privacy');
   await expect(page.getByRole('heading',{name:'Hosting, security and analytics'})).toBeVisible();
-  await expect(page.locator('main')).toContainText('Pages Web Analytics was disabled');
+  await expect(page.locator('main')).toContainText('Pages Web Analytics was already disabled');
+  await expect(page.locator('main')).toContainText('Disable worldwide');
+  await expect(page.locator('main')).toContainText('no longer contained the script');
+  await expect(page.locator('main')).toContainText('forwarding rule is active');
   await expect(page.locator('main')).toContainText('31 days');
   await expect(page.locator('main')).toContainText('Direct sending is currently disabled.');
   await expect(page.locator('main')).toContainText('not independently verified');
