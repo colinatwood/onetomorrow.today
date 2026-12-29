@@ -21,12 +21,17 @@ assert.ok(mainePilot, 'Maine pathway remains available without JavaScript');
 assert.doesNotMatch(mainePilot[1], /<(?:form|input|iframe|script)\b/i, 'pilot must not collect or submit location data');
 assert.match(mainePilot[1], /may have several districts/i);
 assert.match(mainePilot[1], /may ask for more information/i);
+assert.match(mainePilot[1], /directory is unavailable/i);
+assert.match(mainePilot[1], /Do not assume the first result is yours/i);
+assert.match(mainePilot[1], /relay guidance/i);
 for (const url of [
   'https://www.maine.gov/local/index.html',
-  'https://www.legislature.maine.gov/house/house/MemberProfiles/ListAlphaTown',
-  'https://legislature.maine.gov/senate-home-page/find-your-state-senator',
+  'https://www.legislature.maine.gov/house/MemberProfiles/ListAlphaTown',
+  'https://www.legislature.maine.gov/senate-home-page/find-your-state-senator',
   'https://www.house.gov/representatives/find-your-representative',
-  'https://www.senate.gov/senators/senators-contact.htm'
+  'https://www.senate.gov/senators/senators-contact.htm',
+  'https://www.legislature.maine.gov/house/house/MemberProfiles/ContactYourLegislator',
+  'https://www.maine.gov/sos/elections-voting/information-about-voting'
 ]) assert.ok(mainePilot[1].includes(`href="${url}" referrerpolicy="no-referrer"`), `missing private starting link ${url}`);
 const euMembers = 'at be bg hr cy cz dk ee fi fr de gr hu ie it lv lt lu mt nl pl pt ro sk si es se'.split(' ');
 const euEntry = finderHtml.match(/<li data-directory data-countries="([^"]+)" data-levels="regional"><a href="https:\/\/www\.europarl\.europa\.eu\/meps\/en\/home"/);
