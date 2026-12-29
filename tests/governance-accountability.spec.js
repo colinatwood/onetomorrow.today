@@ -1,0 +1,23 @@
+const {test,expect}=require('@playwright/test');
+test('governance distinguishes website release authority from unassigned oversight at phone width',async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});
+ const page=await context.newPage();
+ const external=[];
+ await context.route('**/*',r=>{if(new URL(r.request().url()).hostname!=='127.0.0.1'){external.push(r.request().url());return r.abort();}return r.continue();});
+ await page.goto('/governance');
+ const accountability=page.locator('#responsibility');
+ await expect(accountability.getByRole('heading',{name:'Who can make which decision?'})).toBeVisible();
+ await expect(accountability).toContainText('independent appeal reviewer and response time are not confirmed');
+ await expect(accountability).toContainText('Actual expenses, who pays');
+ await expect(accountability).toContainText('No program owner, participants, funding or delivery authority is confirmed');
+ await expect(accountability).toContainText('Participation must be voluntary');
+ await expect(page.getByRole('link',{name:'Open correction form'})).toHaveAttribute('href',/template=correction\.yml/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await page.goto('/status');
+ await expect(page.getByRole('heading',{name:'Available now'})).toBeVisible();
+ await expect(page.locator('main')).toContainText('No funded social program, partner, participation count or independent accessibility certification has been verified');
+ await expect(page.getByRole('link',{name:'See responsibilities and unresolved ownership.'})).toHaveAttribute('href','/governance#responsibility');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(external).toEqual([]);
+ await context.close();
+});
