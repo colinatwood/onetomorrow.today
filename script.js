@@ -1688,4 +1688,14 @@
   // navigator.language mixed translated chrome into untranslated content for
   // people who never asked for it.
   applyTranslations(getStored("siteLanguage") || "en");
+  // Enable the enhancement controls only after handlers and the initial
+  // language/toggle state are ready. A blocked or failed script leaves the
+  // static fallback visible and non-functional controls disabled.
+  if(langSelect) langSelect.disabled = false;
+  document.querySelectorAll(".header-toggles [data-toggle]").forEach(control => {
+    control.disabled = false;
+  });
+  const unavailable = document.getElementById("accessibility-enhancement-fallback");
+  if(unavailable) unavailable.hidden = true;
+
 })();
