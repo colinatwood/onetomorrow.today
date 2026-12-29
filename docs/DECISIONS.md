@@ -1,6 +1,6 @@
 # OneTomorrow.Today — decision record
 
-Working record · 18 December 2026. Dates denote documentation, not a claim that any external program has been approved or established.
+Working record · 29 December 2026. Dates denote documentation, not a claim that any external program has been approved or established.
 
 ## D-001: One project, three horizons
 
@@ -49,6 +49,13 @@ Working record · 18 December 2026. Dates denote documentation, not a claim that
 - **Decision (local consolidation, 28 December 2026):** Base the next reviewable candidate on a full copy of exact GitHub PR #30 main, apply the tested integrated cumulative patch once, then reconcile differences with the transferred working copy. Restore the T05 governance preparation already present on main and retain 12 unreferenced legacy website assets in a private historical archive rather than copying them into the public build.
 - **Evidence:** Both transfer manifests verified, patch applied cleanly to the full GitHub source, and the only content difference outside the integrated patch was the duplicated/outdated T03/T05 status. GitHub's existing current governance wording is retained. See `MASTER_CONSOLIDATION_2026-12-28.md`.
 - **Review trigger:** Exact candidate build, CI, browser accessibility and provider/deployment review. No production setting, public service, communication or collection is authorized by this record.
+
+## D-008: Current website release and analytics boundary
+
+- **Decision:** Owner approved disabling OneTomorrow's host-level analytics beacon on 29 December. The privacy and smoke-guard update was separately approved and delivered via [PR #36](https://github.com/colinatwood/onetomorrow.today/pull/36), main `8ff211c935f9bed6459b06118009415cfcf6dc07`.
+- **Evidence:** Exact release checks passed. Current Cloudflare hosting and security metrics remain; the previous analytics history and individual deletion capabilities are not verified. No direct sending, measurement service, paid option or new collection enabled.
+- **Accountable decision-maker:** Repository/site owner for this specific change. Do not infer assignment of program, reviewer, financial or privacy-request roles.
+- **Review trigger:** Beacon regression, host configuration change, new evidence regarding retention or a separate proposal to enable data processing. Keep all optional services disabled absent their gates.
 
 ## Template for future decisions
 
