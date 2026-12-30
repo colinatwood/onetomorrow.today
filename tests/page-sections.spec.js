@@ -1,5 +1,5 @@
 const {test,expect}=require('@playwright/test');
-const routes=['/today','/tomorrow','/future','/plan','/learn','/governance','/transparency','/government-tracker','/decision-guide','/conversation','/local-government'];
+const routes=['/today','/tomorrow','/future','/plan','/learn','/governance','/transparency','/government-tracker','/decision-guide','/conversation','/local-government','/why'];
 
 test('long pages have one compact native section menu, valid destinations and phone-sized controls',async({page})=>{
  test.setTimeout(90000);
