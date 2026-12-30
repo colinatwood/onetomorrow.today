@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(20);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(22);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -114,7 +114,7 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(20);
+  expect(quick).toHaveLength(22);
   expect(new Set(quick.map(r=>r.code)).size).toBe(11);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
@@ -155,9 +155,11 @@ test('conditional region selector shows one route, resets between countries and 
   await expect(page.locator('#quickLookupFallback')).toBeHidden();
  }
  await region.selectOption('other');await expect(visible).toHaveCount(0);await expect(page.locator('#quickLookupFallback')).toBeVisible();
- await country.selectOption('ca');await expect(region).toHaveValue('');await expect(region.locator('option')).toHaveCount(4);
+ await country.selectOption('ca');await expect(region).toHaveValue('');await expect(region.locator('option')).toHaveCount(6);
  await region.selectOption('bc');await expect(visible).toContainText('British Columbia');
  await region.selectOption('qc');await expect(visible).toContainText('Québec only');
+ await region.selectOption('sk');await expect(visible).toContainText('Saskatchewan only');
+ await region.selectOption('nb');await expect(visible).toContainText('New Brunswick only');
  await country.selectOption('ie');await expect(region).toBeHidden();await expect(visible).toHaveCount(1);
  await country.selectOption('au');await expect(region).toHaveValue('');await expect(visible).toHaveCount(0);
  await page.locator('#advancedComposer > summary').click();
@@ -176,11 +178,11 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v2.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(20);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(22);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
-test('six expanded regional links are exact, accessible and only navigate when chosen',async({page,context})=>{
+test('eight expanded regional links are exact, accessible and only navigate when chosen',async({page,context})=>{
  const AxeBuilder=require('@axe-core/playwright').default;
  const routes=[
   ['au','wa','https://www.mycouncil.wa.gov.au/'],
@@ -188,7 +190,9 @@ test('six expanded regional links are exact, accessible and only navigate when c
   ['au','act','https://www.parliament.act.gov.au/members/find'],
   ['au','sa','https://www.ecsa.sa.gov.au/electoral-districts/council-boundaries?catid=11%3Aelectoral-districts&id=102%3Acouncil-websites&view=article'],
   ['au','tas','https://www.justice.tas.gov.au/local-government/tasmanian-council-directory'],
-  ['ca','qc','https://www.quebec.ca/gouvernement/portrait-quebec/repertoire-municipalites']
+  ['ca','qc','https://www.quebec.ca/gouvernement/portrait-quebec/repertoire-municipalites'],
+  ['ca','sk','https://www.saskatchewan.ca/government/municipal-administration/municipal-directory'],
+  ['ca','nb','https://www.gnb.ca/en/topic/family-home-community/communty-local-gov/contacts.html']
  ];
  const requests=[];
  await context.route('**/*',route=>{
@@ -215,7 +219,7 @@ test('six expanded regional links are exact, accessible and only navigate when c
    await page.selectOption('#finderLevel','state');
    await expect(page.locator('#directoryList').getByRole('link',{name:'Australia, ACT — Find members by suburb',exact:true})).toBeVisible();
   }
-  if(i===0||region==='sa'||region==='tas'||region==='qc'){
+  if(i===0||region==='sa'||region==='tas'||region==='qc'||region==='sk'||region==='nb'){
    const result=await new AxeBuilder({page}).include('.quick-lookup').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
    expect(result.violations.filter(v=>['serious','critical'].includes(v.impact))).toEqual([]);
   }
@@ -292,4 +296,42 @@ test('Australia offers all six states and two mainland territories while preserv
  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(storage);
+});
+
+test('Canada presents four verified province starting points with an explicit fallback for the rest',async({page,context})=>{
+ const external=[];
+ await context.route('**/*',route=>{
+  const req=route.request();
+  if(new URL(req.url()).hostname!=='127.0.0.1'){
+   external.push({url:req.url(),method:req.method(),body:req.postData(),referrer:req.headers().referer});
+   return route.fulfill({status:200,body:'Synthetic provincial directory'});
+  }return route.continue();
+ });
+ await page.setViewportSize({width:320,height:667});
+ const cases=[
+  ['sk','Canada, Saskatchewan — Municipal directory','https://www.saskatchewan.ca/government/municipal-administration/municipal-directory','Saskatchewan only'],
+  ['nb','Canada, New Brunswick — Local government contacts','https://www.gnb.ca/en/topic/family-home-community/communty-local-gov/contacts.html','New Brunswick only']
+ ];
+ for(const [i,[code,advanced,url,scope]] of cases.entries()){
+  await page.goto('/find-representatives');
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+  const storage=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+  await page.selectOption('#finderCountry','ca');
+  const region=page.locator('#finderRegion');
+  expect(await region.locator('option').evaluateAll(nodes=>nodes.map(n=>[n.value,n.textContent]))).toEqual([
+   ['','Choose your area'],['bc','British Columbia'],['nb','New Brunswick'],['qc','Québec'],['sk','Saskatchewan'],['other','My area is not listed']
+  ]);
+  await region.selectOption('other');await expect(page.locator('#quickLookupFallback')).toBeVisible();
+  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
+  await region.selectOption(code);await expect(page.locator('#quickLookupFallback')).toBeHidden();
+  const row=page.locator('#quickLocalRoutes li:visible');await expect(row).toHaveCount(1);await expect(row).toContainText(scope);
+  const link=row.getByRole('link');await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  await page.locator('#advancedDirectory > summary').click();await page.selectOption('#finderLevel','local');
+  const mirror=page.locator('#directoryList').getByRole('link',{name:advanced,exact:true});await expect(mirror).toBeVisible();await expect(mirror).toHaveAttribute('href',url);await expect(mirror).toHaveAttribute('referrerpolicy','no-referrer');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(storage);
+  expect(external).toHaveLength(i);
+  await link.click();await expect(page.locator('body')).toHaveText('Synthetic provincial directory');
+ }
+ expect(external).toEqual(cases.map(r=>({url:r[2],method:'GET',body:null,referrer:undefined})));
 });
