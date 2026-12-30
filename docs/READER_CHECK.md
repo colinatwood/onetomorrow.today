@@ -37,3 +37,8 @@ From the merged main branch run node tools/check-domains.js after Cloudflare pub
 ### Practical action guides: quick access, 30 December 2026
 
 The conversation, adaptive-decision and local-government guides contain five, six and seven major sections respectively. A visitor looking for a reusable text worksheet previously had to find its download deep in the page. Move each existing plain-text asset link into its introduction (no new document, no signup or form), retain all related links and content, and apply the existing collapsed, native "On this page" menu with short section names, focusable existing headings and a return link. Keyboard, narrow phone, no-script and download-interception tests verify the path. These are automated usability checks, not independent reader-feedback results.
+
+
+### Topic lookup controls: 30 December 2026
+
+The Work status selector contained ten unrelated language options, which returned no matching topics. Restrict the selector to the four supported values; reset an unsupported URL status to All. Search, Clear, branch buttons and status stay disabled until their listeners are initialized; a visible explanation and the full 34-topic list remain available when script execution is unavailable. Verify combined branch/status filtering, reset and keyboard focus, and the full list with both script blocking and JavaScript disabled. No new request, data collection, topic or language claim is introduced. Independent reader and real-device review remain open.

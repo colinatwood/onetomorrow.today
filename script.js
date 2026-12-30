@@ -1516,6 +1516,7 @@
     const empty = document.querySelector("[data-topic-empty]");
     const clear = document.querySelector("[data-topic-clear]");
     const statusFilter = document.querySelector("[data-topic-status-filter]");
+    const fallbackNotice = document.querySelector("[data-topic-fallback]");
     const params = new URLSearchParams(window.location.search);
     const allowedBranches = ["all", "today", "tomorrow", "future", "shared"];
     let activeBranch = params.get("branch") || "all";
@@ -1609,7 +1610,11 @@
     input.value = params.get("q") || "";
     if(statusFilter) {
       statusFilter.value = activeStatus;
-      statusFilter.addEventListener("change", () => { activeStatus = statusFilter.value; applyTopicSearch(); });
+      statusFilter.addEventListener("change", () => {
+        activeStatus = ["all", "proposed", "researching", "active"].includes(statusFilter.value) ? statusFilter.value : "all";
+        statusFilter.value = activeStatus;
+        applyTopicSearch();
+      });
     }
     input.addEventListener("input", applyTopicSearch);
     if(clear) clear.addEventListener("click", () => {
@@ -1626,6 +1631,8 @@
       input.focus();
     });
     applyTopicSearch();
+    [input, clear, statusFilter, ...filters].filter(Boolean).forEach(control => { control.disabled = false; });
+    if(fallbackNotice) fallbackNotice.hidden = true;
   }
 
   ["large-text", "high-contrast", "reduced-motion"].forEach(name => {

@@ -270,6 +270,11 @@ function checkPlanAndTopics() {
   for (const required of ["data-topic-search", "data-topic-filter", "data-topic-count", "data-topic-empty"]) {
     if (!topics.includes(required)) fail("topics.html", `missing search control: ${required}`);
   }
+  const statusOptions = topics.match(/<select id="topicStatus"[^>]*>([\s\S]*?)<\/select>/)?.[1] || "";
+  const statusValues = Array.from(statusOptions.matchAll(/<option[^>]*value="([^"]+)"/g), match => match[1]);
+  if (statusValues.join(",") !== "all,proposed,researching,active") {
+    fail("topics.html", "work-status filter must contain only the four supported values");
+  }
   for (const branch of ["today", "tomorrow", "future", "shared"]) {
     if (!topics.includes(`data-branch="${branch}"`)) fail("topics.html", `missing ${branch} topic group`);
   }
