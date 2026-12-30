@@ -1,0 +1,10 @@
+/* Compact action area; native links and readable draft work without scripts. */
+.local-action{width:min(89%,790px);margin:0 auto;padding:1.4rem 0 2rem;min-width:0;overflow-wrap:anywhere}
+.local-action-kicker{font-weight:700;letter-spacing:.07em}
+.local-action h2{margin-block:.4em .65em}
+.local-action-draft{border:1px solid currentColor;border-radius:.75rem;padding:clamp(.85rem,3vw,1.45rem);margin-block:1rem;min-width:0}
+.local-action-draft h3{margin-top:0}
+.local-action-draft .button{max-width:100%;white-space:normal}
+.local-action-note{font-size:.92em}
+#local-action-title:focus{outline:2px solid currentColor;outline-offset:3px;scroll-margin-block-start:9rem}
+.local-action a:not(.button){text-decoration:underline}

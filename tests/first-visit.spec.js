@@ -36,14 +36,12 @@ test('all 20 locale drafts retain the exact full homepage mission and metadata',
 test('first visit keyboard path reaches the practical steps and local finder without sending',async({page})=>{
  const posts=[];page.on('request',request=>{if(request.method()==='POST') posts.push(request.url())});
  await page.goto('/');await page.locator('.lead .button').focus();await page.keyboard.press('Enter');
- await expect(page).toHaveURL(/\/start-here$/);await expect(page.locator('.lead .button')).toHaveAttribute('href','#help-heading');
- await page.locator('.lead .button').focus();await page.keyboard.press('Enter');
- await expect(page).toHaveURL(/#help-heading$/);await expect(page.locator('#help-heading')).toBeFocused();
- await page.keyboard.press('Tab');const office=page.getByRole('link',{name:'Find an appropriate office'});await expect(office).toBeFocused();
+ await expect(page).toHaveURL(/#local-action-title$/);await expect(page.locator('#local-action-title')).toBeFocused();
+ await page.keyboard.press('Tab');const office=page.getByRole('link',{name:'Find the right local office'});await expect(office).toBeFocused();
  await page.keyboard.press('Enter');await expect(page).toHaveURL(/\/find-representatives$/);await expect(page.locator('#composer')).toBeVisible();
  expect(posts).toEqual([]);
 });
 
 test('without JavaScript first mission, consent and action remain readable',async({browser})=>{
- const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:667}});try{const p=await ctx.newPage();await p.goto('http://127.0.0.1:4173/');await expect(p.locator('[data-copy="5"]')).toHaveText('AI is advancing in a world of unequal power.');await expect(p.locator('[data-copy-detail="5"]')).toContainText('those who control wealth and decisions');await expect(p.locator('[data-copy-detail="5"]')).toContainText('our jobs');await expect(p.locator('.lead small')).toContainText('No signup');await p.locator('.lead .button').click();await expect(p).toHaveURL(/\/start-here$/);await p.locator('.lead .button').click();await expect(p).toHaveURL(/#help-heading$/);await expect(p.getByRole('link',{name:'Find an appropriate office'})).toBeVisible();}finally{await ctx.close();}
+ const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:667}});try{const p=await ctx.newPage();await p.goto('http://127.0.0.1:4173/');await expect(p.locator('[data-copy="5"]')).toHaveText('AI is advancing in a world of unequal power.');await expect(p.locator('[data-copy-detail="5"]')).toContainText('those who control wealth and decisions');await expect(p.locator('[data-copy-detail="5"]')).toContainText('our jobs');await expect(p.locator('.lead small')).toContainText('No signup');await p.locator('.lead .button').click();await expect(p).toHaveURL(/#local-action-title$/);await expect(p.getByRole('link',{name:'Find the right local office'})).toBeVisible();await expect(p.getByRole('link',{name:'Open draft in my email app'})).toBeVisible();}finally{await ctx.close();}
 });

@@ -46,7 +46,7 @@
     "What would you change?",
     "Who gains, who carries the risk, and who can change the decision?",
     "We want progress to give us more time with the people we love, the freedom to choose how we live and a healthy planet to pass on.",
-    "What can we do together?",
+    "Email local leadership",
     "What could progress make possible?",
     "Imagine more time with loved ones, greater economic security, accessible healthcare and education, a healthier planet, and opportunities for future generations. Scientific discovery and responsible exploration could expand those opportunities.",
     "These are possibilities, not promises. Reaching them requires public participation, evidence, fair access and accountability."
@@ -97,7 +97,7 @@
     "¿Qué cambiarías?",
     "¿Quién gana, quién asume el riesgo y quién puede cambiar la decisión?",
     "Queremos que el progreso nos dé más tiempo con quienes amamos, libertad para elegir cómo vivir y un planeta sano para las próximas generaciones.",
-    "¿Qué podemos hacer juntos?",
+    "Escribe a tus representantes locales",
     "¿Qué podría hacer posible el progreso?",
     "Imaginemos más tiempo con seres queridos, seguridad económica, salud y educación accesibles, un planeta sano y oportunidades futuras. La ciencia y la exploración responsable podrían ampliar esas oportunidades.",
     "Son posibilidades, no promesas. Requieren participación pública, pruebas, acceso justo y responsabilidad."
@@ -148,7 +148,7 @@
     "Que changeriez-vous ?",
     "Qui gagne, qui assume le risque et qui peut modifier la décision ?",
     "Nous voulons que le progrès nous donne plus de temps avec nos proches, la liberté de choisir notre vie et une planète saine à transmettre.",
-    "Que pouvons-nous faire ensemble ?",
+    "Écrire aux élus locaux",
     "Que pourrait rendre possible le progrès ?",
     "Imaginons plus de temps avec nos proches, la sécurité économique, des soins et une éducation accessibles, une planète saine et des perspectives pour les générations futures. La science et l’exploration responsable pourraient élargir ces possibilités.",
     "Ce sont des possibilités, pas des promesses. Il faut une participation publique, des preuves, un accès équitable et des responsabilités."
@@ -199,7 +199,7 @@
     "O que você mudaria?",
     "Quem ganha, quem assume o risco e quem pode mudar a decisão?",
     "Queremos que o progresso nos dê mais tempo com quem amamos, liberdade de escolher como viver e um planeta saudável para as próximas gerações.",
-    "O que podemos fazer juntos?",
+    "Escreva à liderança local",
     "O que o progresso pode tornar possível?",
     "Imagine mais tempo com quem amamos, segurança econômica, saúde e educação acessíveis, um planeta saudável e oportunidades futuras. A ciência e a exploração responsável podem ampliar essas oportunidades.",
     "São possibilidades, não promessas. Exigem participação pública, evidências, acesso justo e responsabilidade."
@@ -250,7 +250,7 @@
     "Was würden Sie ändern?",
     "Wer profitiert, wer trägt das Risiko und wer kann die Entscheidung ändern?",
     "Fortschritt soll uns mehr Zeit für unsere Lieben und die Freiheit zur eigenen Lebensgestaltung geben und den nächsten Generationen einen gesunden Planeten hinterlassen.",
-    "Was können wir gemeinsam tun?",
+    "Schreiben Sie Ihren Lokalvertretern",
     "Was könnte Fortschritt ermöglichen?",
     "Mehr Zeit für unsere Lieben, wirtschaftliche Sicherheit, zugängliche Gesundheitsversorgung und Bildung, einen gesunden Planeten und Chancen für kommende Generationen. Wissenschaft und verantwortliche Erkundung könnten diese Chancen erweitern.",
     "Das sind Möglichkeiten, keine Versprechen. Dafür brauchen wir öffentliche Beteiligung, Belege, gerechten Zugang und Rechenschaft."
@@ -301,7 +301,7 @@
     "你想改变什么？",
     "谁受益，谁承担风险，谁能改变决定？",
     "我们希望进步能让我们有更多时间陪伴家人，有选择生活方式的自由，并给后代留下健康的地球。",
-    "我们能一起做什么？",
+    "给地方领导写邮件",
     "进步能带来什么？",
     "想象有更多时间陪伴亲人，有经济保障，能够获得医疗和教育，地球更健康，后代拥有更多机会。科学发现和负责任的探索还可能扩大这些机会。",
     "这些是可能性，不是承诺。实现它们需要公众参与、证据、公平的机会和问责。"
@@ -352,7 +352,7 @@
     "ماذا ستغيّر؟",
     "من يستفيد ومن يتحمل المخاطر ومن يستطيع تغيير القرار؟",
     "نريد أن يمنحنا التقدم وقتًا أطول مع أحبائنا وحرية اختيار أسلوب حياتنا وكوكبًا سليمًا نورثه للأجيال القادمة.",
-    "ماذا يمكننا أن نفعل معًا؟",
+    "راسل القيادات المحلية",
     "ما الذي قد يتيحه التقدم؟",
     "تخيل وقتًا أطول مع أحبائنا وأمانًا اقتصاديًا ورعاية صحية وتعليمًا متاحين وكوكبًا سليمًا وفرصًا للأجيال القادمة. قد توسع الاكتشافات العلمية والاستكشاف المسؤول هذه الفرص.",
     "هذه إمكانات وليست وعودًا. يتطلب تحقيقها مشاركة عامة وأدلة وفرصًا عادلة ومساءلة."
@@ -403,7 +403,7 @@
     "आप क्या बदलेंगे?",
     "लाभ किसे है, जोखिम कौन उठाता है और फ़ैसला कौन बदल सकता है?",
     "हम चाहते हैं कि तरक्की से अपनों के साथ ज़्यादा समय मिले, जीवन चुनने की आज़ादी हो और हम अगली पीढ़ियों के लिए स्वस्थ धरती छोड़ें।",
-    "हम मिलकर क्या कर सकते हैं?",
+    "स्थानीय प्रतिनिधियों को ईमेल करें",
     "तरक्की से क्या संभव हो सकता है?",
     "सोचिए, अपनों के साथ अधिक समय, आर्थिक सुरक्षा, सुलभ स्वास्थ्य सेवा और शिक्षा, स्वस्थ धरती और आने वाली पीढ़ियों के लिए अवसर। वैज्ञानिक खोज और जिम्मेदार अन्वेषण इन्हें बढ़ा सकते हैं।",
     "ये संभावनाएं हैं, वादे नहीं। इनके लिए जनभागीदारी, प्रमाण, समान पहुंच और जवाबदेही जरूरी है।"
@@ -454,7 +454,7 @@
     "Ungebadili nini?",
     "Nani anafaidi, nani anabeba hatari na nani anaweza kubadili uamuzi?",
     "Tunataka maendeleo yatupe muda zaidi na wapendwa wetu, uhuru wa kuchagua jinsi ya kuishi na sayari yenye afya kwa vizazi vijavyo.",
-    "Tunaweza kufanya nini pamoja?",
+    "Tuma barua pepe kwa viongozi wa eneo lako",
     "Maendeleo yanaweza kuwezesha nini?",
     "Fikiria muda zaidi na wapendwa, usalama wa kiuchumi, huduma za afya na elimu zinazopatikana, sayari yenye afya na fursa kwa vizazi vijavyo. Sayansi na uchunguzi wa kuwajibika vinaweza kupanua fursa hizo.",
     "Haya ni mambo yanayowezekana, si ahadi. Yanahitaji ushiriki wa umma, ushahidi, fursa sawa na uwajibikaji."
@@ -505,7 +505,7 @@
     "Apa yang ingin Anda ubah?",
     "Siapa yang mendapat manfaat, siapa yang menanggung risiko, dan siapa yang dapat mengubah keputusan?",
     "Kami ingin kemajuan memberi lebih banyak waktu bersama orang tercinta, kebebasan memilih cara hidup, dan bumi yang sehat untuk generasi berikutnya.",
-    "Apa yang bisa kita lakukan bersama?",
+    "Kirim email ke pemimpin setempat",
     "Apa yang mungkin diwujudkan oleh kemajuan?",
     "Bayangkan lebih banyak waktu bersama orang tercinta, keamanan ekonomi, layanan kesehatan dan pendidikan yang terjangkau, bumi yang lebih sehat, dan peluang bagi generasi mendatang. Penemuan ilmiah dan eksplorasi yang bertanggung jawab dapat memperluas peluang itu.",
     "Ini adalah kemungkinan, bukan janji. Untuk mencapainya dibutuhkan partisipasi publik, bukti, akses yang adil, dan akuntabilitas."
@@ -556,7 +556,7 @@
     "আপনি কী বদলাতে চান?",
     "কে লাভবান, কে ঝুঁকি বহন করে এবং সিদ্ধান্ত কে বদলাতে পারেন?",
     "আমরা চাই অগ্রগতি আমাদের প্রিয়জনের সঙ্গে আরও সময়, নিজের জীবন বেছে নেওয়ার স্বাধীনতা এবং ভবিষ্যতের জন্য একটি সুস্থ পৃথিবী দিক।",
-    "আমরা একসঙ্গে কী করতে পারি?",
+    "স্থানীয় প্রতিনিধিদের ইমেল করুন",
     "অগ্রগতি কী সম্ভব করতে পারে?",
     "ভাবুন, প্রিয়জনের সঙ্গে আরও সময়, অর্থনৈতিক নিরাপত্তা, সবার নাগালে স্বাস্থ্যসেবা ও শিক্ষা, সুস্থ পৃথিবী এবং ভবিষ্যৎ প্রজন্মের জন্য সুযোগ। বিজ্ঞান ও দায়িত্বশীল অনুসন্ধান এই সুযোগ বাড়াতে পারে।",
     "এগুলো সম্ভাবনা, প্রতিশ্রুতি নয়। এগুলো অর্জনে জনসম্পৃক্ততা, প্রমাণ, ন্যায্য সুযোগ ও জবাবদিহি প্রয়োজন।"
@@ -607,7 +607,7 @@
     "آپ کیا بدلنا چاہیں گے؟",
     "فائدہ کس کو، خطرہ کس پر اور فیصلہ بدلنے کا اختیار کس کو ہے؟",
     "ہم چاہتے ہیں کہ ترقی ہمیں اپنے پیاروں کے لیے زیادہ وقت، زندگی چننے کی آزادی اور آئندہ نسلوں کے لیے صحت مند زمین دے۔",
-    "ہم مل کر کیا کر سکتے ہیں؟",
+    "مقامی نمائندوں کو ای میل کریں",
     "ترقی کیا ممکن بنا سکتی ہے؟",
     "پیاروں کے لیے زیادہ وقت، معاشی تحفظ، قابل رسائی صحت اور تعلیم، صحت مند زمین اور آئندہ نسلوں کے مواقع کا تصور کریں۔ سائنسی دریافت اور ذمہ دارانہ تحقیق ان مواقع کو بڑھا سکتی ہے۔",
     "یہ امکانات ہیں، وعدے نہیں۔ انہیں حاصل کرنے کے لیے عوامی شرکت، ثبوت، منصفانہ رسائی اور جوابدہی درکار ہے۔"
@@ -658,7 +658,7 @@
     "Что бы вы изменили?",
     "Кто получает выгоду, кто несёт риск и кто может изменить решение?",
     "Мы хотим, чтобы прогресс дал нам больше времени с близкими, свободу выбирать свой образ жизни и здоровую планету для будущих поколений.",
-    "Что мы можем сделать вместе?",
+    "Написать местным представителям",
     "Что может сделать возможным прогресс?",
     "Представьте больше времени с близкими, экономическую безопасность, доступные медицину и образование, здоровую планету и возможности для будущих поколений. Научные открытия и ответственное исследование могут расширить эти возможности.",
     "Это возможности, а не обещания. Для их реализации нужны участие общества, доказательства, справедливый доступ и подотчётность."
@@ -709,7 +709,7 @@
     "何を変えたいですか？",
     "誰が利益を得て、誰がリスクを負い、誰が決定を変えられますか？",
     "進歩によって大切な人と過ごす時間、暮らしを選ぶ自由、次世代に引き継ぐ健全な地球を得たいと考えています。",
-    "一緒に何ができる？",
+    "地元の代表者にメールする",
     "進歩は何を可能にするでしょう？",
     "大切な人と過ごす時間、経済的な安心、利用しやすい医療と教育、より健康な地球、将来世代の機会を想像してください。科学的発見と責任ある探査は、その機会を広げるかもしれません。",
     "これらは可能性であり、約束ではありません。実現には市民の参加、証拠、公平なアクセス、説明責任が必要です。"
@@ -760,7 +760,7 @@
     "Wetin you go change?",
     "Who gain, who carry the risk, and who fit change the decision?",
     "We want progress to give us more time with people we love, freedom to choose how we live, and healthy planet for future generations.",
-    "Wetin we fit do together?",
+    "Email leaders for your area",
     "Wetin progress fit make possible?",
     "Imagine more time with loved ones, economic security, healthcare and education wey people fit access, healthier planet and opportunities for future generations. Scientific discovery and responsible exploration fit expand these opportunities.",
     "Na possibilities be these, no be promises. To reach dem, public participation, evidence, fair access and accountability matter."
@@ -811,7 +811,7 @@
     "تحب تغيّر إيه؟",
     "مين بيستفيد، ومين بيتحمل المخاطر، ومين يقدر يغيّر القرار؟",
     "نفسنا التقدم يدينا وقت أكتر مع الناس اللي بنحبهم، وحرية نختار حياتنا، وكوكب سليم للأجيال الجاية.",
-    "نقدر نعمل إيه مع بعض؟",
+    "ابعت إيميل للمسؤولين المحليين",
     "التقدم ممكن يخلّي إيه ممكن؟",
     "تخيّل وقت أكتر مع أحبابك، وأمان اقتصادي، ورعاية صحية وتعليم متاحين، وكوكب أصح، وفرص للأجيال الجاية. الاكتشافات العلمية والاستكشاف المسؤول ممكن يوسّعوا الفرص دي.",
     "دي إمكانات مش وعود. تحقيقها محتاج مشاركة الناس، وأدلة، وفرص عادلة، ومحاسبة."
@@ -862,7 +862,7 @@
     "तुम्ही काय बदलाल?",
     "लाभ कोणाला, धोका कोणाला आणि निर्णय कोण बदलू शकते?",
     "प्रगतीमुळे प्रियजनांसाठी अधिक वेळ, जीवन कसे जगायचे हे निवडण्याचे स्वातंत्र्य आणि पुढील पिढ्यांसाठी निरोगी पृथ्वी मिळावी अशी आपली इच्छा आहे.",
-    "आपण एकत्र काय करू शकतो?",
+    "स्थानिक प्रतिनिधींना ईमेल करा",
     "प्रगतीमुळे काय शक्य होऊ शकते?",
     "प्रियजनांसाठी अधिक वेळ, आर्थिक सुरक्षितता, सुलभ आरोग्यसेवा व शिक्षण, अधिक निरोगी पृथ्वी आणि भावी पिढ्यांसाठी संधी यांची कल्पना करा. वैज्ञानिक शोध आणि जबाबदार अन्वेषण या संधी वाढवू शकतात.",
     "या शक्यता आहेत, आश्वासने नाहीत. त्यासाठी लोकसहभाग, पुरावे, न्याय्य प्रवेश आणि उत्तरदायित्व आवश्यक आहे."
@@ -913,7 +913,7 @@
     "Bạn muốn thay đổi điều gì?",
     "Ai hưởng lợi, ai chịu rủi ro và ai có thể thay đổi quyết định?",
     "Chúng ta muốn tiến bộ mang lại thêm thời gian cho người thân, quyền tự do lựa chọn cách sống và một hành tinh khỏe mạnh cho thế hệ sau.",
-    "Chúng ta có thể cùng làm gì?",
+    "Gửi email cho lãnh đạo địa phương",
     "Tiến bộ có thể mở ra điều gì?",
     "Hãy hình dung thêm thời gian cho người thân, an toàn kinh tế, dịch vụ y tế và giáo dục dễ tiếp cận, một hành tinh khỏe mạnh hơn và cơ hội cho thế hệ sau. Khám phá khoa học và thám hiểm có trách nhiệm có thể mở rộng những cơ hội đó.",
     "Đây là những khả năng, không phải lời hứa. Để đạt được cần có sự tham gia của công chúng, bằng chứng, khả năng tiếp cận công bằng và trách nhiệm giải trình."
@@ -964,7 +964,7 @@
     "మీరు ఏమి మార్చాలనుకుంటున్నారు?",
     "ఎవరికి లాభం, ఎవరు ప్రమాదం భరిస్తారు, నిర్ణయాన్ని ఎవరు మార్చగలరు?",
     "పురోగతి మన ప్రియమైన వారితో ఎక్కువ సమయం, జీవితాన్ని ఎంచుకునే స్వేచ్ఛ, భవిష్యత్ తరాలకు ఆరోగ్యకరమైన భూమిని ఇవ్వాలని కోరుకుంటున్నాం.",
-    "మనమంతా కలిసి ఏమి చేయగలం?",
+    "స్థానిక ప్రతినిధులకు ఈమెయిల్ పంపండి",
     "పురోగతి ఏమి సాధ్యం చేయగలదు?",
     "ప్రియమైన వారితో ఎక్కువ సమయం, ఆర్థిక భద్రత, అందుబాటులో ఆరోగ్య సేవలు మరియు విద్య, ఆరోగ్యకరమైన భూమి, భావితరాలకు అవకాశాలను ఊహించండి. శాస్త్రీయ ఆవిష్కరణ మరియు బాధ్యతాయుత అన్వేషణ ఈ అవకాశాలను పెంచవచ్చు.",
     "ఇవి అవకాశాలు, వాగ్దానాలు కాదు. వీటికి ప్రజల భాగస్వామ్యం, ఆధారాలు, న్యాయమైన ప్రాప్యత మరియు జవాబుదారీతనం అవసరం."
@@ -1015,7 +1015,7 @@
     "Me za ka canza?",
     "Wa ke amfana, wa ke ɗaukar haɗari, kuma wa zai iya canza shawarar?",
     "Muna son ci gaba ya ba mu ƙarin lokaci tare da ƙaunatattu, ’yancin zaɓar yadda za mu rayu da duniya mai lafiya ga masu zuwa.",
-    "Me za mu iya yi tare?",
+    "Aika imel ga shugabannin yankinku",
     "Me ci gaba zai iya sa ya yiwu?",
     "Ka yi tunanin ƙarin lokaci tare da ƙaunatattu, tsaro na tattalin arziki, lafiya da ilimi masu sauƙin samu, duniya mai lafiya da dama ga al’ummomi masu zuwa. Binciken kimiyya da bincike mai alhaki na iya faɗaɗa waɗannan damammaki.",
     "Waɗannan abubuwa ne masu yiwuwa, ba alkawura ba. Ana buƙatar sa hannun jama’a, hujjoji, daidaitacciyar dama da ba da lissafi."
