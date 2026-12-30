@@ -15,7 +15,9 @@ for(const file of fs.readdirSync(".").filter(f=>f.endsWith(".html"))){
   assert.doesNotMatch(html,/<footer\b/i);
   assert.match(html,/class="header-options"/);
   assert.match(html,/data-share-page/);
-  assert.match(html,/<div class="header-primary">[\s\S]*?<nav class="site-nav"[\s\S]*?<\/nav><\/div><div class="header-secondary">[\s\S]*?href="\/transparency"[\s\S]*?data-share-page[\s\S]*?class="header-options"/);
+  assert.match(html,/<div class="header-primary">[\s\S]*?data-share-page[\s\S]*?class="header-options"[\s\S]*?href="\/transparency"[\s\S]*?<\/details><\/div><nav class="site-nav"/);
+  assert.match(html,/class="header-action-label share-label" data-i18n="share_page"/);
+  assert.match(html,/data-i18n="menu_title"/);
   assert.doesNotMatch(html,/<a[^>]*href="\/join"/i);
   for(const [,id,value] of html.matchAll(/<span data-copy="(\d+)">([^<]+)<\/span>/g)){
     assert.equal(value,text.en[id],file);
