@@ -1239,6 +1239,9 @@
     share_shared: "ভাগ করা হয়েছে", share_copied: "কপি হয়েছে",
     share_failed: "কপি করা যায়নি", accessibility_title: "সুবিধাজনক ব্যবহার"
   });
+  // Compact menu labels are drafts like the rest of the interface.
+  const menuLabels = {en:"Menu", id:"Menu", es:"Menú", fr:"Menu", pt:"Menu", de:"Menü", "zh-CN":"菜单", ar:"القائمة", hi:"मेनू", sw:"Menyu", bn:"মেনু", ur:"مینو", ru:"Меню", ja:"メニュー", pcm:"Menu", "ar-EG":"القائمة", mr:"मेनू", vi:"Trình đơn", te:"మెనూ", ha:"Menu"};
+  Object.entries(menuLabels).forEach(([lang, label]) => { translations[lang].menu_title = label; });
   const fallback = translations.en;
   // These draft locales currently translate only the listed core strings.
   const partialLocales = ["bn","ur","ru","ja","pcm","ar-EG","mr","vi","te","ha"];
@@ -1382,7 +1385,7 @@
       document.querySelector("#result").textContent = "";
     }
     const share = document.querySelector("[data-share-page]");
-    if(share) share.removeAttribute("aria-label");
+    if(share) { share.removeAttribute("aria-label"); tagMessage(share, chosen, "share_page"); }
     const shareStatus = document.querySelector(".share-status");
     if(shareStatus) shareStatus.textContent = "";
     setStored("siteLanguage", chosen);
@@ -1457,13 +1460,16 @@
     const dict = getDict(chosen);
     const resultText = dict[key] || fallback[key] || dict.share_page || fallback.share_page;
     status.textContent = resultText;
-    button.textContent = resultText;
+    const label = button.querySelector(".share-label") || button;
+    label.textContent = resultText;
+    tagMessage(label, chosen, key);
     tagMessage(status, chosen, key);
     tagMessage(button, chosen, key);
     clearTimeout(shareResetTimer);
     shareResetTimer = window.setTimeout(() => {
       const latest = currentLanguage;
-      button.textContent = getDict(latest).share_page || fallback.share_page;
+      label.textContent = getDict(latest).share_page || fallback.share_page;
+      tagMessage(label, latest, "share_page");
       tagMessage(button, latest, "share_page");
       status.textContent = "";
     }, 1800);
@@ -1479,9 +1485,10 @@
     button.type = "button";
     button.className = "share-button";
     button.setAttribute("data-share-page", "");
-    button.setAttribute("data-i18n", "share_page");
+    const label = button.querySelector(".share-label") || button;
+    label.setAttribute("data-i18n", "share_page");
     button.setAttribute("aria-label", fallback.share_page);
-    button.textContent = fallback.share_page;
+    label.textContent = fallback.share_page;
     status.className = "share-status sr-only";
     status.setAttribute("aria-live", "polite");
     button.addEventListener("click", () => {
@@ -1656,6 +1663,23 @@
     });
   }
   initTopicLookup();
+  const menu = document.querySelector(".header-options");
+  const masthead = menu?.closest(".site-header");
+  if(menu && masthead){
+    menu.addEventListener("keydown", event => {
+      if(event.key === "Escape" && menu.open){
+        event.preventDefault();
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+    document.addEventListener("focusin", event => {
+      if(menu.open && !masthead.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener("pointerdown", event => {
+      if(menu.open && !masthead.contains(event.target)) menu.open = false;
+    });
+  }
 
   document.querySelectorAll(".toggle").forEach(button => {
     const toggleName = button.dataset.toggle;

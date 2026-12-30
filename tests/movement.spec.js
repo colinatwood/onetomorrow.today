@@ -34,6 +34,8 @@ test("copy only on request, without sending or persisting the draft",async ({pag
   const requests=[];
   page.on("request",r=>requests.push(r.url()+" "+r.postData()));
   await page.fill("#note","private-test-draft");
+  await expect(page.locator(".header-options")).not.toHaveAttribute("open", "");
+  await page.locator(".header-options summary").click();
   await page.selectOption("#languageSelect","es");
   await page.click("#copyNote");
   await expect(page.locator("#result")).toHaveText("Copiado");
@@ -55,6 +57,8 @@ test("partial language identifies English fallbacks and preserves an edited invi
   await expect(page.locator("#why-more").locator("..")).toHaveAttribute("dir","ltr");
   await expect(page.locator("#note")).toHaveAttribute("lang","pcm");
   await page.fill("#note","میرا پیغام");
+  await expect(page.locator(".header-options")).not.toHaveAttribute("open", "");
+  await page.locator(".header-options summary").click();
   await page.selectOption("#languageSelect","ur");
   await expect(page.locator("#note")).toHaveValue("میرا پیغام");
   await page.selectOption("#languageSelect","en");
