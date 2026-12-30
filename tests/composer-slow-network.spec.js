@@ -11,6 +11,8 @@ for(const outcome of ['success','failure','cleared']){
   });
   await page.setViewportSize({width:320,height:667});
   await page.goto('/find-representatives',{waitUntil:'domcontentloaded'});
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
   try{
    await expect(page.locator('#composer')).toBeVisible();
    await expect(page.locator('#composerStage')).toBeDisabled();
@@ -51,6 +53,8 @@ test('after a delayed template arrives replacement requires an explicit choice',
  let release;const gate=new Promise(resolve=>{release=resolve});
  await page.route('**/assets/outreach-templates-v5.json',async route=>{await gate;return route.fulfill({json:templates})});
  await page.goto('/find-representatives',{waitUntil:'domcontentloaded'});
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
  try{
   await page.locator('#composerSubject').fill('A subject to keep');
   await page.locator('#composerMessage').fill('A message to keep');

@@ -5,6 +5,8 @@ test('restore the selected template without clearing the office or community',as
   const requests=[];page.on('request',r=>requests.push({url:r.url(),method:r.method(),body:r.postData()}));
   await page.setViewportSize({width:320,height:667});
   await page.goto('/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
   const stage=page.locator('#composerStage');
   await expect(stage).toHaveValue(template.id);
   await page.locator('#finderCountry').selectOption('us');
@@ -43,6 +45,8 @@ test('restore the selected template without clearing the office or community',as
 test('blocked composer script exposes the downloadable manual fallback',async({page})=>{
   await page.route('**/assets/representative-composer-v*.js',r=>r.abort());
   await page.goto('/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
   await expect(page.locator('#composer')).toBeHidden();
   await expect(page.locator('#composerFallback')).toBeVisible();
   await expect(page.getByRole('link',{name:'Download the local template'})).toBeVisible();

@@ -38,7 +38,7 @@ test('first visit keyboard path reaches the practical steps and local finder wit
  await page.goto('/');await page.locator('.lead .button').focus();await page.keyboard.press('Enter');
  await expect(page).toHaveURL(/#local-action-title$/);await expect(page.locator('#local-action-title')).toBeFocused();
  await page.keyboard.press('Tab');const office=page.getByRole('link',{name:'Find the right local office'});await expect(office).toBeFocused();
- await page.keyboard.press('Enter');await expect(page).toHaveURL(/\/find-representatives$/);await expect(page.locator('#composer')).toBeVisible();
+ await page.keyboard.press('Enter');await expect(page).toHaveURL(/\/find-representatives$/);await expect(page.locator('#quickLookupTitle')).toBeVisible();await expect(page.locator('#advancedComposer')).not.toHaveAttribute('open','');await expect(page.locator('#quickMailto')).toBeVisible();
  expect(posts).toEqual([]);
 });
 

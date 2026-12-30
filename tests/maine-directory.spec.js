@@ -11,6 +11,8 @@ test('Maine pilot is usable without JavaScript, an address or an inferred distri
     return route.continue();
   });
   await page.goto('/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
   const pilot=page.locator('#maine-pilot');
   await pilot.locator('summary').focus();
   await page.keyboard.press('Enter');
@@ -42,6 +44,8 @@ test('Maine directory unavailable path keeps a separate official fallback and se
     return route.continue();
   });
   await page.goto('/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
   await page.selectOption('#finderCountry','us');
   await page.selectOption('#finderLevel','state');
   await page.locator('#maine-pilot summary').click();
@@ -52,6 +56,7 @@ test('Maine directory unavailable path keeps a separate official fallback and se
   await expect(page.locator('body')).toContainText('Synthetic external service unavailable');
   expect(external).toEqual([{url:'https://www.legislature.maine.gov/house/MemberProfiles/ListAlphaTown',method:'GET',referer:undefined,body:null}]);
   await page.goBack();
+  if(await page.locator('#advancedDirectory').getAttribute('open')===null)await page.locator('#advancedDirectory > summary').click();
   const pilot=page.locator('#maine-pilot');
   if(!(await pilot.getAttribute('open')!==null)) await pilot.locator('summary').click();
   await expect(pilot.getByRole('link',{name:'legislative contact guide'})).toBeVisible();

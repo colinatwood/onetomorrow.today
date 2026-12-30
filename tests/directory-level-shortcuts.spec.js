@@ -5,6 +5,8 @@ test('a local miss offers only actual other directory levels without changing th
  const requests=[];page.on('request',r=>requests.push({url:r.url(),method:r.method(),data:r.postData()}));
  await page.setViewportSize({width:320,height:667});
  await page.goto('/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
  const country=page.locator('#finderCountry'),level=page.locator('#finderLevel'),alternatives=page.locator('#finderOtherLevels');
  await expect(alternatives).toBeHidden();
  await country.selectOption('jp');
@@ -35,6 +37,8 @@ test('a local miss offers only actual other directory levels without changing th
 test('EU regional and national options remain separate and fit enlarged narrow text',async({page})=>{
  await page.setViewportSize({width:320,height:667});
  await page.goto('/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
  await page.locator('#finderCountry').selectOption('at');
  await page.locator('#finderLevel').selectOption('local');
  const alternatives=page.locator('#finderOtherLevels');
@@ -60,6 +64,8 @@ test('no-script directory links remain available without misleading alternate co
  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});
  try{
   const page=await ctx.newPage();await page.goto('http://127.0.0.1:4173/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
   await expect(page.locator('#finderOtherLevels')).toBeHidden();
   await expect(page.getByRole('link',{name:'Japan — House of Representatives members',exact:true})).toBeVisible();
  }finally{await ctx.close()}
