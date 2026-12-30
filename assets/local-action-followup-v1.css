@@ -1,0 +1,18 @@
+.local-followup-callout{border-top:1px solid var(--line);padding-top:.85rem;margin-top:1rem}
+.local-followup-callout strong{display:block;margin-bottom:.35rem}
+.local-followup-callout a,.followup-panel .button,.followup-panel .followup-download{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.followup-panel .followup-steps{margin:.8rem 0;padding-inline-start:1.35rem}
+.followup-panel .followup-steps li{margin:.55rem 0}
+.followup-panel .outcome-list{display:grid;gap:.5rem;margin:.85rem 0}
+.followup-panel .outcome-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:.75rem;padding:.35rem .8rem;min-width:0}
+.followup-panel summary{cursor:pointer;font-weight:650;min-height:44px;align-content:center;color:var(--text);overflow-wrap:anywhere}
+.followup-panel .outcome-card[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.5rem}
+.followup-panel .outcome-card p,.followup-panel .outcome-card ul{margin-block:.5rem .75rem}
+.followup-panel .followup-note{color:var(--muted);font-size:.92rem;line-height:1.45}
+.followup-panel .followup-draft{border:1px solid var(--line);border-radius:.65rem;padding:.35rem .65rem;margin:.5rem 0}
+.followup-panel .followup-draft p{overflow-wrap:anywhere}
+.followup-panel .proof-card{border-left:3px solid var(--teal);padding:.7rem .85rem;background:var(--surface);margin:1rem 0}
+.followup-panel .proof-card h3{margin:.2rem 0 .5rem;font-size:1.15rem}
+.followup-panel .proof-card li{margin:.4rem 0}
+.followup-panel .followup-download{display:inline-flex;align-items:center;padding:.25rem 0}
+@media(forced-colors:active){.followup-panel .outcome-card,.followup-panel .proof-card,.followup-panel .followup-draft{border-color:CanvasText}.followup-panel .followup-note{color:CanvasText}}
