@@ -107,7 +107,11 @@ assert.match(localGuide, /Ordinary sharing does not measure who shares or visits
 assert.match(read("start-here.html"), /href="\/local-government"/);
 assert.ok(fs.existsSync("assets/local-outreach-guide-v3.txt"));
 assert.ok(fs.existsSync("assets/local-outreach-guide-v4.txt"));
-assert.match(localGuide,/\/assets\/local-action-next-step-v1\.txt/);
+assert.ok(fs.existsSync("assets/local-action-next-step-v1.txt"));
+assert.ok(fs.existsSync("assets/local-outreach-guide-v5.txt"));
+assert.match(localGuide,/\/assets\/local-action-next-step-v2\.txt/);
+assert.match(localGuide,/id="participateLocally"/);
+assert.match(localGuide,/id="decisionEvidenceTitle"/);
 const {execFileSync} = require("node:child_process");
 const vm = require("node:vm");
 const source = read("script.js");

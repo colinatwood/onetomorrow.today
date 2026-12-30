@@ -40,6 +40,7 @@ async function check(path) {
   if (!/<link rel="canonical"/.test(html)) throw new Error(`${path}: canonical URL missing`);
   if (!pages[path].test(html)) throw new Error(`${path}: expected page content missing`);
   if (path === "/local-government") {
+    if (!html.includes('id="participateLocally"') || !html.includes('id="decisionEvidenceTitle"')) throw new Error("/local-government: missing public participation or evidence guide");
     const followup = html.match(/<a\b[^>]*id="followupMailto"[^>]*href="([^"]+)"/);
     if (!followup || !followup[1].startsWith("mailto:?subject=")) throw new Error("/local-government: follow-up draft must retain raw mailto");
     const loc = new URL(followup[1].replace(/&amp;/g,"&"));
@@ -62,7 +63,7 @@ async function checkRevision() {
   // Cloudflare may rewrite HTML to inject challenge and email-protection code,
   // so compare an unmodified static asset to confirm the new revision landed.
   const scriptRef=fs.readFileSync(path.join(ROOT,"index.html"),"utf8").match(/src="\/(script\.js\?[^"]+)"/)?.[1] || "script.js";
-  for(const asset of ["script.js","assets/together-v3.css","assets/header-v2.css","assets/resources-v1.css","assets/together-card.png","assets/conversation-kit.txt","assets/representative-composer-v14.js","assets/directory-levels-v1.css","assets/direct-representative-send-v1.js","assets/directory-review-v1.js","assets/outreach-templates-v5.json","assets/representative-templates-v5.txt","assets/local-outreach-guide-v3.txt","assets/community-conversation-worksheet.txt","assets/adaptive-review-worksheet.txt","assets/government-actions-v4.json","assets/local-action-v1.css","assets/local-leader-lookup-v1.css","assets/local-leader-lookup-v1.js","assets/local-leader-lookup-v2.js","assets/local-action-followup-v1.css","assets/local-action-next-step-v1.txt","assets/local-outreach-guide-v4.txt"]){
+  for(const asset of ["script.js","assets/together-v3.css","assets/header-v2.css","assets/resources-v1.css","assets/together-card.png","assets/conversation-kit.txt","assets/representative-composer-v14.js","assets/directory-levels-v1.css","assets/direct-representative-send-v1.js","assets/directory-review-v1.js","assets/outreach-templates-v5.json","assets/representative-templates-v5.txt","assets/local-outreach-guide-v3.txt","assets/community-conversation-worksheet.txt","assets/adaptive-review-worksheet.txt","assets/government-actions-v4.json","assets/local-action-v1.css","assets/local-leader-lookup-v1.css","assets/local-leader-lookup-v1.js","assets/local-leader-lookup-v2.js","assets/local-action-followup-v1.css","assets/local-action-next-step-v1.txt","assets/local-action-next-step-v2.txt","assets/local-outreach-guide-v4.txt","assets/local-outreach-guide-v5.txt"]){
   const response = await fetch(`${ORIGIN}/${asset === "script.js" ? scriptRef : asset}`);
   if (!response.ok) throw new Error(`${asset}: HTTP ${response.status}`);
   const expected = fs.readFileSync(path.join(ROOT, asset));
