@@ -11,7 +11,7 @@
   <link rel="icon" href="/assets/logo-120.png">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/script.js?v=compact-masthead-20261230"></script>
-  <script defer src="/assets/representative-composer-v13.js"></script>
+  <script defer src="/assets/representative-composer-v14.js"></script>
   <script defer src="/assets/contact-status-v2.js"></script>
   <script defer src="/assets/direct-representative-send-v1.js"></script>
 <link rel="stylesheet" href="/assets/resources-v1.css">
@@ -125,6 +125,7 @@
       <label for="composerRecipient">Representative’s public email address <span>(one address, using standard Latin email characters)</span></label><input id="composerRecipient" type="email" inputmode="email" maxlength="254" autocomplete="off">
       <label for="composerStage">Optional message template</label><select id="composerStage" disabled aria-describedby="composerTemplateStatus"></select>
       <p id="composerTemplateStatus" role="status">Loading the optional template. You can write your own message now.</p>
+      <button id="restoreComposerTemplate" class="button button-secondary" type="button" disabled hidden>Restore selected template</button>
       <label for="composerSubject">Subject</label><input id="composerSubject" type="text" maxlength="180" autocomplete="off">
       <label for="composerMessage">Message <span>(edit the template before sending)</span></label><textarea id="composerMessage" rows="12" maxlength="6000" autocomplete="off"></textarea>
       <p><button id="selectComposerMessage" type="button" class="button button-secondary">Select message to copy</button> <span>Copy the subject, recipient and any community separately. Your clipboard may retain copied text.</span></p>
@@ -133,7 +134,7 @@
       <p>Your email app chooses the sending account. Select or sign in to the address you want there, then review and send. Opening a draft does not send it. Email apps may have length limits or be unavailable on a device.</p>
       <button id="clearComposer" class="button button-secondary" type="button">Clear fields</button>
     </div>
-    <noscript><p>JavaScript is needed for the optional draft tool.</p></noscript>
+    <p id="composerFallback">The interactive draft tool needs JavaScript. If it does not load, download the template below and edit it in your own email or text app.</p>
     <p><a href="/assets/representative-templates-v5.txt" download>Download the local template</a> and use any email or contact method.</p>
     <div class="integrity-panel" id="directSendArea">
     <h3>Optional direct sending through OneTomorrow</h3>
