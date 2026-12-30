@@ -33,3 +33,7 @@ Run npm test, npm run build and npm run test:a11y. Inspect phone and desktop at 
 ## After release
 
 From the merged main branch run node tools/check-domains.js after Cloudflare publishes. Both hosts should serve the new page markers and the same script, styles, image and discussion guide. On mismatch compare the production commit and custom domains before changing cache settings. Review provider logging, any earlier submissions and backups separately. No new form or analytics is required for this review.
+
+### Practical action guides: quick access, 30 December 2026
+
+The conversation, adaptive-decision and local-government guides contain five, six and seven major sections respectively. A visitor looking for a reusable text worksheet previously had to find its download deep in the page. Move each existing plain-text asset link into its introduction (no new document, no signup or form), retain all related links and content, and apply the existing collapsed, native "On this page" menu with short section names, focusable existing headings and a return link. Keyboard, narrow phone, no-script and download-interception tests verify the path. These are automated usability checks, not independent reader-feedback results.
