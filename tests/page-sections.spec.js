@@ -1,5 +1,5 @@
 const {test,expect}=require('@playwright/test');
-const routes=['/today','/tomorrow','/future','/plan','/learn','/governance','/transparency','/government-tracker'];
+const routes=['/today','/tomorrow','/future','/plan','/learn','/governance','/transparency','/government-tracker','/decision-guide','/conversation','/local-government'];
 
 test('long pages have one compact native section menu, valid destinations and phone-sized controls',async({page})=>{
  test.setTimeout(90000);
@@ -67,4 +67,24 @@ test('expanded section navigation stays within the viewport with larger text',as
  await page.locator('.page-sections summary').click();
  const boxes=await page.locator('.page-sections a').evaluateAll(els=>els.map(e=>e.getBoundingClientRect().toJSON()));
  for(const b of boxes){expect(b.left).toBeGreaterThanOrEqual(0);expect(b.right).toBeLessThanOrEqual(321);expect(b.height).toBeGreaterThanOrEqual(44);}
+});
+
+test('action guide downloads are available near the introduction without JavaScript',async({browser})=>{
+ const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667},acceptDownloads:true});
+ try{
+  const page=await ctx.newPage();
+  for(const [route,file] of [['/conversation','community-conversation-worksheet.txt'],['/decision-guide','adaptive-review-worksheet.txt'],['/local-government','local-outreach-guide-v3.txt']]){
+   await page.goto('http://127.0.0.1:4173'+route);
+   const link=page.locator(`a[href="/assets/${file}"][download]`);
+   await expect(link).toHaveCount(1);
+   await expect(page.locator('.hero').locator(`a[href="/assets/${file}"]`)).toBeVisible();
+   const downloadPromise=page.waitForEvent('download');
+   await link.click();
+   const download=await downloadPromise;
+   expect(download.suggestedFilename()).toBe(file);
+   expect(await download.failure()).toBeNull();
+   await download.delete();
+   await expect(page.locator('.page-sections')).not.toHaveAttribute('open','');
+  }
+ }finally{await ctx.close()}
 });
