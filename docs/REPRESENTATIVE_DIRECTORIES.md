@@ -110,3 +110,7 @@ Browser tests cover Japan (national only), Austria (national and EU regional), S
 ## Local directory expansion, 30 December 2026
 
 The simplified local finder now provides 11 starting points in nine countries. All quick local routes are also listed at the advanced local level; see [dated source review](LOCAL_LEADER_LOOKUP_SOURCES_2026-12-30.md) for exact scope. New local routes in Ireland, the Netherlands, South Africa and Queensland, Australia, were directly reachable on the review date, not universal address-to-representative matches. Existing UK councillor, France mairie, NSW council, BC municipality and NZ boundary guidance now also appear under advanced local. No personal data or contact import; existing national/regional links remain unchanged. Singapore's nearby estate-service town-council locator and Portugal's unavailable municipal portal remain withheld for the stated limitations.
+
+## Regional compact lookup, 30 December 2026
+
+15 quick starting points across nine countries including new Western Australia, Northern Territory, ACT (combined territory/local authority) and Québec. A secondary region selector is shown only where several partial regional routes exist, lists verified areas plus explicit missing-area fallback, and defaults to no selected region. Existing advanced directory remains country/level-based; all quick routes mirrored. See the [source review](LOCAL_LEADER_LOOKUP_SOURCES_2026-12-30.md) for limitations/withheld sources. No individual data imported, location collected or outbound messages sent.

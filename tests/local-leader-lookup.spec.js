@@ -24,7 +24,9 @@ test('simple local leader lookup starts with only country, no address capture, a
  await expect(page.locator('#quickLookupStatus')).toContainText('starting point');
  const raw=await page.locator('#quickMailto').getAttribute('href');const mail=new URL(raw);
  expect(mail.protocol).toBe('mailto:');expect(mail.pathname).toBe('');expect([...mail.searchParams.keys()]).toEqual(['subject','body']);
- await country.selectOption('au');await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(3);
+ await country.selectOption('au');await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
+ await expect(page.locator('#finderRegion')).toBeVisible();
+ await page.selectOption('#finderRegion','nsw');await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(1);
  await expect(page.locator('#quickLocalRoutes li:visible').first()).toContainText('NSW');
  await country.selectOption('other');await expect(page.locator('#quickLookupFallback')).toBeVisible();
  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
@@ -43,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(11);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(15);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -83,11 +85,12 @@ test('expanded local directory routes use private static handoffs with clear jur
   await page.setViewportSize({width:320,height:667});
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');
   await page.selectOption('#finderCountry',code);
+  if(code==='au')await page.selectOption('#finderRegion','qld');
   const link=page.locator('#quickLocalRoutes').getByRole('link',{name:quick,exact:true});
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href',url);
   await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
-  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(code==='au'?3:1);
+  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(1);
   await expect(page.locator('#quickLookupFallback')).toBeHidden();
   await page.locator('#advancedDirectory > summary').click();
   await page.selectOption('#finderLevel','local');
@@ -111,7 +114,7 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(11);
+  expect(quick).toHaveLength(15);
   expect(new Set(quick.map(r=>r.code)).size).toBe(9);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
@@ -124,4 +127,98 @@ test('every quick local link has a corresponding advanced local result and no-sc
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  }finally{await context.close()}
+});
+
+test('conditional region selector shows one route, resets between countries and leaves no location footprint',async({page,context})=>{
+ const external=[];
+ await context.route('**/*',route=>{
+  const req=route.request();
+  if(new URL(req.url()).hostname!=='127.0.0.1'){
+   external.push({url:req.url(),method:req.method(),referrer:req.headers().referer,body:req.postData()});
+   return route.fulfill({status:200,body:'Synthetic regional directory'});
+  }
+  return route.continue();
+ });
+ await page.goto('/find-representatives');
+ await page.setViewportSize({width:320,height:667});
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+ const country=page.locator('#finderCountry'),region=page.locator('#finderRegion'),visible=page.locator('#quickLocalRoutes li:visible');
+ const storage=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ await expect(region).toBeHidden();
+ await country.selectOption('au');
+ await expect(region).toBeVisible();await expect(region).toBeEnabled();
+ await expect(region).toHaveValue('');await expect(visible).toHaveCount(0);
+ await expect(page.locator('#quickLookupStatus')).toContainText('Only areas with verified');
+ await expect(region.locator('option')).toHaveCount(8);
+ for(const [reg,scope] of [['wa','Western Australia only'],['nt','Northern Territory only'],['act','ACT has no local councils'],['qld','Queensland only'],['nsw','NSW'],['vic','Victoria only']]){
+  await region.selectOption(reg);await expect(visible).toHaveCount(1);await expect(visible).toContainText(scope);
+  await expect(page.locator('#quickLookupFallback')).toBeHidden();
+ }
+ await region.selectOption('other');await expect(visible).toHaveCount(0);await expect(page.locator('#quickLookupFallback')).toBeVisible();
+ await country.selectOption('ca');await expect(region).toHaveValue('');await expect(region.locator('option')).toHaveCount(4);
+ await region.selectOption('bc');await expect(visible).toContainText('British Columbia');
+ await region.selectOption('qc');await expect(visible).toContainText('Québec only');
+ await country.selectOption('ie');await expect(region).toBeHidden();await expect(visible).toHaveCount(1);
+ await country.selectOption('au');await expect(region).toHaveValue('');await expect(visible).toHaveCount(0);
+ await page.locator('#advancedComposer > summary').click();
+ await page.locator('#clearComposer').click();await expect(region).toBeHidden();
+ await country.selectOption('ca');await expect(region).toHaveValue('');
+ await region.selectOption('qc');await expect(visible).toHaveCount(1);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(storage);
+ expect(external).toEqual([]);
+ const url='https://www.quebec.ca/gouvernement/portrait-quebec/repertoire-municipalites';
+ await visible.getByRole('link').click();await expect(page.locator('body')).toHaveText('Synthetic regional directory');
+ expect(external).toEqual([{url,method:'GET',referrer:undefined,body:null}]);
+});
+
+test('blocked new enhancement leaves all local links visible, no unusable region selector',async({page})=>{
+ await page.route('**/assets/local-leader-lookup-v2.js',route=>route.abort());
+ await page.goto('/find-representatives');
+ await expect(page.locator('#finderRegion')).toBeHidden();
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(15);
+ await expect(page.locator('#quickMailto')).toBeVisible();
+});
+
+test('four new regional links are exact, accessible and only navigate when chosen',async({page,context})=>{
+ const AxeBuilder=require('@axe-core/playwright').default;
+ const routes=[
+  ['au','wa','https://www.mycouncil.wa.gov.au/'],
+  ['au','nt','https://nt.gov.au/community/local-councils-remote-communities-and-homelands/find-your-council'],
+  ['au','act','https://www.parliament.act.gov.au/members/find'],
+  ['ca','qc','https://www.quebec.ca/gouvernement/portrait-quebec/repertoire-municipalites']
+ ];
+ const requests=[];
+ await context.route('**/*',route=>{
+  const req=route.request();
+  if(new URL(req.url()).hostname!=='127.0.0.1'){
+   requests.push({url:req.url(),method:req.method(),body:req.postData(),referrer:req.headers().referer});
+   return route.fulfill({status:200,body:'Directory'});
+  }
+  return route.continue();
+ });
+ await page.setViewportSize({width:320,height:667});
+ for(const [i,[country,region,url]] of routes.entries()){
+  await page.goto('/find-representatives');
+  await page.selectOption('#finderCountry',country);
+  const control=page.getByRole('combobox',{name:'State, province or territory'});
+  await expect(control).toBeVisible();expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await control.focus();await expect(control).toBeFocused();
+  await control.selectOption(region);
+  const link=page.locator('#quickLocalRoutes li:visible a');
+  await expect(link).toHaveAttribute('href',url);
+  await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  if(region==='act'){
+   await page.locator('#advancedDirectory > summary').click();
+   await page.selectOption('#finderLevel','state');
+   await expect(page.locator('#directoryList').getByRole('link',{name:'Australia, ACT — Find members by suburb',exact:true})).toBeVisible();
+  }
+  if(i===0||i===3){
+   const result=await new AxeBuilder({page}).include('.quick-lookup').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+   expect(result.violations.filter(v=>['serious','critical'].includes(v.impact))).toEqual([]);
+  }
+  expect(requests).toHaveLength(i);
+  await link.click();await expect(page.locator('body')).toHaveText('Directory');
+ }
+ expect(requests).toEqual(routes.map(r=>({url:r[2],method:'GET',body:null,referrer:undefined})));
 });
