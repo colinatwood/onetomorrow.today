@@ -26,6 +26,7 @@ const TOTAL_ASSET_BUDGET_KB = 3000;
 
 function checkPage(file) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");
+  if (file === "index.html" && !/<!--email_off--><a class="button" href="mailto:\?subject=[^"]+"[^>]*>Open draft in my email app<\/a><!--\/email_off-->/.test(html)) fail(file, "homepage mailto link must be explicitly excluded from edge email obfuscation");
 
   // --- structure -------------------------------------------------------
   const h1 = html.match(/<h1[\s>]/g) || [];
