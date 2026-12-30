@@ -55,3 +55,28 @@ test('peace, energy transition and AI preparedness are searchable proposed topic
   await page.getByRole('button',{name:'Clear',exact:true}).click();
  }
 });
+
+test('the wealth and power gap is central, sourced, searchable and connected to accountability',async({page})=>{
+ await page.setViewportSize({width:320,height:667});
+ await page.goto('/');
+ await expect(page.locator('.lead-summary')).toHaveText('AI is advancing in a world of unequal power.');
+ await expect(page.locator('.lead-detail')).toContainText('those who control wealth and decisions');
+ const link=page.getByRole('link',{name:'Read the case for closing the power gap'});
+ await link.click();
+ await expect(page).toHaveURL(/\/why#whyPowerGap$/);
+ await expect(page.locator('#whyPowerGap')).toBeFocused();
+ const panel=page.locator('[aria-labelledby="whyPowerGap"]');
+ await expect(panel).toContainText('75% of global personal wealth');
+ await expect(panel).toContainText('2%');
+ await expect(panel).toContainText("not every person's political influence");
+ const urls=await panel.locator('a[href^="https://"]').evaluateAll(links=>links.map(a=>[new URL(a.href).hostname,a.referrerPolicy]));
+ expect(urls).toEqual([['wir2026.wid.world','no-referrer'],['unctad.org','no-referrer'],['hdr.undp.org','no-referrer']]);
+ await expect(panel.getByRole('link',{name:'See proposed public accountability safeguards'})).toHaveAttribute('href','/today#accountability');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await page.goto('/topics');
+ await page.getByRole('searchbox').fill('inequality');
+ await page.getByLabel('Work status').selectOption('proposed');
+ const card=page.locator('[data-topic-card]').filter({has:page.getByRole('heading',{name:'Wealth, power and public voice',exact:true})});
+ await expect(card).toBeVisible();
+ await expect(card.locator('.topic-primary-link')).toHaveAttribute('href','/why#whyPowerGap');
+});
