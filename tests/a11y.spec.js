@@ -55,6 +55,8 @@ test('representative directories remain usable without JavaScript', async ({ bro
   try {
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:4173/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
     await expect(page.getByLabel('Country or territory')).toBeDisabled();
     await expect(page.getByLabel('Level of government')).toBeDisabled();
     await expect(page.locator('#finderAdvice')).toContainText('All listed directories');
@@ -66,6 +68,8 @@ test('representative directories remain usable without JavaScript', async ({ bro
 test('directory filters announce results and remain usable if templates fail', async ({ page }) => {
   await page.route('**/assets/outreach-templates-v5.json', route => route.abort());
   await page.goto('/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
   await expect(page.getByLabel('Country or territory')).toBeEnabled();
   await page.getByLabel('Country or territory').selectOption('gb');
   await page.getByLabel('Level of government').selectOption('local');
@@ -111,6 +115,8 @@ test('local outreach accessibility controls work by keyboard and retain choices'
 
 test('matching office records can be opened from the finder', async ({ page }) => {
   await page.goto('/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
   await page.getByLabel('Country or territory').selectOption('gh');
   await page.getByLabel('Level of government').selectOption('national');
   const view = page.getByRole('link', { name: 'View matching office contacts' });

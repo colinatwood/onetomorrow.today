@@ -7,7 +7,7 @@ assert.equal(templates.templates.length,1,'only the initial local template is of
 // Synthetic second template exercises cancellation if more stages are introduced later.
 templates.templates.push({...templates.templates[0],id:'test-next',title:'Test only',subject:'Test subject',paragraphs:['Test message']});
 const finderHtml = fs.readFileSync('find-representatives.html','utf8');
-assert.match(finderHtml, /<select id="finderCountry" disabled aria-describedby="finderAdvice">/);
+assert.match(finderHtml, /<select id="finderCountry" disabled aria-describedby="quickLocationHelp">/);
 assert.match(finderHtml, /<select id="finderLevel" disabled aria-describedby="finderAdvice">/);
 assert.match(finderHtml, /All listed directories are shown below\. Country and level filters require JavaScript\./);
 const directoryRows=[...finderHtml.matchAll(/<li data-directory\b[^\n]*?<\/li>/g)].map(x=>x[0]);

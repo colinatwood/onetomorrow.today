@@ -107,6 +107,8 @@ test('representative draft keeps entered information on the page',async ({page})
   const requests=[];
   page.on('request',request=>requests.push({url:request.url(),body:request.postData()}));
   await page.goto('/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
   await expect(page.locator('#composer')).toBeVisible();
   await page.selectOption('#finderCountry','ca');
   await page.selectOption('#finderLevel','national');

@@ -1,11 +1,11 @@
-name: Suggest a government directory
+name: Suggest a missing public contact or directory
 description: Suggest a public government source for the representative finder.
-title: "Directory suggestion: "
+title: "[User identified — not verified] Contact or directory: "
 body:
   - type: markdown
     attributes:
       value: |
-        This issue and your GitHub account name are public. GitHub may retain submission and network data. Do not include a street address, email address, name, message, share token, or other personal details. Paste only a public government page link without personal search results, query strings, or fragments. A suggestion is not automatically verified or added; review timing is not guaranteed.
+        This issue and your GitHub account name are public. GitHub may retain submission and network data. Do not include a street address, personal email address, personal name, message, share token, or other private details. Public office information only. Paste only a public government page link without personal search results, query strings, or fragments. Status: User identified — not verified. Suggestions remain pending until independent user corroboration or source-backed AI-assisted verification is reviewed. No automatic publication or review timing is guaranteed.
   - type: input
     id: jurisdiction
     attributes:
@@ -28,7 +28,7 @@ body:
   - type: input
     id: source
     attributes:
-      label: Public government page URL
+      label: Public government office or directory URL
       description: Use an https link without a query string or fragment. Do not include a personal lookup result.
       placeholder: https://example.gov/representatives
     validations:

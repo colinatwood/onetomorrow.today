@@ -16,7 +16,7 @@ const pages = {
   "/status": /Program status/i,
   "/governance": /Public contribution paths/i,
   "/transparency": /Trust begins with what you can see/i,
-  "/find-representatives": /Find an office and prepare a message/i,
+  "/find-representatives": /Find your local leader/i,
   "/why": /transparent by design/i,
   "/plan": /First 90 days/i,
   "/learn": /cognitive sovereignty/i,
@@ -39,6 +39,10 @@ async function check(path) {
   if (!/<main\b[^>]*id="main"/.test(html)) throw new Error(`${path}: main landmark missing`);
   if (!/<link rel="canonical"/.test(html)) throw new Error(`${path}: canonical URL missing`);
   if (!pages[path].test(html)) throw new Error(`${path}: expected page content missing`);
+  if (path === "/find-representatives") {
+    const quick = html.match(/<a\b[^>]*id="quickMailto"[^>]*href="([^"]+)"/);
+    if (!quick || !quick[1].startsWith("mailto:?subject=")) throw new Error("/find-representatives: direct local draft must retain raw mailto");
+  }
   if (path === "/") {
     const draft = html.match(/<a\b[^>]*href="([^"]+)"[^>]*>Open draft in my email app<\/a>/);
     if (!draft || !draft[1].startsWith("mailto:?subject=")) throw new Error("/: homepage draft must be a raw mailto link, not an edge rewrite");
@@ -52,7 +56,7 @@ async function checkRevision() {
   // Cloudflare may rewrite HTML to inject challenge and email-protection code,
   // so compare an unmodified static asset to confirm the new revision landed.
   const scriptRef=fs.readFileSync(path.join(ROOT,"index.html"),"utf8").match(/src="\/(script\.js\?[^"]+)"/)?.[1] || "script.js";
-  for(const asset of ["script.js","assets/together-v3.css","assets/header-v2.css","assets/resources-v1.css","assets/together-card.png","assets/conversation-kit.txt","assets/representative-composer-v14.js","assets/directory-levels-v1.css","assets/direct-representative-send-v1.js","assets/directory-review-v1.js","assets/outreach-templates-v5.json","assets/representative-templates-v5.txt","assets/local-outreach-guide-v3.txt","assets/community-conversation-worksheet.txt","assets/adaptive-review-worksheet.txt","assets/government-actions-v4.json","assets/local-action-v1.css"]){
+  for(const asset of ["script.js","assets/together-v3.css","assets/header-v2.css","assets/resources-v1.css","assets/together-card.png","assets/conversation-kit.txt","assets/representative-composer-v14.js","assets/directory-levels-v1.css","assets/direct-representative-send-v1.js","assets/directory-review-v1.js","assets/outreach-templates-v5.json","assets/representative-templates-v5.txt","assets/local-outreach-guide-v3.txt","assets/community-conversation-worksheet.txt","assets/adaptive-review-worksheet.txt","assets/government-actions-v4.json","assets/local-action-v1.css","assets/local-leader-lookup-v1.css","assets/local-leader-lookup-v1.js"]){
   const response = await fetch(`${ORIGIN}/${asset === "script.js" ? scriptRef : asset}`);
   if (!response.ok) throw new Error(`${asset}: HTTP ${response.status}`);
   const expected = fs.readFileSync(path.join(ROOT, asset));

@@ -21,7 +21,9 @@ test('new national directories filter locally, preserve fallback, disclose disab
   return route.continue();
  });
  await page.goto('/find-representatives');
- await expect(page.locator('main .hero')).toContainText('Direct sending from OneTomorrow is currently disabled');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
+ await expect(page.locator('.quick-email')).toContainText('Direct sending from OneTomorrow is currently disabled');
  for(const item of routes){
   await page.selectOption('#finderCountry',item.country);
   await page.selectOption('#finderLevel','national');
@@ -53,6 +55,8 @@ test('all seven official links are usable without scripts on narrow screens',asy
  const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});
  const page=await context.newPage();
  await page.goto('http://127.0.0.1:4173/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
  await expect(page.getByLabel('Country or territory')).toBeDisabled();
  for(const item of routes){
   const link=page.getByRole('link',{name:item.title,exact:true});
@@ -76,6 +80,8 @@ test('new national directory clicks carry no selection, address or referrer',asy
  });
  for(const item of routes.filter(r=>['at','nl','co','jp','pe'].includes(r.country))){
   await page.goto('/find-representatives');
+  await page.locator('#advancedDirectory > summary').click();
+  await page.locator('#advancedComposer > summary').click();
   await page.selectOption('#finderCountry',item.country);
   await page.selectOption('#finderLevel','national');
   await page.getByRole('link',{name:item.title,exact:true}).click();
