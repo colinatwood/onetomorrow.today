@@ -55,8 +55,14 @@ test('EU regional and national options remain separate and fit enlarged narrow t
  await expect(page.getByRole('link',{name:'Austria — National Council members',exact:true})).toBeHidden();
  await page.locator('#finderCountry').selectOption('es');
  await page.locator('#finderLevel').selectOption('national');
- await expect(alternatives.getByRole('button')).toHaveCount(1);
+ await expect(alternatives.getByRole('button')).toHaveCount(2);
  await expect(regional).toBeVisible();
+ const local=alternatives.getByRole('button',{name:'See local directories'});
+ await expect(local).toBeVisible();
+ await local.click();
+ await expect(page.locator('#finderLevel')).toHaveValue('local');
+ await expect(page.locator('#directoryList').getByRole('link',{name:'Spain — Municipal directory',exact:true})).toBeVisible();
+ await expect(page.locator('#directoryList').getByRole('link',{name:'European Union — Members of the European Parliament',exact:true})).toBeHidden();
  await expect(page.locator('#composerRecipient')).toHaveValue('');
 });
 
