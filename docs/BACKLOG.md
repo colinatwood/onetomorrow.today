@@ -100,3 +100,5 @@ Use **ready**, **in progress**, **locally verified**, **blocked**, **deployed an
 | L-02 | Preserve freedom, resilience and future choices as society and technology evolve. | Aspirational. | Successive stakeholder-led decisions, independently tested safeguards, viable resources and ability to revise goals. There is no final perfect plan. |
 
 No item implies verified funding, a project partnership, a legal right, a deployed service or an active program unless evidence says so. Historical join-form work is superseded by the no-signup direction; retain compatibility and review existing records before removing related infrastructure.
+
+- Problem clouds: three matching vector graphics and responsive thought-balloon illustrations and accessible issue lists for Today, Tomorrow and Future. Central labels express the program's organizing concerns, not quantitative rankings. Preserve the front-page local action and the evidence-led detail sections.

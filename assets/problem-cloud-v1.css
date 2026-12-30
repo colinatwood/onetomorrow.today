@@ -1,0 +1,22 @@
+/* Responsive thought-cloud illustration with an accessible text version. */
+.problem-cloud{margin-block:1.1rem 2rem;max-inline-size:42rem;margin-inline:auto;text-align:center}
+.problem-cloud h2{font-size:clamp(1.5rem,4vw,2.35rem);line-height:1.15;margin:.2rem 0 .65rem}
+.problem-cloud .cloud-kicker{color:var(--gold);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0}
+.problem-cloud--tomorrow .cloud-kicker{color:var(--teal)}
+.problem-cloud--future .cloud-kicker{color:var(--sky)}
+.problem-cloud .cloud-art{display:block;max-inline-size:100%;inline-size:100%;block-size:auto;border-radius:1rem}
+.problem-cloud .cloud-art-link{display:block;border-radius:1rem}
+.problem-cloud .cloud-art-link:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.problem-cloud .cloud-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.15rem .75rem;margin:.45rem 0}
+.problem-cloud .cloud-download{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .4rem;overflow-wrap:anywhere}
+.problem-cloud .cloud-text{border:1px solid var(--line-strong);padding:.5rem .7rem;border-radius:.75rem;text-align:start;background:var(--surface)}
+.problem-cloud .cloud-text summary{cursor:pointer;min-height:44px;align-content:center;color:var(--text);font-weight:600}
+.problem-cloud .cloud-grid{list-style:none;margin:.25rem 0 .5rem;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.problem-cloud .cloud-center{grid-column:1/-1;margin:0;padding-bottom:.45rem;border-bottom:1px solid var(--line-strong);overflow-wrap:anywhere}
+.problem-cloud .cloud-center span{display:block;font-size:.85rem;color:var(--muted)}
+.problem-cloud .cloud-center strong{display:block;font-size:1.15rem;color:var(--text)}
+.problem-cloud .cloud-node strong,.problem-cloud .cloud-node span{display:block;overflow-wrap:anywhere;line-height:1.3}
+.problem-cloud .cloud-node span{color:var(--muted);font-size:.88rem;margin-top:.16rem}
+.problem-cloud .cloud-note{font-size:.9rem;color:var(--muted);margin:.6rem 0 0}
+@media(max-width:340px){.problem-cloud .cloud-grid{gap:.5rem}}
+@media(forced-colors:active){.problem-cloud .cloud-text,.problem-cloud .cloud-center{border-color:CanvasText;color:CanvasText}.problem-cloud .cloud-center span,.problem-cloud .cloud-center strong,.problem-cloud .cloud-node strong,.problem-cloud .cloud-node span,.problem-cloud .cloud-kicker,.problem-cloud .cloud-note{color:CanvasText}}
