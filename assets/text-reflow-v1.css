@@ -1,0 +1,58 @@
+/* Text can grow independently of the viewport. Avoid intrinsic-width
+   expansion and clipped long words, while preserving deliberate scrolling
+   for diagrams and tables. */
+main, .site-footer, .site-header .brand { overflow-wrap: anywhere; }
+main :where(section, article, div, figure, form, fieldset, li) { min-inline-size: 0; }
+main :is(button, .button, input, select, textarea) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+main :is(button, .button) { white-space: normal; overflow-wrap: anywhere; }
+main :is(.topic-card-meta, .program-card-head) { flex-wrap: wrap; }
+main :is(.revision-table, .mission-graphic-frame) { overflow-wrap: normal; }
+@media (max-width:560px) {
+  /* Keep the reading gutter usable when default text size doubles. */
+  :root { --page: calc(100% - 32px); }
+  main :is(.topic-grid,.topic-search-row,.timetable,.time-groups,
+    .start-path,.status-steps,.program-grid,.governance-grid,.evidence-label-grid,.decision-grid,
+    .branch-grid,.branch-plan-grid,.branch-priority-grid,.change-roadmap,
+    .two-column,.role-grid,.test-grid,.phase-grid,.card-grid,.article-map,
+    .join-layout,.news-rail,.news-track,.metric-grid,.model-gate,
+    .action-path__intro,.action-path__steps) { grid-template-columns: minmax(0,1fr); }
+  main :is(.charter-panel,.integrity-panel,.source-panel,.topic-card,.program-card,
+    .start-here,.action-path,.card,.news-card) { padding-inline: min(var(--s4), 24px); }
+  main :is(.time-group,.time-phase) { padding-inline-start: min(var(--s3), 24px); }
+  main :is(ul,ol):not([class]) { padding-inline-start: min(1.3em, 24px); }
+}
+
+/* The compact header normally keeps two rows. At very large text sizes,
+   let it expand instead of splitting the site name and horizon words into
+   several letter fragments. The threshold follows available inline size
+   relative to text, not the device's fixed pixel width. */
+.site-header.mast { container-type: inline-size; }
+@container (max-width: 13em) {
+  .site-header .header-primary { flex-wrap: wrap; gap: .25rem; position: relative; }
+  .site-header .brand { flex: 1 0 100%; margin-inline-end: 0; line-height: 1.2; }
+  .site-header .brand svg { width: 40px; }
+  .site-header .site-nav { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .15rem; }
+  .site-header .site-nav a { width: auto; flex: 1 1 auto; padding: .2rem .3rem; }
+  .site-header .header-options .header-options-content { padding-inline: min(1rem, 16px); }
+  .site-header .header-options-content :is(.toggle,a,select) { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; white-space: normal; }
+}
+
+/* An offscreen offset alone can expose a multiline skip link after resizing. */
+.skip-link:not(:focus) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+}
+.skip-link:focus {
+  max-inline-size: calc(100% - 32px);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  body.space-page .site-header.mast { padding-inline: min(1rem, 16px); }
+}
