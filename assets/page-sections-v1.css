@@ -1,0 +1,43 @@
+/* Native, collapsed section navigation for long English research pages.
+   It adds no fixed UI or script and remains available without JavaScript. */
+.page-sections {
+  min-width: 0;
+  border: 1px solid currentColor;
+  border-radius: .75rem;
+  margin-block: .8rem 1.2rem;
+  color: inherit;
+}
+.page-sections summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: .7rem .9rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.page-sections nav { padding: 0 .9rem .75rem; }
+.page-sections ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,7.5rem),1fr));
+  gap: .15rem .65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.page-sections li { min-width: 0; margin: 0; padding: 0; }
+.page-sections a, .page-sections-return a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .3rem .45rem;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+.page-sections-return { margin-block-start: 1.5rem; }
+.page-sections-return a { display: inline-flex; }
+.page-sections summary:focus-visible,
+.page-sections a:focus-visible,
+.page-sections-return a:focus-visible,
+main h2[tabindex="-1"]:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
