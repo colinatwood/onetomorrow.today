@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(18);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(20);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -114,7 +114,7 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(18);
+  expect(quick).toHaveLength(20);
   expect(new Set(quick.map(r=>r.code)).size).toBe(11);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
@@ -149,8 +149,8 @@ test('conditional region selector shows one route, resets between countries and 
  await expect(region).toBeVisible();await expect(region).toBeEnabled();
  await expect(region).toHaveValue('');await expect(visible).toHaveCount(0);
  await expect(page.locator('#quickLookupStatus')).toContainText('Only areas with verified');
- await expect(region.locator('option')).toHaveCount(8);
- for(const [reg,scope] of [['wa','Western Australia only'],['nt','Northern Territory only'],['act','ACT has no local councils'],['qld','Queensland only'],['nsw','NSW'],['vic','Victoria only']]){
+ await expect(region.locator('option')).toHaveCount(10);
+ for(const [reg,scope] of [['wa','Western Australia only'],['nt','Northern Territory only'],['act','ACT has no local councils'],['qld','Queensland only'],['nsw','NSW'],['vic','Victoria only'],['sa','South Australia only'],['tas','Tasmania only']]){
   await region.selectOption(reg);await expect(visible).toHaveCount(1);await expect(visible).toContainText(scope);
   await expect(page.locator('#quickLookupFallback')).toBeHidden();
  }
@@ -176,16 +176,18 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v2.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(18);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(20);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
-test('four new regional links are exact, accessible and only navigate when chosen',async({page,context})=>{
+test('six expanded regional links are exact, accessible and only navigate when chosen',async({page,context})=>{
  const AxeBuilder=require('@axe-core/playwright').default;
  const routes=[
   ['au','wa','https://www.mycouncil.wa.gov.au/'],
   ['au','nt','https://nt.gov.au/community/local-councils-remote-communities-and-homelands/find-your-council'],
   ['au','act','https://www.parliament.act.gov.au/members/find'],
+  ['au','sa','https://www.ecsa.sa.gov.au/electoral-districts/council-boundaries?catid=11%3Aelectoral-districts&id=102%3Acouncil-websites&view=article'],
+  ['au','tas','https://www.justice.tas.gov.au/local-government/tasmanian-council-directory'],
   ['ca','qc','https://www.quebec.ca/gouvernement/portrait-quebec/repertoire-municipalites']
  ];
  const requests=[];
@@ -213,7 +215,7 @@ test('four new regional links are exact, accessible and only navigate when chose
    await page.selectOption('#finderLevel','state');
    await expect(page.locator('#directoryList').getByRole('link',{name:'Australia, ACT — Find members by suburb',exact:true})).toBeVisible();
   }
-  if(i===0||i===3){
+  if(i===0||region==='sa'||region==='tas'||region==='qc'){
    const result=await new AxeBuilder({page}).include('.quick-lookup').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
    expect(result.violations.filter(v=>['serious','critical'].includes(v.impact))).toEqual([]);
   }
@@ -265,4 +267,29 @@ test('additional municipal directories and NZ map-free alternative remain compac
   await expect(page.locator('body')).toHaveText('Synthetic local directory');
  }
  expect(external).toEqual(cases.map(r=>({url:r[3],method:'GET',body:null,referrer:undefined})));
+});
+
+test('Australia offers all six states and two mainland territories while preserving an unlisted-area fallback',async({page})=>{
+ await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+ const storage=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ await page.selectOption('#finderCountry','au');
+ const region=page.locator('#finderRegion');
+ expect(await region.locator('option').evaluateAll(nodes=>nodes.map(n=>[n.value,n.textContent]))).toEqual([
+  ['','Choose your area'],['act','Australian Capital Territory'],['nsw','New South Wales'],['nt','Northern Territory'],['qld','Queensland'],['sa','South Australia'],['tas','Tasmania'],['vic','Victoria'],['wa','Western Australia'],['other','My area is not listed']
+ ]);
+ await page.selectOption('#finderRegion','sa');
+ const sa=page.locator('#quickLocalRoutes li:visible a');
+ await expect(sa).toHaveAttribute('href','https://www.ecsa.sa.gov.au/electoral-districts/council-boundaries?catid=11%3Aelectoral-districts&id=102%3Acouncil-websites&view=article');
+ await expect(sa).toHaveAttribute('referrerpolicy','no-referrer');
+ await page.locator('#advancedDirectory > summary').click();await page.selectOption('#finderLevel','local');
+ await expect(page.locator('#directoryList').getByRole('link',{name:'Australia, South Australia — Council websites',exact:true})).toHaveAttribute('href',await sa.getAttribute('href'));
+ await page.selectOption('#finderRegion','tas');
+ const tas=page.locator('#quickLocalRoutes li:visible a');
+ await expect(tas).toHaveAttribute('href','https://www.justice.tas.gov.au/local-government/tasmanian-council-directory');
+ await expect(page.locator('#directoryList').getByRole('link',{name:'Australia, Tasmania — Council directory',exact:true})).toHaveAttribute('href',await tas.getAttribute('href'));
+ await page.selectOption('#finderRegion','other');await expect(page.locator('#quickLookupFallback')).toBeVisible();
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(storage);
 });
