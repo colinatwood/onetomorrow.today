@@ -755,6 +755,30 @@
       ],
       "href": "/why#whyAIReadiness",
       "linkText": "Read why AI readiness is urgent →"
+    },
+    {
+      "id": "shared-power-gap",
+      "branch": "shared",
+      "status": "proposed",
+      "label": "Shared plan",
+      "title": "Wealth, power and public voice",
+      "summary": "Close the gap between people who control resources and decisions and those who bear the consequences, without opposing enterprise or freedom.",
+      "keywords": [
+        "inequality",
+        "wealth",
+        "power",
+        "rich",
+        "poor",
+        "ownership",
+        "capture",
+        "lobbying",
+        "freedom",
+        "accountability",
+        "representation",
+        "voice"
+      ],
+      "href": "/why#whyPowerGap",
+      "linkText": "Read the case for closing the power gap →"
     }
   ]
 }
