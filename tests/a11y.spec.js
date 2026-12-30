@@ -21,7 +21,11 @@ test("topic lookup tolerates a typo and filters by status", async ({ page }) => 
   await page.getByRole("searchbox").fill("goverance");
   await expect(page.getByRole("heading", { name: "Governance and corrections" })).toBeVisible();
   await page.getByLabel("Work status").selectOption("proposed");
-  await expect(page.locator("[data-topic-count]")).toContainText("0 topics");
+  await expect(page.getByRole("heading", { name: "Governance and corrections" })).toBeHidden();
+  // The expanded proposed AI-readiness topic also matches “governance”.
+  await expect(page.getByRole("heading", { name: "Preparing for AGI and responsible AI" })).toBeVisible();
+  const visible = page.locator("[data-topic-card]:not([hidden])");
+  expect(await visible.evaluateAll(cards => cards.every(card => card.dataset.status === "proposed"))).toBe(true);
 });
 
 test("mobile horizon diagrams provide a visible exploration cue", async ({ page }) => {
