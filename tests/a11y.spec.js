@@ -73,8 +73,9 @@ test('directory filters announce results and remain usable if templates fail', a
   await expect(page.getByLabel('Country or territory')).toBeEnabled();
   await page.getByLabel('Country or territory').selectOption('gb');
   await page.getByLabel('Level of government').selectOption('local');
-  await expect(page.locator('#finderAdvice')).toContainText('starting point shown');
+  await expect(page.locator('#finderAdvice')).toContainText('2 starting points shown');
   await expect(page.getByRole('link', { name: 'United Kingdom — Find your local council', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'United Kingdom — Find your local councillors', exact: true })).toBeVisible();
   await expect(page.locator('#composerTemplateStatus')).toContainText('could not load');
   await expect(page.locator('#composerStatus')).toHaveAttribute('role','status');
   await page.locator('#composerRecipient').fill('office@example.gov');
