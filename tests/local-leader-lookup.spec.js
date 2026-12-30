@@ -24,7 +24,7 @@ test('simple local leader lookup starts with only country, no address capture, a
  await expect(page.locator('#quickLookupStatus')).toContainText('starting point');
  const raw=await page.locator('#quickMailto').getAttribute('href');const mail=new URL(raw);
  expect(mail.protocol).toBe('mailto:');expect(mail.pathname).toBe('');expect([...mail.searchParams.keys()]).toEqual(['subject','body']);
- await country.selectOption('au');await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(2);
+ await country.selectOption('au');await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(3);
  await expect(page.locator('#quickLocalRoutes li:visible').first()).toContainText('NSW');
  await country.selectOption('other');await expect(page.locator('#quickLookupFallback')).toBeVisible();
  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
@@ -43,7 +43,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(7);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(11);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -58,4 +58,70 @@ test('simple controls fit narrow larger text and only advanced deep link opens e
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await page.goto('/find-representatives#composeTitle');await expect(page.locator('#advancedComposer')).toHaveAttribute('open','');
  await expect(page.locator('#composer')).toBeVisible();
+});
+
+const addedRoutes=[
+ ['ie','Ireland · Find your local authority','Ireland — Find your local authority','https://www.localgov.ie/find-my-local-authority'],
+ ['nl','Netherlands · Municipal directory','Netherlands — Municipal directory','https://organisaties.overheid.nl/Gemeenten/'],
+ ['za','South Africa · Find a municipality','South Africa — Provincial and local government directory','https://www.gov.za/about-government/contact-directory/provincial-local-government'],
+ ['au','Australia (Queensland) · Council lookup','Australia, Queensland — Local government directory','https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory/search-the-local-government-directory']
+];
+
+test('expanded local directory routes use private static handoffs with clear jurisdiction and consistent advanced results',async({page,context})=>{
+ const requests=[];
+ await context.route('**/*',route=>{
+  const req=route.request();
+  if(new URL(req.url()).hostname!=='127.0.0.1'){
+   requests.push({url:req.url(),method:req.method(),body:req.postData(),referrer:req.headers().referer});
+   return route.fulfill({status:200,body:'Synthetic official directory'});
+  }
+  return route.continue();
+ });
+ for(const [code,quick,advanced,url] of addedRoutes){
+  await page.goto('/find-representatives');
+  const storage=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+  await page.setViewportSize({width:320,height:667});
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+  await page.selectOption('#finderCountry',code);
+  const link=page.locator('#quickLocalRoutes').getByRole('link',{name:quick,exact:true});
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href',url);
+  await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(code==='au'?3:1);
+  await expect(page.locator('#quickLookupFallback')).toBeHidden();
+  await page.locator('#advancedDirectory > summary').click();
+  await page.selectOption('#finderLevel','local');
+  const counterpart=page.locator('#directoryList').getByRole('link',{name:advanced,exact:true});
+  await expect(counterpart).toBeVisible();
+  await expect(counterpart).toHaveAttribute('href',url);
+  await expect(counterpart).toHaveAttribute('referrerpolicy','no-referrer');
+  await expect(page.locator('#noDirectorySuggestion')).toBeHidden();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(storage);
+  expect(requests.length).toBe(addedRoutes.findIndex(r=>r[0]===code));
+  await link.click();
+  await expect(page.locator('body')).toHaveText('Synthetic official directory');
+ }
+ expect(requests).toEqual(addedRoutes.map(r=>({url:r[3],method:'GET',body:null,referrer:undefined})));
+});
+
+test('every quick local link has a corresponding advanced local result and no-script route',async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});
+ try{
+  const page=await context.newPage();
+  await page.goto('http://127.0.0.1:4173/find-representatives');
+  const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
+  expect(quick).toHaveLength(11);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(9);
+  await page.locator('#advancedDirectory > summary').click();
+  const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
+  for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
+  for(const [,name,,url] of addedRoutes){
+   const link=page.locator('#quickLocalRoutes').getByRole('link',{name,exact:true});
+   await expect(link).toBeVisible();
+   await expect(link).toHaveAttribute('href',url);
+   await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ }finally{await context.close()}
 });

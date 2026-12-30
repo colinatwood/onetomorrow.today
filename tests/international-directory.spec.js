@@ -35,7 +35,10 @@ test('new national directories filter locally, preserve fallback, disclose disab
   await expect(page.locator('#composerRecipient')).toHaveValue('');
   await page.selectOption('#finderLevel','local');
   await expect(link).toBeHidden();
-  await expect(page.locator('#noDirectorySuggestion')).toBeVisible();
+  if (['ie','nl'].includes(item.country)) {
+   await expect(page.locator('#noDirectorySuggestion')).toBeHidden();
+   await expect(page.locator('#directoryList li:visible')).toHaveCount(1);
+  } else await expect(page.locator('#noDirectorySuggestion')).toBeVisible();
  }
  expect(external).toEqual([]);
  for(const item of routes.filter(r=>['ie','at','nl'].includes(r.country))){
