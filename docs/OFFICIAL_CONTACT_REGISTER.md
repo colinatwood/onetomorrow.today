@@ -73,3 +73,57 @@ Only a reviewed, accepted record should reach `review-contact-suggestion.js` and
 
 ### User-identified suggestions (December 30)
 New missing-contact/directory GitHub suggestions are prefixed `[User identified — not verified]`; they are public proposed sources, not entries recommended by the finder. Multiple independent users may supply corroborating official evidence. The AI-assisted route may check authority, exact jurisdiction/role and official public email against trustworthy sources, record dated evidence and conflicts, and prepare a candidate for review; AI output without evidence or multiple copies of the same source cannot verify a contact. Existing independent-review/promotion guard remains in force; no automated publication or collection is activated. Use public office data only, not residents' addresses, postal codes, lookup results, personal email addresses or message contents.
+
+### Offline evidence checks before independent review
+
+`node tools/check-contact-evidence.js /private/path/packet.json` is a local, read-only review aid. Use **only** manually selected, publicly published government office facts that a maintainer has independently vetted. Do not copy raw GitHub issue bodies, submitter identities, personalized search results or private correspondence into the packet. Keep packets out of the repository, hosted assets, logs and shared artifacts. The tool never fetches a URL, calls AI, contacts an official, saves evidence or changes the register. It returns only a status, date and counts. Input is capped at 48 KiB and eight source observations. Use the current UTC date; the 90-day freshness window is a conservative review rule, not an assurance that an office has not changed.
+
+An illustrative, deliberately fictional packet (the example is not a real office):
+
+```json
+{
+  "schema_version": 1,
+  "record": {
+    "id": "example-clerk",
+    "jurisdiction": "Example municipality",
+    "level": "Local",
+    "country_code": "us",
+    "role": "Council clerk",
+    "email": "office@example.gov"
+  },
+  "sources": [
+    {
+      "url": "https://example.gov/office",
+      "publisher": "example-municipality",
+      "checked_on": "2026-12-30",
+      "checklist": {
+        "official_authority": true,
+        "same_office": true,
+        "public_only": true,
+        "independent_origin": false
+      },
+      "observation": {
+        "jurisdiction": "Example municipality",
+        "level": "Local",
+        "country_code": "us",
+        "role": "Council clerk",
+        "email": "office@example.gov"
+      },
+      "excerpt": "Example municipality | Council clerk | office@example.gov"
+    }
+  ]
+}
+```
+
+Use stable, non-personal publisher IDs for the actual responsible publishing organization, not a reviewer, URL, or individual. Mark independent origin true only after examining whether another source simply reproduces the first; two departments on separate hosts can still share a source. Check that the official source concerns the exact office, not another office with the same name. A source with no complete observation can use `null` and remains insufficient. Supply a short single-line public excerpt containing bounded literal jurisdiction, role and email; the level, country, official authority, current role and independence still require human judgment. A conflicting observation must also have literal support. The deliberately narrow permalink rules exclude queries, fragments, encoded paths, credentials, alternate ports and obvious local hosts; they do not establish that a domain is official, safe to fetch or free of sensitive path content.
+
+| Status | Meaning |
+| --- | --- |
+| pending | No sources supplied. |
+| insufficient | No adequately distinct, current, supporting pair. |
+| conflicting | At least one current vetted observation for the same office differs. Stop and reconcile before review, even if other sources agree. |
+| corroborated-candidate | At least two current supporting evidence groups have different asserted publisher IDs and distinct hosts (not parent/subdomain), both with asserted independent origins. Candidate only. |
+
+Identical normalized excerpts and canonical URL duplicates are grouped, including linked mirrors; ambiguous attribution within a group disqualifies it from corroboration. Older observations are counted separately and never treated as current evidence; inspect aging or conflicting material manually. Literal checks are conservative: they may reject legitimate material using aliases, punctuation or different language. Do not weaken the checks to force a match. No result authenticates a publisher, verifies factual truth, proves independent users or establishes the authority of a reviewer. A single authoritative source independently reviewed by two actual people may still be appropriate for the existing human review route; the candidate checker does not replace that route or equate a second source with a second person. AI-assisted assessments remain advisory and must undergo the same factual review. All outputs are non-publishable, even if the status is corroborated-candidate.
+
+Next: verify actual authenticated maintainer review and an evidence-supported review process before any real contact promotion. Preserve the existing two-reviewer controls; if there is unresolved disagreement, uncertain authority, missing evidence or an unverified user suggestion, leave the public record unverified. No live provider, ingestion or automatic publication is enabled, and the six existing unverified contacts are unchanged.
