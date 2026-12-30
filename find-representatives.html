@@ -11,11 +11,12 @@
   <link rel="icon" href="/assets/logo-120.png">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/script.js?v=compact-masthead-20261230"></script>
-  <script defer src="/assets/representative-composer-v12.js"></script>
+  <script defer src="/assets/representative-composer-v13.js"></script>
   <script defer src="/assets/contact-status-v2.js"></script>
   <script defer src="/assets/direct-representative-send-v1.js"></script>
 <link rel="stylesheet" href="/assets/resources-v1.css">
 <link rel="stylesheet" href="/assets/direct-representative-send-v1.css">
+<link rel="stylesheet" href="/assets/directory-levels-v1.css">
   <link rel="stylesheet" href="/assets/header-v5.css">
   <link rel="stylesheet" href="/assets/text-reflow-v1.css">
 </head>
@@ -33,6 +34,15 @@
     <label for="finderLevel">Level of government</label>
     <select id="finderLevel" disabled aria-describedby="finderAdvice"><option value="local">Local or municipal</option><option value="state">State, province, territory or devolved parliament</option><option value="regional">Regional or cross-border</option><option value="national">National</option><option value="global">Global or international</option></select>
     <p id="finderAdvice" role="status">All listed directories are shown below. Country and level filters require JavaScript.</p>
+    <div id="finderOtherLevels" hidden>
+      <p>Other directory levels are listed for this country. Choose one only if it is relevant to your concern.</p>
+      <div class="finder-level-actions">
+        <button id="finderTry-local" type="button" class="button button-secondary" hidden>See local directories</button>
+        <button id="finderTry-state" type="button" class="button button-secondary" hidden>See state or provincial directories</button>
+        <button id="finderTry-regional" type="button" class="button button-secondary" hidden>See regional directories</button>
+        <button id="finderTry-national" type="button" class="button button-secondary" hidden>See national directories</button>
+      </div>
+    </div>
     <p id="contactResultsLink" hidden><a href="#public-contact-register" id="openContactResults">View matching office contacts</a> (check each office’s jurisdiction and review status).</p>
     <ul id="directoryList">
       <li data-directory data-countries="us" data-levels="state"><a href="https://www.legislature.maine.gov/house/house/MemberProfiles/ContactYourLegislator" referrerpolicy="no-referrer">United States, Maine — Contact your legislator</a> (Maine state House and Senate contact guidance; verify district and current office) · <a href="https://github.com/colinatwood/onetomorrow.today/issues/new?template=directory-check.yml" aria-label="Check this directory: United States, Maine — Contact your legislator" referrerpolicy="no-referrer">Check this</a></li>
