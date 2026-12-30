@@ -1,0 +1,50 @@
+const {test,expect}=require('@playwright/test');
+const template=require('../assets/outreach-templates-v5.json').templates[0];
+
+test('restore the selected template without clearing the office or community',async({page})=>{
+  const requests=[];page.on('request',r=>requests.push({url:r.url(),method:r.method(),body:r.postData()}));
+  await page.setViewportSize({width:320,height:667});
+  await page.goto('/find-representatives');
+  const stage=page.locator('#composerStage');
+  await expect(stage).toHaveValue(template.id);
+  await page.locator('#finderCountry').selectOption('us');
+  await page.locator('#finderLevel').selectOption('national');
+  await page.locator('#composerPlace').fill('Synthetic community');
+  await page.locator('#composerRecipient').fill('office@example.gov');
+  await page.locator('#composerSubject').fill('Synthetic subject');
+  await page.locator('#composerMessage').fill('Synthetic draft');
+  const restore=page.getByRole('button',{name:'Restore selected template'});
+  await expect(restore).toBeVisible();
+  await expect(restore).toBeEnabled();
+  page.once('dialog',dialog=>dialog.dismiss());
+  await restore.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#composerMessage')).toHaveValue('Synthetic draft');
+  await expect(page.locator('#composerSubject')).toHaveValue('Synthetic subject');
+  await expect(page.locator('#composerStatus')).toContainText('Your draft was kept');
+  page.once('dialog',dialog=>dialog.accept());
+  await restore.click();
+  await expect(page.locator('#composerMessage')).toHaveValue(template.paragraphs.join('\n\n'));
+  await expect(page.locator('#composerSubject')).toHaveValue(template.subject);
+  await expect(page.locator('#composerPlace')).toHaveValue('Synthetic community');
+  await expect(page.locator('#composerRecipient')).toHaveValue('office@example.gov');
+  await expect(page.locator('#finderCountry')).toHaveValue('us');
+  await expect(page.locator('#finderLevel')).toHaveValue('national');
+  await expect(stage).toHaveValue(template.id);
+  await expect(page.locator('#composeEmail')).toBeVisible();
+  expect(requests.every(r=>r.method==='GET'&&r.body===null&&!r.url.includes('Synthetic'))).toBe(true);
+  await page.locator('#clearComposer').click();
+  await expect(restore).toBeDisabled();
+  await expect(page.locator('#composerMessage')).toHaveValue('');
+  await stage.selectOption(template.id);
+  await expect(restore).toBeEnabled();
+});
+
+test('blocked composer script exposes the downloadable manual fallback',async({page})=>{
+  await page.route('**/assets/representative-composer-v*.js',r=>r.abort());
+  await page.goto('/find-representatives');
+  await expect(page.locator('#composer')).toBeHidden();
+  await expect(page.locator('#composerFallback')).toBeVisible();
+  await expect(page.getByRole('link',{name:'Download the local template'})).toBeVisible();
+  await expect(page.locator('#finderCountry')).toBeDisabled();
+});

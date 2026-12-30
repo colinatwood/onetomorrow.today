@@ -42,3 +42,8 @@ The conversation, adaptive-decision and local-government guides contain five, si
 ### Topic lookup controls: 30 December 2026
 
 The Work status selector contained ten unrelated language options, which returned no matching topics. Restrict the selector to the four supported values; reset an unsupported URL status to All. Search, Clear, branch buttons and status stay disabled until their listeners are initialized; a visible explanation and the full 34-topic list remain available when script execution is unavailable. Verify combined branch/status filtering, reset and keyboard focus, and the full list with both script blocking and JavaScript disabled. No new request, data collection, topic or language claim is introduced. Independent reader and real-device review remain open.
+
+
+### Restore an edited representative template: 30 December 2026
+
+The single available template could not be re-selected using the native selector after an edit, without first clearing the entire form (including the chosen recipient and region). Add a separate Restore selected template action only after templates load. Confirm before replacing edited subject/message, preserve office, region and directory filters, and keep the manual draft and downloadable template if the script is blocked. The action changes local fields only; it does not send or copy anything. Automated keyboard, rejection, acceptance, preserved-field and blocked-script tests use synthetic draft data only; no human usability or delivery claim.
