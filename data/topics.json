@@ -685,6 +685,76 @@
       ],
       "href": "/responses#mycity-case",
       "linkText": "Read the public decision case →"
+    },
+    {
+      "id": "shared-peace-cooperation",
+      "branch": "shared",
+      "status": "proposed",
+      "label": "Shared plan",
+      "title": "Peace and international cooperation",
+      "summary": "Reduce avoidable armed conflict through diplomacy, accountable budgets, shared resilience and direct communication across borders.",
+      "keywords": [
+        "war",
+        "wars",
+        "peace",
+        "diplomacy",
+        "conflict",
+        "military",
+        "propaganda",
+        "security",
+        "cooperation"
+      ],
+      "href": "/why#whyPeace",
+      "linkText": "Read the case for peace →"
+    },
+    {
+      "id": "today-fossil-transition",
+      "branch": "today",
+      "status": "proposed",
+      "label": "Today",
+      "title": "Fossil fuels and a fair energy transition",
+      "summary": "Reduce greenhouse emissions from coal, petroleum and natural gas while protecting reliable, affordable energy and affected workers.",
+      "keywords": [
+        "climate",
+        "fossil",
+        "fuels",
+        "coal",
+        "oil",
+        "petroleum",
+        "natural",
+        "gas",
+        "methane",
+        "energy",
+        "emissions",
+        "renewables",
+        "pollution"
+      ],
+      "href": "/why#whyClimate",
+      "linkText": "Read why climate action cannot wait →"
+    },
+    {
+      "id": "today-agi-readiness",
+      "branch": "today",
+      "status": "proposed",
+      "label": "Today",
+      "title": "Preparing for AGI and responsible AI",
+      "summary": "Plan rules, transition protections, safety evaluation and public appeals before more powerful AI changes society.",
+      "keywords": [
+        "agi",
+        "ai",
+        "artificial",
+        "general",
+        "intelligence",
+        "policy",
+        "governance",
+        "planning",
+        "safety",
+        "risk",
+        "readiness",
+        "jobs"
+      ],
+      "href": "/why#whyAIReadiness",
+      "linkText": "Read why AI readiness is urgent →"
     }
   ]
 }
