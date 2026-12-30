@@ -16,14 +16,70 @@ test('homepage and finder link to a clear response-based plan without sending or
   const link=panel.getByRole('link',{name:'Open follow-up email'});await expect(link).toBeVisible();
   const u=new URL(await link.getAttribute('href'));expect(u.protocol).toBe('mailto:');expect(u.pathname).toBe('');expect([...u.searchParams.keys()]).toEqual(['subject','body']);
   await panel.getByText('Read or copy the follow-up draft',{exact:true}).click();
-  const paras=await panel.locator('.followup-draft p').allTextContents();expect(u.searchParams.get('subject')).toBe(paras[0].replace(/^Subject:\s*/,''));expect(u.searchParams.get('body')).toBe(paras.slice(1).join('\n\n'));
+  const paras=await panel.locator('#no-reply .followup-draft p').allTextContents();expect(u.searchParams.get('subject')).toBe(paras[0].replace(/^Subject:\s*/,''));expect(u.searchParams.get('body')).toBe(paras.slice(1).join('\n\n'));
   await expect(panel.getByRole('heading',{name:'Make the next step measurable'})).toBeVisible();
   await expect(panel).toContainText('Example, not an existing pilot');
   await expect(panel.locator('form,input,textarea')).toHaveCount(0);
-  const downloadPromise=p.waitForEvent('download');await panel.getByRole('link',{name:'Download the private next-step worksheet (text)'}).click();const dl=await downloadPromise;expect(dl.suggestedFilename()).toBe('local-action-next-step-v1.txt');expect(await dl.failure()).toBeNull();await dl.delete();
+  const downloadPromise=p.waitForEvent('download');await panel.getByRole('link',{name:'Download the private next-step worksheet (text)'}).click();const dl=await downloadPromise;expect(dl.suggestedFilename()).toBe('local-action-next-step-v2.txt');expect(await dl.failure()).toBeNull();await dl.delete();
   expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await p.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await p.goto('http://127.0.0.1:4173/find-representatives');await expect(p.getByRole('link',{name:'After sending: next steps'})).toHaveAttribute('href','/local-government#afterContact');
   expect(requests.every(r=>new URL(r.url).hostname==='127.0.0.1'&&r.method==='GET'&&r.body===null)).toBe(true);
  }finally{await ctx.close()}
+});
+
+test('participation choices and evidence guide are compact, keyboard-accessible and available without scripts',async({browser})=>{
+ const fs=require('node:fs');
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667},acceptDownloads:true});
+ const p=await c.newPage();const external=[];
+ await c.route('**/*',route=>{const r=route.request();if(new URL(r.url()).hostname!=='127.0.0.1'){external.push({url:r.url(),method:r.method(),body:r.postData(),referrer:r.headers().referer});return route.fulfill({status:200,body:'Synthetic council guidance'});}return route.continue();});
+ const sources=[
+  ['Ask a question at a public meeting','https://www.valeofglamorgan.gov.uk/en/our_council/Council-Structure/Public-Participation-at-Council-Meetings.aspx','advance registration'],
+  ['Bring a community group into the discussion','https://www.localgov.ie/services/community','Groups, rather than individuals'],
+  ['Respond to an existing public consultation','https://www.westlanddc.govt.nz/have-your-say/consultations-engagement/','including contact details']
+ ];
+ try{
+  for(const [i,[label,url,caveat]] of sources.entries()){
+   await p.goto('http://127.0.0.1:4173/local-government#participateLocally');
+   const cards=p.locator('.participation-card');
+   await expect(cards).toHaveCount(3);await expect(p.locator('.participation-card[open]')).toHaveCount(0);
+   await expect(p.locator('#participateLocally')).toBeVisible();
+   await expect(p.getByRole('heading',{name:'Find a way to take part'})).toBeVisible();
+   const summary=cards.locator('summary').filter({hasText:label});
+   expect((await summary.boundingBox()).height).toBeGreaterThanOrEqual(44);
+   await summary.focus();await p.keyboard.press('Enter');await expect(cards.nth(i)).toHaveAttribute('open','');
+   await expect(cards.nth(i)).toContainText(caveat);
+   await expect(cards.nth(i)).toContainText('Do:');
+   const link=cards.nth(i).locator('a');await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+   expect(external).toHaveLength(i);
+   await link.click();await expect(p.locator('body')).toHaveText('Synthetic council guidance');
+  }
+  expect(external).toEqual(sources.map(r=>({url:r[1],method:'GET',body:null,referrer:undefined})));
+  await p.goto('http://127.0.0.1:4173/local-government#decisionEvidenceTitle');
+  const proof=p.locator('#decisionEvidence');await expect(proof).not.toHaveAttribute('open','');
+  await proof.locator('summary').click();
+  for(const stage of ['Proposed:','Approved:','Implemented:','Measured:'])await expect(proof.getByText(stage,{exact:true})).toBeVisible();
+  await expect(proof).toContainText('record the result as unknown');
+  await expect(proof).toContainText('explicit public acknowledgement');
+  await expect(p.locator('.followup-panel form,.followup-panel input,.followup-panel textarea')).toHaveCount(0);
+  const downloadPromise=p.waitForEvent('download');await p.getByRole('link',{name:'Download the private next-step worksheet (text)'}).click();const d=await downloadPromise;
+  expect(d.suggestedFilename()).toBe('local-action-next-step-v2.txt');
+  const worksheet=fs.readFileSync(await d.path(),'utf8');expect(worksheet).toContain('PUBLIC EVIDENCE CHECK');expect(worksheet).toContain('Missing evidence / unknown status');expect(worksheet).toContain('public-record rules');await d.delete();
+ }finally{await c.close()}
+});
+
+test('open participation and evidence disclosures remain legible and accessible with enlarged mobile text',async({page})=>{
+ const AxeBuilder=require('@axe-core/playwright').default;
+ await page.setViewportSize({width:320,height:667});
+ await page.goto('/local-government#participateLocally');
+ const store=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+ for(const summary of await page.locator('.participation-card summary,#decisionEvidence summary').all())await summary.click();
+ await expect(page.locator('.participation-card[open]')).toHaveCount(3);
+ const boxes=await page.locator('.participation-card a,.participation-card summary,#decisionEvidence summary').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
+ for(const b of boxes){expect(b.left).toBeGreaterThanOrEqual(0);expect(b.right).toBeLessThanOrEqual(321);}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(store);
+ const results=await new AxeBuilder({page}).include('.followup-panel').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+ expect(results.violations.filter(v=>['serious','critical'].includes(v.impact))).toEqual([]);
 });
