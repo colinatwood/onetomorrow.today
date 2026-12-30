@@ -43,10 +43,10 @@ const rendered = data.records.map(record => {
 const cards = levels.map(level => {
   const records = rendered.filter((_, index) => data.records[index].level === level);
   const groupId = 'level-' + level.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
-  return '<section aria-labelledby="' + groupId + '"><h2 id="' + groupId + '">' + escape(level) + '</h2>' + (records.length ? records.join('\n') : '<p>No verified records are available yet.</p>') + '</section>';
+  return '<section aria-labelledby="' + groupId + '"><h2 id="' + groupId + '" tabindex="-1">' + escape(level) + '</h2>' + (records.length ? records.join('\n') : '<p>No verified records are available yet.</p>') + '</section>';
 }).join('\n');
 if (!source.includes(begin) || !source.includes(end)) throw Error('Tracker render markers missing');
-const nav = '<nav aria-label="Government levels"><p>Jump to a level</p><ul>' + levels.map(level => { const id = 'level-' + level.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, ''); const count = data.records.filter(record => record.level === level).length; return '<li><a href="#' + id + '">' + escape(level) + ' (' + count + ')</a></li>'; }).join('') + '</ul></nav>';
+const nav = '<details class="page-sections" lang="en"><summary id="page-sections">Jump to a government level</summary><nav aria-label="Government levels"><ul>' + levels.map(level => { const id = 'level-' + level.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, ''); const count = data.records.filter(record => record.level === level).length; return '<li><a href="#' + id + '">' + escape(level) + ' (' + count + ')</a></li>'; }).join('') + '</ul></nav></details>';
 const replacement = begin + '\n' + nav + '\n' + cards + '\n    ' + end;
 fs.writeFileSync(file, source.slice(0,source.indexOf(begin)) + replacement + source.slice(source.indexOf(end)+end.length));
 console.log('Rendered ' + data.records.length + ' sourced government records.');
