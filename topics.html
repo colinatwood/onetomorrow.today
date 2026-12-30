@@ -22,7 +22,7 @@
   <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
-  <script defer src="/script.js?v=compact-masthead-20261230"></script>
+  <script defer src="/script.js?v=topic-lookup-20261230"></script>
 <link rel="stylesheet" href="/assets/resources-v1.css">
   <link rel="stylesheet" href="/assets/header-v5.css">
   <link rel="stylesheet" href="/assets/text-reflow-v1.css">
@@ -39,17 +39,17 @@
     <section class="content wide-content topic-lookup" aria-labelledby="lookupTitle">
       <div class="topic-search-panel">
         <label for="topicSearch"><span class="charter-kicker">Topic lookup</span><strong id="lookupTitle">What do you want to understand?</strong></label>
-        <div class="topic-search-row"><input id="topicSearch" type="search" inputmode="search" autocomplete="off" placeholder="Try jobs, consent, privacy, life support, education…" data-topic-search><button class="button button-secondary" type="button" data-topic-clear>Clear</button></div>
+        <div class="topic-search-row"><input id="topicSearch" type="search" inputmode="search" autocomplete="off" placeholder="Try jobs, consent, privacy, life support, education…" data-topic-search disabled><button class="button button-secondary" type="button" data-topic-clear disabled>Clear</button></div>
         <div class="topic-filter-row" role="group" aria-label="Filter by branch">
-          <button type="button" class="topic-filter is-active" data-topic-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="topic-filter" data-topic-filter="today" aria-pressed="false">Today</button>
-          <button type="button" class="topic-filter" data-topic-filter="tomorrow" aria-pressed="false">Tomorrow</button>
-          <button type="button" class="topic-filter" data-topic-filter="future" aria-pressed="false">Future</button>
-          <button type="button" class="topic-filter" data-topic-filter="shared" aria-pressed="false">Shared plan</button>
+          <button type="button" class="topic-filter is-active" data-topic-filter="all" aria-pressed="true" disabled>All</button>
+          <button type="button" class="topic-filter" data-topic-filter="today" aria-pressed="false" disabled>Today</button>
+          <button type="button" class="topic-filter" data-topic-filter="tomorrow" aria-pressed="false" disabled>Tomorrow</button>
+          <button type="button" class="topic-filter" data-topic-filter="future" aria-pressed="false" disabled>Future</button>
+          <button type="button" class="topic-filter" data-topic-filter="shared" aria-pressed="false" disabled>Shared plan</button>
         </div>
         <label class="topic-status-label" for="topicStatus">Work status</label>
-        <select id="topicStatus" data-topic-status-filter><option value="all">All statuses</option><option value="proposed">Proposed</option><option value="researching">Researching</option><option value="active">Active</option><option lang="bn" value="bn">বাংলা (partial)</option><option lang="ur" value="ur">اردو (partial)</option><option lang="ru" value="ru">Русский (partial)</option><option lang="ja" value="ja">日本語 (partial)</option><option lang="pcm" value="pcm">Naijá (partial)</option><option lang="ar-EG" value="ar-EG">مصري (partial)</option><option lang="mr" value="mr">मराठी (partial)</option><option lang="vi" value="vi">Tiếng Việt (partial)</option><option lang="te" value="te">తెలుగు (partial)</option><option lang="ha" value="ha">Hausa (partial)</option></select>
-        <noscript><p class="form-note">Search and filters require JavaScript. Every topic remains listed below so you can browse normally.</p></noscript>
+        <select id="topicStatus" data-topic-status-filter disabled><option value="all">All statuses</option><option value="proposed">Proposed</option><option value="researching">Researching</option><option value="active">Active</option></select>
+        <p class="form-note" data-topic-fallback>Search and filters are unavailable until the page script loads. All topics are listed below; you can also use your browser’s Find in Page.</p>
         <p class="topic-count" data-topic-count aria-live="polite">34 topics shown</p>
       </div>
       <div class="topic-grid" data-topic-grid>
@@ -88,7 +88,7 @@
         <article class="topic-card" data-topic-card data-branch="tomorrow" data-status="proposed" data-keywords="consent choice freedom refusal adaptation non-ai"><div class="topic-card-meta"><span>Tomorrow</span><span class="status-pill status-proposed">Proposed</span></div><h2>Freedom to refuse technology</h2><p>Ask who can decline, delay, negotiate or leave without losing essentials or facing retaliation.</p><p class="topic-related"><strong>Related:</strong> <a href="/tomorrow#principles">AI choice and responsibility</a> · <a href="/tomorrow#entityBoundaries">Consent and safe disconnection</a></p><a class="topic-primary-link" href="/tomorrow#voluntary-adaptation">Explore voluntary adaptation →</a></article>
         <article class="topic-card" data-topic-card data-branch="shared" data-status="researching" data-keywords="government ai mycity budget audit public accountability"><div class="topic-card-meta"><span>Shared plan</span><span class="status-pill status-researching">Researching</span></div><h2>Public AI decisions: MyCity case</h2><p>Compare the historical closure, planned budget changes, access alternatives and open evidence questions.</p><p class="topic-related"><strong>Related:</strong> <a href="/plan#articlesTitle">Privacy and digital rights</a> · <a href="/plan#planIntegrityTitle">Anti-corruption and transparency</a></p><a class="topic-primary-link" href="/responses#mycity-case">Read the public decision case →</a></article>
       </div>
-      <div class="topic-empty" data-topic-empty hidden><h2>No matching topic yet.</h2><p>Try a broader word, clear the branch filter, or <a href="/start-here">take action</a>.</p></div>
+      <div class="topic-empty" data-topic-empty hidden><h2>No matching topic yet.</h2><p>Try a broader word, use Clear to reset all filters, or <a href="/start-here">take action</a>.</p></div>
     </section>
   </main>
 </body>
