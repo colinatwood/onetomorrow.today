@@ -22,3 +22,12 @@
 /robots.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+
+/assets/today-problem-cloud.svg
+  Content-Type: image/svg+xml
+
+/assets/tomorrow-problem-cloud.svg
+  Content-Type: image/svg+xml
+
+/assets/future-problem-cloud.svg
+  Content-Type: image/svg+xml
