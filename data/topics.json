@@ -779,6 +779,31 @@
       ],
       "href": "/why#whyPowerGap",
       "linkText": "Read the case for closing the power gap →"
+    },
+    {
+      "id": "today-global-popular-sovereignty",
+      "branch": "today",
+      "status": "proposed",
+      "label": "Today",
+      "title": "Global popular sovereignty and representative democracy",
+      "summary": "A peaceful lawful transition to democratic authority held by people worldwide, with limited responsibilities at global, national, provincial and local levels.",
+      "keywords": [
+        "sovereignty",
+        "global",
+        "democracy",
+        "representative",
+        "elections",
+        "national",
+        "provincial",
+        "municipal",
+        "local",
+        "charter",
+        "constitution",
+        "power",
+        "subsidiarity"
+      ],
+      "href": "/today#sovereigntyTitle",
+      "linkText": "Explore the democratic transition →"
     }
   ]
 }

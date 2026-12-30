@@ -9,7 +9,7 @@ const pages = {
   "/": /shouldn’t have to fear/i,
   "/start-here": /Start with one decision/i,
   "/direction": /What should progress feel like/i,
-  "/today": /Global economic shift in the age of AGI/i,
+  "/today": /From national to global sovereignty/i,
   "/tomorrow": /Entity consideration/i,
   "/future": /Ark creation/i,
   "/topics": /Searchable topic index/i,

@@ -195,7 +195,7 @@ function checkNewsGovernance() {
 
 function checkThreeHorizonArchitecture() {
   const required = {
-    "today.html": ["Global economic shift in the age of AGI", "economic transition"],
+    "today.html": ["From national to global sovereignty", "Global economic shift in the age of AGI", "representative democracy", "economic transition"],
     "tomorrow.html": ["Entity consideration", "cybernetics", "voluntary"],
     "future.html": ["Ark creation", "life support", "conventional operator controls"]
   };
