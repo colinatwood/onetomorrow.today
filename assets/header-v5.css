@@ -1,0 +1,201 @@
+/* Compact masthead: brand and two tools, then the three horizons.
+   Native details keeps the complete menu usable without JavaScript. */
+.site-header.mast {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  min-width: 0;
+  padding-block: .65rem;
+  z-index: 60;
+}
+.site-header .header-primary {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  min-width: 0;
+}
+.site-header .brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  margin-inline-end: auto;
+  gap: .4em;
+  font-size: clamp(1rem, 3.3vw, 1.25rem);
+  letter-spacing: -.035em;
+  text-decoration: none;
+  color: inherit;
+}
+.site-header .brand svg { width: 1.7em; flex: none; }
+.site-header .site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  order: initial;
+  gap: .25rem;
+  max-width: 100%;
+  min-width: 0;
+  width: auto;
+  overflow: visible;
+  padding: 0;
+}
+.site-header .site-nav a,
+.site-header .share-button,
+.site-header .header-options summary {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  padding: .35rem .65rem;
+  max-width: 100%;
+}
+.site-header .site-nav a { white-space: normal; overflow-wrap: anywhere; text-align: center; }
+.site-header .share-button, .site-header .header-options summary {
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+  background: transparent;
+  color: inherit;
+  flex-shrink: 0;
+  font: 600 .9rem/1.2 var(--sans, Inter, Arial, sans-serif);
+  cursor: pointer;
+}
+.site-header .share-button:disabled { opacity: .55; cursor: default; }
+.site-header .share-button::before { content: none; }
+.site-header .header-icon {
+  display: block;
+  inline-size: 22px;
+  block-size: 22px;
+  flex: none;
+}
+.site-header .header-options { position: static; margin: 0; border: 0; padding: 0; flex: none; }
+.site-header .header-options summary { list-style: none; }
+.site-header .header-options summary::-webkit-details-marker { display: none; }
+.site-header .header-options summary::marker { content: ""; }
+.site-header .header-options[open] summary { outline: 2px solid currentColor; outline-offset: 1px; }
+.site-header .header-options .header-options-content {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 100%;
+  z-index: 65;
+  inline-size: min(28rem, 100%);
+  max-height: 60vh;
+  max-height: 60dvh;
+  overflow-y: auto;
+  padding: 1rem;
+  border: 1px solid #103c3770;
+  border-radius: .75rem;
+  background: #faf7ed;
+  color: #103c37;
+  box-shadow: 0 .5rem 1.5rem #103c372a;
+  overflow-wrap: anywhere;
+}
+.site-header .header-options-content strong, .site-header .header-options-content label,
+.site-header .header-options-content p { color: inherit; }
+.site-header .header-menu-links { border-bottom: 1px solid currentColor; margin-bottom: .7rem; }
+.site-header .header-menu-links a { display: flex; align-items:center; min-height: 44px; padding: .4rem; color: inherit; }
+.site-header .header-menu-title { display: block; margin-block: .5rem; font-size: 1rem; }
+.site-header .header-options-content label { display: block; margin-block: .4rem; }
+.site-header .header-options-content select { width: 100%; max-width: 100%; min-height:44px; background:#fff; color:#103c37; border:1px solid currentColor; }
+.site-header .header-toggles, .site-header .header-policies { display:flex; flex-wrap:wrap; gap:.4rem; max-width:100%; margin-top:.65rem; }
+.site-header .header-toggles .toggle { min-height:44px; max-width:100%; color:inherit; border:1px solid currentColor; }
+.site-header .header-policies { border-top: 1px solid currentColor; padding-block-start:.45rem; font-size:.9em; }
+.site-header .header-policies a { padding: .45rem; min-height:44px; display:inline-flex; align-items:center; color:inherit; }
+.site-header .header-options-content .form-note { margin-block:.5rem; }
+body.high-contrast .site-header .header-options-content { background:#fff; color:#000; border-color:#000; }
+body.high-contrast .site-header .header-options-content :is(select, .toggle) { color:#000; background:#fff; }
+.site-header :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.site-header .toggle[aria-pressed="true"]:not(:disabled), .topic-filter[aria-pressed="true"]:not(:disabled) {
+  text-decoration: underline 2px;
+  text-underline-offset: .22em;
+}
+.site-header .header-menu-links a[aria-current="page"] { text-decoration: underline 2px; }
+@media (forced-colors: active) {
+  .site-header .site-nav a[aria-current="page"] { text-decoration: underline 2px; text-underline-offset:.22em; }
+  .site-header .site-nav a[aria-current="page"]::after { content:none; }
+}
+@media (max-width: 700px) {
+  .site-header.mast {
+    grid-template-columns: minmax(0, 1fr);
+    gap:.2rem;
+    padding-block:.35rem;
+  }
+  .site-header .brand { font-size:1.08rem; }
+  .site-header .site-nav {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap: .25rem;
+    width:100%;
+    font-size:.95em;
+  }
+  .site-header .site-nav a { width:100%; padding:.3rem .2rem; }
+  .site-header .share-button, .site-header .header-options summary { width:44px; padding:.35rem; }
+  /* The SVG stays visible in system forced colors; the label remains accessible. */
+  .site-header .header-action-label {
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+    clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; overflow:hidden; border:0;
+  }
+  .site-header .share-status:not(:empty) {
+    position:absolute; inset-block-start: .35rem; inset-inline-end: 6.3rem;
+    z-index:70; width:auto; height:auto; margin:0; padding:.4rem .55rem;
+    clip:auto; clip-path:none; white-space:normal; overflow-wrap:anywhere;
+    max-width:calc(100% - 7rem); color:#fff; background:#103c37;
+    border:1px solid currentColor; border-radius:.4rem;
+  }
+  .site-header .header-options .header-options-content { inset-inline:0; inline-size:100%; }
+  /* Retain the full original mission and colors; bring the action into view. */
+  .core .lead { padding-block: .95em 1.25em; gap:1em; }
+  .core .lead h1 { font-size:clamp(2em, 8vw, 2.35em); line-height:1.07; letter-spacing:-.04em; }
+  .core .lead :is(h1:lang(ar),h1:lang(hi)) { letter-spacing:normal; line-height:1.2; }
+  .core .lead .lead-summary { margin-block: .65em .7em; }
+  .core .lead .button { min-height:48px; padding:.75em 1em; width:100%; text-align:center; }
+  .core .lead small { margin-block-start:.85em; }
+}
+@media (max-width: 350px) {
+  .site-header .brand { font-size:1rem; }
+}
+.site-header .header-toggles .toggle[aria-pressed="true"]:not(:disabled) { background:#103c37; color:#fff; }
+body.high-contrast .site-header .header-toggles .toggle[aria-pressed="true"]:not(:disabled) { background:#000; color:#fff; }
+.site-header .menu-close-icon, .site-header .header-options[open] .menu-open-icon { display:none; }
+.site-header .header-options[open] .menu-close-icon { display:inline; }
+
+/* Control hover states own both colors. The generic core button rule
+   previously supplied a red background while the more specific header
+   rule kept dark green text, creating a low-contrast combination. */
+.site-header .header-toggles .toggle,
+.site-header .share-button { transition: none; }
+.site-header .header-toggles .toggle:not(:disabled):is(:hover,.is-hovered),
+.site-header .share-button:not(:disabled):is(:hover,.is-hovered) {
+  background: #ffce80;
+  color: #103c37;
+  border-color: currentColor;
+}
+.site-header .header-toggles .toggle[aria-pressed="true"]:not(:disabled):is(:hover,.is-hovered) {
+  background: #103c37;
+  color: #fff;
+}
+body.high-contrast .site-header .header-toggles .toggle:not(:disabled):is(:hover,.is-hovered),
+body.high-contrast .site-header .share-button:not(:disabled):is(:hover,.is-hovered) {
+  background: #000;
+  color: #fff;
+  border-color: currentColor;
+}
+/* The persistent selected-state underline is not used as a hover cue. */
+.site-header .header-toggles .toggle:not(:disabled):is(:hover,.is-hovered),
+.site-header .share-button:not(:disabled):is(:hover,.is-hovered) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  text-decoration: none;
+}
+.site-header .header-toggles .toggle[aria-pressed="true"]:not(:disabled):is(:hover,.is-hovered) {
+  text-decoration: underline 2px;
+  text-underline-offset: .22em;
+}
+.site-header :is(.header-toggles .toggle,.share-button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
