@@ -34,3 +34,5 @@ At an agreed local review point, ask what helped, who was missing, whether anyon
 
 ## Private copy fallback
 The initial homepage email and the optional local follow-up have a copy control when the browser supports a secure clipboard write. It copies only the displayed, recipientless static subject and body, after a visitor explicitly clicks. It never reads the clipboard, requests personal details, sends mail or stores a draft. If unavailable, the full readable text remains selectable and manual contact forms or email are still available. A denied write reports failure rather than claiming success. No new collection or service is enabled.
+
+The simplified finder now includes the same optional static copy control without leaving the page. A collapsed native readable draft remains available without JavaScript or clipboard support; a denied copy opens it automatically and reports failure. The subject and body match the native recipientless email link exactly. No selection, recipient or message is collected, stored or sent.

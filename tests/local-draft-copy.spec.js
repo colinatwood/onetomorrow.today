@@ -1,7 +1,8 @@
 const {test,expect}=require('@playwright/test');
 const cases=[
  ['/', 'initialLocalMailto','Copy suggested email','initialLocalCopyStatus'],
- ['/local-government#afterContact','followupMailto','Copy follow-up email','followupLocalCopyStatus']
+ ['/local-government#afterContact','followupMailto','Copy follow-up email','followupLocalCopyStatus'],
+ ['/find-representatives','quickMailto','Copy suggested email','quickLocalCopyStatus']
 ];
 async function reveal(page,path){
  await page.goto(path);
@@ -10,7 +11,7 @@ async function reveal(page,path){
   await page.locator('#no-reply .followup-draft > summary').click();
  }
 }
-test('static initial and follow-up email copy is exact and private, only on a click',async({page,context})=>{
+test('static initial, follow-up and finder email copy is exact and private, only on a click',async({page,context})=>{
  await context.grantPermissions(['clipboard-read','clipboard-write']);
  const external=[];await context.route('**/*',route=>{
   const req=route.request();if(new URL(req.url()).hostname!=='127.0.0.1'||req.method()!=='GET'||req.postData()!==null){external.push(req.url());return route.abort()}return route.continue()
@@ -19,6 +20,7 @@ test('static initial and follow-up email copy is exact and private, only on a cl
   await page.setViewportSize({width:320,height:667});await reveal(page,path);
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');
   const store=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+  if(source==='quickMailto'){await page.selectOption('#finderCountry','dk');await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(1);await expect(page.locator('#quickDraftText')).not.toHaveAttribute('open','');}
   await page.evaluate(()=>navigator.clipboard.writeText('synthetic unchanged'));
   const button=page.getByRole('button',{name:label});await expect(button).toBeVisible();await expect(button).toBeEnabled();
   expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('synthetic unchanged');
@@ -43,6 +45,7 @@ test('copy denial is truthful; readable text and mailto remain, no clipboard rea
   expect(await page.evaluate(()=>window.copyAttempt)).toBe(0);
   await button.click();await expect(page.locator('#'+status)).toContainText('Could not copy.');
   await expect(page.locator('#'+source)).toBeVisible();
+  if(source==='quickMailto')await expect(page.locator('#quickDraftText')).toHaveAttribute('open','');
   expect(await page.evaluate(()=>[window.copyAttempt,window.readAttempt])).toEqual([1,0]);
  }
 });
@@ -50,7 +53,7 @@ test('blocked script and absent clipboard both leave copy hidden and native mail
  for(const mode of ['nojs','blocked','absent']){
   const ctx=await browser.newContext({javaScriptEnabled:mode!=='nojs',viewport:{width:320,height:667}});
   try{
-   if(mode==='blocked')await ctx.route('**/assets/local-draft-copy-v1.js',r=>r.abort());
+   if(mode==='blocked')await ctx.route('**/assets/local-draft-copy-v*.js',r=>r.abort());
    if(mode==='absent')await ctx.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:undefined}));
    const p=await ctx.newPage();
    for(const [path,source,label] of cases){
@@ -58,6 +61,7 @@ test('blocked script and absent clipboard both leave copy hidden and native mail
     if(path.startsWith('/local-government')){await p.locator('#no-reply > summary').click();await p.locator('#no-reply .followup-draft > summary').click()}
     await expect(p.locator('[data-copy-local-draft="'+source+'"]')).toBeHidden();await expect(p.locator('#'+source)).toBeVisible();
     await expect(p.locator('#'+source)).toHaveAttribute('href',/^mailto:\?subject=/);
+    if(source==='quickMailto'){const detail=p.locator('#quickDraftText');await expect(detail).not.toHaveAttribute('open','');await detail.locator('summary').focus();await p.keyboard.press('Enter');await expect(detail).toHaveAttribute('open','');const paras=await detail.locator('p').allTextContents();const href=new URL(await p.locator('#'+source).getAttribute('href'));expect(paras[0]).toBe('Subject: '+href.searchParams.get('subject'));expect(paras.slice(1).join('\n\n')).toBe(href.searchParams.get('body'));}
     expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
    }
   }finally{await ctx.close()}

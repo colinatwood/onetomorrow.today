@@ -1,0 +1,5 @@
+/* Finder-only manual text fallback; no extra open panel until requested. */
+.local-draft-read{margin-block:.3em .5em;min-width:0;overflow-wrap:anywhere}
+.local-draft-read>summary{min-height:44px;align-content:center;cursor:pointer;font-weight:650;text-decoration:underline}
+.local-draft-read>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.local-draft-read[open]{border-block-end:1px solid currentColor;padding-block-end:.4em}
