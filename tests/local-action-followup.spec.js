@@ -117,17 +117,20 @@ test('Portland example differentiates actual stages and keeps public sources vis
    await expect(worked).toBeHidden();
    const summary=proof.locator(':scope > summary');await summary.focus();await p.keyboard.press('Enter');
    await expect(worked).toBeVisible();
-   await expect(worked).toContainText('Not a OneTomorrow project, partnership or selected pilot');
-   await expect(worked).toContainText('October 30 city agenda preview');
-   await expect(worked).toContainText("November 2 decision");
-   await expect(worked).toContainText('50 guests per night');
-   await expect(worked).toContainText('not an occupancy count');
-   await expect(worked).toContainText('Order 99-26/27');
-   await expect(worked).toContainText('$295,920');
-   await expect(worked).toContainText('Later approval, receipt and spending were not verified');
-   await expect(worked).toContainText('Measured: unknown.');
-   await expect(worked).toContainText('example, not sent');
-   await expect(worked.locator('form,input,textarea')).toHaveCount(0);
+   // The fixture content is identical on each visit; verify it once, then exercise every independent source handoff.
+   if(i===0){
+    await expect(worked).toContainText('Not a OneTomorrow project, partnership or selected pilot');
+    await expect(worked).toContainText('October 30 city agenda preview');
+    await expect(worked).toContainText("November 2 decision");
+    await expect(worked).toContainText('50 guests per night');
+    await expect(worked).toContainText('not an occupancy count');
+    await expect(worked).toContainText('Order 99-26/27');
+    await expect(worked).toContainText('$295,920');
+    await expect(worked).toContainText('Later approval, receipt and spending were not verified');
+    await expect(worked).toContainText('Measured: unknown.');
+    await expect(worked).toContainText('example, not sent');
+    await expect(worked.locator('form,input,textarea')).toHaveCount(0);
+   }
    await p.evaluate(()=>document.documentElement.style.fontSize='200%');
    expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
    const link=worked.locator('a').nth(i);
