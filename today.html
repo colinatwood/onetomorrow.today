@@ -30,9 +30,9 @@
   <link rel="stylesheet" href="/assets/page-sections-v1.css">
   <link rel="stylesheet" href="/assets/text-reflow-v1.css">
   <link rel="stylesheet" href="/assets/problem-cloud-v1.css">
-  <link rel="stylesheet" href="/assets/horizon-hero-v1.css">
+  <link rel="stylesheet" href="/assets/horizon-hero-v2.css">
 </head>
-<body class="space-page page-today">
+<body class="space-page page-today horizon-page">
   <a class="skip-link" href="#main" data-i18n="skip_to_content">Skip to main content</a>
   <header class="site-header mast"><div class="header-primary"><a class="brand" href="/"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M3 20a19 19 0 0 1 38 0" fill="#f6612d"/><path stroke="currentColor" stroke-width="3" d="M0 22H44M7 28H37"/></svg>OneTomorrow</a><button type="button" class="share-button" data-share-page disabled><svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 11H5v10h14V11h-2"/></svg><span class="header-action-label share-label" data-i18n="share_page">Share</span></button><span class="share-status sr-only" aria-live="polite"></span><details class="header-options"><summary><svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="menu-open-icon" d="M4 6h16M4 12h16M4 18h16"/><path class="menu-close-icon" d="M5 5l14 14M19 5 5 19"/></svg><span class="header-action-label" data-i18n="menu_title">Menu</span></summary><div class="header-options-content"><div class="header-menu-links"><a href="/transparency" lang="en">Transparency</a></div><strong class="header-menu-title" data-i18n="accessibility_title">Accessibility</strong><p id="accessibility-enhancement-fallback" class="form-note" lang="en" dir="ltr">Language and display controls require JavaScript. You can still read these pages in English and use your browser or device’s zoom, contrast and motion settings.</p><label for="languageSelect" data-i18n="language_label">Language</label><select id="languageSelect" disabled><option lang="en" value="en">English</option><option lang="id" value="id">Bahasa Indonesia</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="pt" value="pt">Português</option><option lang="de" value="de">Deutsch</option><option lang="zh-CN" value="zh-CN">简体中文</option><option lang="ar" value="ar">العربية</option><option lang="hi" value="hi">हिन्दी</option><option lang="sw" value="sw">Kiswahili</option><option lang="bn" value="bn">বাংলা (partial)</option><option lang="ur" value="ur">اردو (partial)</option><option lang="ru" value="ru">Русский (partial)</option><option lang="ja" value="ja">日本語 (partial)</option><option lang="pcm" value="pcm">Naijá (partial)</option><option lang="ar-EG" value="ar-EG">مصري (partial)</option><option lang="mr" value="mr">मराठी (partial)</option><option lang="vi" value="vi">Tiếng Việt (partial)</option><option lang="te" value="te">తెలుగు (partial)</option><option lang="ha" value="ha">Hausa (partial)</option></select><div class="header-toggles"><button class="toggle" data-toggle="large-text" type="button" disabled data-i18n="larger_text">Larger text</button><button class="toggle" data-toggle="high-contrast" type="button" disabled data-i18n="high_contrast">High contrast</button><button class="toggle" data-toggle="reduced-motion" type="button" disabled data-i18n="reduced_motion">Less motion</button></div><nav class="header-policies" aria-label="Policies" lang="en" dir="ltr"><a href="/governance">Governance</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/accessibility">Accessibility statement</a></nav></div></details></div><nav class="site-nav" aria-label="Main" lang="en"><a href="/today" aria-current="page" data-i18n="nav_today">Today</a><a href="/tomorrow" data-i18n="nav_tomorrow">Tomorrow</a><a href="/future" data-i18n="nav_future">Future</a></nav></header>
   <main id="main" class="main-content horizon-main">
@@ -40,11 +40,10 @@
       <div class="horizon-heading">
         <p class="eyebrow">Today · What to ask representatives now</p>
         <h1>From national to global sovereignty.</h1>
-        <div class="actions"><a class="button" href="/find-representatives">Email local leadership</a><a class="button button-secondary" href="#askToday">See what to ask now</a></div>
+        <a class="contact-float" id="local-action-title" href="/find-representatives" lang="en" dir="ltr">Contact your representative</a>
       </div>
       <section class="problem-cloud problem-cloud--today" lang="en" dir="ltr" aria-labelledby="problemCloudTitle">
-        <p class="cloud-kicker">TODAY · Problem cloud</p>
-        <h2 id="problemCloudTitle" tabindex="-1">Problems at a glance</h2>
+        <h2 id="problemCloudTitle" tabindex="-1">01 · Issues at a glance</h2>
         <a class="cloud-art-link" href="/assets/today-problem-cloud.svg" aria-label="Open full-size today thought cloud"><img class="cloud-art" src="/assets/today-problem-cloud.svg" width="960" height="1040" alt="Today thought cloud: Concentrated wealth &amp; power at the center; War &amp; violence, Corruption, Propaganda, Unequal representation, Fossil fuel dependence, AI governance gaps, Job insecurity, Unequal basic needs."></a>
         <div class="cloud-actions"><a class="cloud-download" href="/assets/today-problem-cloud.svg" download>Download graphic (SVG)</a></div>
         <details class="cloud-text"><summary>Read the issues as text</summary>
@@ -68,12 +67,24 @@
       </div>
     </section>
     <section id="agenda" class="content wide-content">
-      <details class="page-sections" lang="en"><summary id="page-sections">On this page</summary><nav aria-label="Page sections"><ul><li><a href="#problemCloudTitle">Problem cloud</a></li><li><a href="#askToday">What to ask now</a></li><li><a href="#sovereigntyTitle">Democratic sovereignty</a></li><li><a href="#todayMandate">Economic purpose</a></li><li><a href="#todayModelTitle">Change pathway</a></li><li><a href="#todayQuestions">Questions to solve</a></li><li><a href="#todayOutputs">Practical policies</a></li><li><a href="#transitionTitle">Transition stages</a></li><li><a href="#essentialTitle">Essential needs</a></li><li><a href="#reserveEvidenceTitle">Shortage evidence</a></li><li><a href="#fundingTitle">Funding</a></li><li><a href="#cooperationTitle">Across borders</a></li><li><a href="#workPlanetTitle">Workers and planet</a></li><li><a href="#accountabilityTitle">Public accountability</a></li><li><a href="#firstStepsTitle">First 90 days</a></li><li><a href="#evidenceTitle">Evidence</a></li></ul></nav></details>
+      <details class="page-sections" lang="en"><summary id="page-sections">On this page</summary><nav aria-label="Page sections"><ul><li><a href="#problemCloudTitle">Problem cloud</a></li><li><a href="#evidenceTitle">Resources and evidence</a></li><li><a href="#askToday">What to ask now</a></li><li><a href="#firstStepsTitle">First 90 days</a></li><li><a href="#sovereigntyTitle">Democratic sovereignty</a></li><li><a href="#todayMandate">Economic purpose</a></li><li><a href="#todayModelTitle">Change pathway</a></li><li><a href="#todayQuestions">Questions to solve</a></li><li><a href="#todayOutputs">Practical policies</a></li><li><a href="#transitionTitle">Transition stages</a></li><li><a href="#essentialTitle">Essential needs</a></li><li><a href="#reserveEvidenceTitle">Shortage evidence</a></li><li><a href="#fundingTitle">Funding</a></li><li><a href="#cooperationTitle">Across borders</a></li><li><a href="#workPlanetTitle">Workers and planet</a></li><li><a href="#accountabilityTitle">Public accountability</a></li></ul></nav></details>
+      <section class="source-panel" aria-labelledby="evidenceTitle">
+        <p class="charter-kicker">02 · Resources and evidence</p>
+        <h2 id="evidenceTitle" tabindex="-1">Build on evidence and test the proposals.</h2>
+        <p>Practical resources: <a href="/local-government">Local participation guide</a> · <a href="/decision-guide">Decision and evidence worksheet</a>.</p>
+        <ul class="source-list">
+          <li><a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO 2025 occupational exposure research</a>: exposure to generative AI is not equivalent to job loss; the study identifies job transformation as the more likely overall outcome.</li>
+          <li><a href="https://www.imf.org/en/topics/fiscal-policies/fiscal-transparency">IMF Fiscal Transparency Code</a>: a reference for reporting, budgeting, fiscal risks, and resource revenues.</li>
+          <li><a href="https://www.unep.org/en/publications/report/global-resources-outlook-2024">UNEP Global Resources Outlook 2024</a>: evidence on resource pressures and pathways toward sustainable consumption and production.</li>
+          <li><a href="https://www.worldbank.org/en/publication/human-capital/publication/adaptive-social-protection-building-resilience-to-shocks-key-findings">World Bank adaptive social protection framework</a>: programs, information, finance, and institutions all matter for shock preparedness.</li>
+          <li><a href="https://www.open-contracting.org/data-standard/">Open Contracting Data Standard</a>: an existing model for publishing information through the public contracting process.</li>
+        </ul>
+        <p>These sources inform the work; they do not validate this proposed economic architecture. Funding sufficiency, political adoption, cross-border fairness, and resource exchanges remain questions for local evidence and independent evaluation.</p>
+      </section>
       <section class="charter-panel" lang="en" dir="ltr" aria-labelledby="askToday">
-        <p class="charter-kicker">Today's request</p>
+        <p class="charter-kicker">03 · Implementation plan</p>
         <h2 id="askToday" tabindex="-1">What to ask representatives now</h2>
         <p>Choose one question. Ask for a public discussion, the responsible office and a review date. If another level has authority, ask for a referral.</p>
-        <div class="actions"><a class="button" href="/find-representatives">Open the private email resource</a></div>
         <ul class="mandate-list">
           <li><strong>Democratic power:</strong> How can we begin a peaceful, lawful transition to global popular sovereignty, represented by elected local, regional, national and global governments?</li>
           <li><strong>Peace and the planet:</strong> What can this office do to prevent conflict, reduce fossil fuel dependence and protect the environment? Where is the public plan?</li>
@@ -83,8 +94,19 @@
         <p>Keep decisions as local as possible; share only the necessary powers. These are requests for lawful discussion and accountable action, not a claim that a municipality can transfer national sovereignty or that a plan has already been adopted.</p>
         <p><a href="#firstStepsTitle">Read the proposed first 90 days</a>.</p>
       </section>
-
-
+      <section id="firstSteps" class="charter-panel" aria-labelledby="firstStepsTitle">
+        <p class="charter-kicker">Initial project backlog</p>
+        <h2 id="firstStepsTitle" tabindex="-1">Make the first 90 days concrete.</h2>
+        <p>These are proposed work packages. No partner, trial funding, or service delivery is claimed as secured.</p>
+        <p><strong>Political first step:</strong> email an appropriate local representative to ask for a public discussion of the democratic transition, one concrete local decision, the responsible authority and a review date. In parallel, map which powers belong to municipal, provincial, national and international institutions. No local official is assumed to have authority to transfer sovereignty.</p>
+        <ol class="steps">
+          <li><strong>Days 1–30 — listen and measure.</strong> Identify a willing location and accountable sponsor; consult residents, workers, service providers, and businesses. Establish the needs baseline and map legal authority, existing benefits, and physical bottlenecks.</li>
+          <li><strong>Days 31–60 — design and cost.</strong> Choose one bounded trial. Publish its full budget, funding commitments, rights charter, environmental measures, privacy plan, evaluation method, and provider continuity arrangements.</li>
+          <li><strong>Days 61–90 — review and decide.</strong> Invite public challenge, commission independent review, rehearse a shortage and an outage, and publish a go, revise, or stop decision. Launch only after authorization and funding are confirmed.</li>
+        </ol>
+        <p><strong>Publish the same scorecard throughout:</strong> unmet essential needs, household costs, service reliability, worker outcomes, funding coverage, ownership concentration, total environmental impacts, and complaint resolution. Set thresholds before launch and report results by relevant groups without exposing individuals.</p>
+        <p>A breach of rights, unavailable funding, or unsafe delivery pauses expansion and activates the continuity plan. A successful trial improves outcomes against a published comparison without shifting costs or environmental harm to another community.</p>
+      </section>
 
       <section class="charter-panel" lang="en" dir="ltr" aria-labelledby="sovereigntyTitle">
         <p class="charter-kicker">Today’s initial goal</p>
@@ -109,7 +131,7 @@
         </ol>
         <p>Today’s international law is based on states including their sovereign equality. The <a href="https://www.un.org/en/about-us/un-charter/chapter-1" referrerpolicy="no-referrer">UN Charter’s Article 2</a> sets that baseline; its <a href="https://www.un.org/en/about-us/un-charter/chapter-18" referrerpolicy="no-referrer">Articles 108–109</a> show that Charter change has demanding formal requirements. Article 108 requires approval by two-thirds of General Assembly members and ratification by two-thirds of UN members, including all permanent Security Council members. A new arrangement would need its own lawful constitutional and international processes; neither a local vote nor this plan creates global sovereignty.</p>
         <p>The <a href="https://www.un.org/en/about-us/universal-declaration-of-human-rights" referrerpolicy="no-referrer">Universal Declaration of Human Rights, Article 21</a>, provides a foundation for government based on the people’s will. The <a href="https://eur-lex.europa.eu/eli/treaty/teu_2016/art_5/oj/eng" referrerpolicy="no-referrer">EU treaty’s Article 5</a> offers a real example of specifically delegated powers and deciding issues at the appropriate level. Neither is proof of this proposed global arrangement or an endorsement by those institutions.</p>
-        <p>No participating government, global legislature, charter ratification, funded implementation, or transition timetable has been secured. The point of Today is to prepare for the next age by beginning this peaceful, democratic process now. <a href="/find-representatives">Email local leadership to start</a> · <a href="#firstStepsTitle">See the first 90 days</a>.</p>
+        <p>No participating government, global legislature, charter ratification, funded implementation, or transition timetable has been secured. The point of Today is to prepare for the next age by beginning this peaceful, democratic process now. <a href="#firstStepsTitle">See the first 90 days</a>.</p>
       </section>
       <section class="charter-panel" aria-labelledby="todayMandate">
         <p class="charter-kicker">Mandate</p>
@@ -232,31 +254,7 @@
         <p>Prepare for stronger AI in advance: publish current uses, responsible authorities, risks, evaluation results, appeal and manual fallback routes, and funded plans for disrupted employment. Review readiness as capabilities change rather than betting on an AGI arrival date. <a href="/why#whyAIReadiness">Why AI preparation cannot wait</a>.</p>
         <p>AI may forecast demand and flag anomalies. Named people and institutions remain accountable for decisions. Publish methods and error rates; provide appeals, manual correction, backup records, and recovery tests. Neither a blockchain nor perfect network uptime is required.</p>
       </section>
-      <section id="firstSteps" class="charter-panel" aria-labelledby="firstStepsTitle">
-        <p class="charter-kicker">Initial project backlog</p>
-        <h2 id="firstStepsTitle" tabindex="-1">Make the first 90 days concrete.</h2>
-        <p>These are proposed work packages. No partner, trial funding, or service delivery is claimed as secured.</p>
-        <p><strong>Political first step:</strong> <a href="/find-representatives">email an appropriate local representative</a> to ask for a public discussion of the democratic transition, one concrete local decision, the responsible authority and a review date. In parallel, map which powers belong to municipal, provincial, national and international institutions. No local official is assumed to have authority to transfer sovereignty.</p>
-        <ol class="steps">
-          <li><strong>Days 1–30 — listen and measure.</strong> Identify a willing location and accountable sponsor; consult residents, workers, service providers, and businesses. Establish the needs baseline and map legal authority, existing benefits, and physical bottlenecks.</li>
-          <li><strong>Days 31–60 — design and cost.</strong> Choose one bounded trial. Publish its full budget, funding commitments, rights charter, environmental measures, privacy plan, evaluation method, and provider continuity arrangements.</li>
-          <li><strong>Days 61–90 — review and decide.</strong> Invite public challenge, commission independent review, rehearse a shortage and an outage, and publish a go, revise, or stop decision. Launch only after authorization and funding are confirmed.</li>
-        </ol>
-        <p><strong>Publish the same scorecard throughout:</strong> unmet essential needs, household costs, service reliability, worker outcomes, funding coverage, ownership concentration, total environmental impacts, and complaint resolution. Set thresholds before launch and report results by relevant groups without exposing individuals.</p>
-        <p>A breach of rights, unavailable funding, or unsafe delivery pauses expansion and activates the continuity plan. A successful trial improves outcomes against a published comparison without shifting costs or environmental harm to another community.</p>
-      </section>
-      <section class="source-panel" aria-labelledby="evidenceTitle">
-        <p class="charter-kicker">Evidence and open questions</p>
-        <h2 id="evidenceTitle" tabindex="-1">Build on evidence and test the proposals.</h2>
-        <ul class="source-list">
-          <li><a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO 2025 occupational exposure research</a>: exposure to generative AI is not equivalent to job loss; the study identifies job transformation as the more likely overall outcome.</li>
-          <li><a href="https://www.imf.org/en/topics/fiscal-policies/fiscal-transparency">IMF Fiscal Transparency Code</a>: a reference for reporting, budgeting, fiscal risks, and resource revenues.</li>
-          <li><a href="https://www.unep.org/en/publications/report/global-resources-outlook-2024">UNEP Global Resources Outlook 2024</a>: evidence on resource pressures and pathways toward sustainable consumption and production.</li>
-          <li><a href="https://www.worldbank.org/en/publication/human-capital/publication/adaptive-social-protection-building-resilience-to-shocks-key-findings">World Bank adaptive social protection framework</a>: programs, information, finance, and institutions all matter for shock preparedness.</li>
-          <li><a href="https://www.open-contracting.org/data-standard/">Open Contracting Data Standard</a>: an existing model for publishing information through the public contracting process.</li>
-        </ul>
-        <p>These sources inform the work; they do not validate this proposed economic architecture. Funding sufficiency, political adoption, cross-border fairness, and resource exchanges remain questions for local evidence and independent evaluation.</p>
-      </section>
+
       <nav class="branch-next" aria-label="OneTomorrow sequence"><span>Today establishes a just transition.</span><a href="/tomorrow">Tomorrow asks who we become →</a></nav>
     </section>
     <p class="page-sections-return" lang="en"><a href="#page-sections">Back to page sections ↑</a></p>
