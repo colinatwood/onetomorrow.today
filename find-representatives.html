@@ -12,13 +12,13 @@
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/script.js?v=compact-masthead-20261230"></script>
   <script defer src="/assets/representative-composer-v14.js"></script>
-  <script defer src="/assets/local-leader-lookup-v3.js"></script>
+  <script defer src="/assets/local-leader-lookup-v4.js"></script>
   <script defer src="/assets/contact-status-v2.js"></script>
   <script defer src="/assets/direct-representative-send-v1.js"></script>
 <link rel="stylesheet" href="/assets/resources-v1.css">
 <link rel="stylesheet" href="/assets/direct-representative-send-v1.css">
 <link rel="stylesheet" href="/assets/directory-levels-v1.css">
-  <link rel="stylesheet" href="/assets/local-leader-lookup-v1.css">
+  <link rel="stylesheet" href="/assets/local-leader-lookup-v2.css">
   <link rel="stylesheet" href="/assets/header-v5.css">
   <link rel="stylesheet" href="/assets/text-reflow-v1.css">
   <link rel="stylesheet" href="/assets/local-draft-copy-v1.css">
@@ -80,6 +80,14 @@
         <li data-quick-country="pl"><a class="button" href="https://www.gov.pl/web/mswia/baza-jst" referrerpolicy="no-referrer">Poland · Municipal directory</a><span>The Ministry’s Polish-language directory offers PDF (5.88 MB) and spreadsheet (1.85 MB) downloads. Find your gmina, then check its official public information bulletin for current contacts.</span></li>
       </ul>
       <p id="quickLookupFallback" hidden>We do not yet have a verified local locator for this selection. Open your municipality’s official website or ask the public library or municipal clerk for the correct office.</p>
+      <div id="quickOtherLevels" hidden>
+        <p>Other levels may be relevant to your question, but they are not substitutes for a local representative.</p>
+        <div class="quick-level-actions">
+          <button type="button" class="button button-secondary" data-quick-level="state" hidden>State or provincial options</button>
+          <button type="button" class="button button-secondary" data-quick-level="regional" hidden>Regional options</button>
+          <button type="button" class="button button-secondary" data-quick-level="national" hidden>National options</button>
+        </div>
+      </div>
       <p class="local-finder-note">Your address stays off OneTomorrow. External sites have their own privacy rules. <a href="/privacy">Privacy details</a></p>
     </section>
     <section class="charter-panel quick-email" aria-labelledby="quickEmailTitle">
