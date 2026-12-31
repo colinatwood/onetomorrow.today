@@ -64,11 +64,52 @@ test('blocked script and absent clipboard both leave copy hidden and native mail
    for(const [path,source,label] of cases){
     await p.goto('http://127.0.0.1:4173'+path);
     if(path.includes('#decisionEvidence')){await p.locator('#decisionEvidence > summary').click();}else if(path.startsWith('/local-government')){await p.locator('#no-reply > summary').click()}
-    await expect(p.locator('[data-copy-local-draft="'+source+'"]')).toBeHidden();await expect(p.locator('#'+source)).toBeVisible();
+    await expect(p.locator('[data-copy-local-draft="'+source+'"]:not([data-copy-local-field])')).toBeHidden();await expect(p.locator('#'+source)).toBeVisible();
     await expect(p.locator('#'+source)).toHaveAttribute('href',/^mailto:\?subject=/);
     {const detail=p.locator({quickMailto:'#quickDraftText',followupMailto:'#followupDraftText',recordQuestionMailto:'#recordQuestionText'}[source]);await expect(detail).not.toHaveAttribute('open','');await detail.locator('summary').focus();await p.keyboard.press('Enter');await expect(detail).toHaveAttribute('open','');const paras=await detail.locator('p').allTextContents();const href=new URL(await p.locator('#'+source).getAttribute('href'));expect(paras[0]).toBe('Subject: '+href.searchParams.get('subject'));expect(paras.slice(1).join('\n\n')).toBe(href.searchParams.get('body'));}
     expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
    }
   }finally{await ctx.close()}
  }
+});
+
+test('finder contact-form disclosure copies exact individual fields only on explicit keyboard action',async({page,context})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write']);
+ const external=[];await context.route('**/*',route=>{const r=route.request();if(new URL(r.url()).hostname!=='127.0.0.1'||r.method()!=='GET'||r.postData()!==null){external.push(r.url());return route.abort()}return route.continue()});
+ await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+ const initial=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ const mail=page.locator('#quickMailto'),href=await mail.getAttribute('href'),draft=new URL(href);
+ expect(draft.pathname).toBe('');
+ await page.selectOption('#finderCountry','it');await page.selectOption('#finderRegion','emilia-romagna');
+ const detail=page.locator('#quickDraftText'),subject=detail.getByRole('button',{name:'Copy subject',exact:true}),body=detail.getByRole('button',{name:'Copy message only',exact:true});
+ await expect(detail).not.toHaveAttribute('open','');await expect(subject).toBeHidden();await expect(body).toBeHidden();
+ await page.evaluate(()=>navigator.clipboard.writeText('unchanged'));
+ await detail.locator('summary').focus();await page.keyboard.press('Enter');
+ await expect(detail).toContainText('Use the office’s own contact form');expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('unchanged');
+ for(const [button,key,confirmation] of [[subject,'subject','Subject copied.'],[body,'body','Message copied.']]){
+  await expect(button).toBeVisible();await expect(button).toBeEnabled();expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await button.focus();await page.keyboard.press('Enter');await expect(page.locator('#quickFormCopyStatus')).toContainText(confirmation);
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(draft.searchParams.get(key));
+ }
+ await expect(mail).toHaveAttribute('href',href);
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(initial);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);expect(external).toEqual([]);
+});
+
+test('individual field copy denial and scriptless official-form instructions stay usable',async({page,browser})=>{
+ await page.addInitScript(()=>{window.copyAttempt=0;window.readAttempt=0;Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{window.copyAttempt++;throw Error('denied')},readText:()=>{window.readAttempt++;throw Error('must not read')}}})});
+ await page.goto('/find-representatives');await page.locator('#quickDraftText > summary').click();
+ for(const label of ['Copy subject','Copy message only']){
+  await page.getByRole('button',{name:label,exact:true}).click();await expect(page.locator('#quickFormCopyStatus')).toContainText('Could not copy.');
+  await expect(page.locator('#quickDraftText')).toHaveAttribute('open','');await expect(page.locator('#quickMailto')).toBeVisible();
+ }
+ expect(await page.evaluate(()=>[window.copyAttempt,window.readAttempt])).toEqual([2,0]);
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{
+  const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#quickDraftText > summary').focus();await p.keyboard.press('Enter');
+  await expect(p.locator('#quickDraftText')).toContainText('select the text manually');await expect(p.locator('#quickDraftText')).toContainText('external sites have their own privacy rules');
+  await expect(p.getByRole('button',{name:'Copy subject',exact:true})).toBeHidden();await expect(p.getByRole('button',{name:'Copy message only',exact:true})).toBeHidden();
+  const draft=new URL(await p.locator('#quickMailto').getAttribute('href')),paras=await p.locator('#quickDraftText p').allTextContents();expect(paras[0]).toBe('Subject: '+draft.searchParams.get('subject'));expect(paras.slice(1).join('\n\n')).toBe(draft.searchParams.get('body'));
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ }finally{await c.close()}
 });
