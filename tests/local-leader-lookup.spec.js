@@ -184,13 +184,14 @@ test('conditional region selector shows one route, resets between countries and 
   await expect(page.locator('#quickLookupFallback')).toBeHidden();
  }
  await region.selectOption('other');await expect(visible).toHaveCount(0);await expect(page.locator('#quickLookupFallback')).toBeVisible();
- await country.selectOption('ca');await expect(region).toHaveValue('');await expect(region.locator('option')).toHaveCount(8);
+ await country.selectOption('ca');await expect(region).toHaveValue('');await expect(region.locator('option')).toHaveCount(9);
  await region.selectOption('bc');await expect(visible).toContainText('British Columbia');
  await region.selectOption('qc');await expect(visible).toContainText('Québec only');
  await region.selectOption('sk');await expect(visible).toContainText('Saskatchewan only');
  await region.selectOption('nb');await expect(visible).toContainText('New Brunswick only');
  await region.selectOption('nl');await expect(visible).toContainText('Newfoundland and Labrador only');
  await region.selectOption('nt');await expect(visible).toContainText('Northwest Territories only');
+ await region.selectOption('ns');await expect(visible).toContainText('Nova Scotia only');
  await country.selectOption('ie');await expect(region).toBeHidden();await expect(visible).toHaveCount(1);
  await country.selectOption('au');await expect(region).toHaveValue('');await expect(visible).toHaveCount(0);
  await page.locator('#advancedComposer > summary').click();
