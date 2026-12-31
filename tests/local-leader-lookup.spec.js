@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(31);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(34);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -114,8 +114,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(31);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(17);
+  expect(quick).toHaveLength(34);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(19);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -180,7 +180,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v2.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(31);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(34);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -248,6 +248,7 @@ test('additional municipal directories and NZ map-free alternative remain compac
   ['se','Sweden · Municipal websites','Sweden — Municipal websites','https://skr.se/kommunerochregioner/kommunerlista.8288.html','government-recommended SKR',1],
   ['fi','Finland · Find a local public office','Finland — Find a local public office','https://www.suomi.fi/organization','Some city profiles are large',1],
   ['de','Germany · Municipal administration contacts','Germany — Municipal administration contacts','https://www.statistikportal.de/de/veroeffentlichungen/anschriftenverzeichnis','1.72 MiB, dated 31 January 2026',1],
+  ['pe','Peru · Provincial and district municipalities','Peru — Provincial and district municipalities','https://www.gob.pe/institucion/inei/informes-publicaciones/3908763-directorio-nacional-de-municipalidades-provinciales-y-distritales-noviembre-2025','December 2026 XLSX (about 237 KB',1],
   ['pl','Poland · Municipal directory','Poland — Municipal directory','https://www.gov.pl/web/mswia/baza-jst','PDF (5.88 MB)',1],
   ['nz','New Zealand · Browse council websites','New Zealand — Browse council websites','https://www.lgnz.co.nz/local-government-in-nz/councils-in-aotearoa/council-websites-and-maps/','No map required',2],
   ['nz','New Zealand · Find your council','New Zealand — Find your council','https://www.lgc.govt.nz/about-us/about-local-government-in-new-zealand/','geographic boundary viewer',2]
@@ -367,6 +368,32 @@ test('Belgium shows only the verified regions and provides a private missing-are
   const mirror=page.locator('#directoryList').getByRole('link',{name:advanced,exact:true});await expect(mirror).toBeVisible();await expect(mirror).toHaveAttribute('href',url);await expect(mirror).toHaveAttribute('referrerpolicy','no-referrer');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(storage);
   expect(external).toHaveLength(i);await link.click();await expect(page.locator('body')).toHaveText('Synthetic Belgian directory');
+ }
+ expect(external).toEqual(cases.map(r=>({url:r[2],method:'GET',body:null,referrer:undefined})));
+});
+
+test('Colombia shows only the verified regions and provides a private missing-area fallback',async({page,context})=>{
+ const external=[];await context.route('**/*',r=>{
+  const req=r.request();if(new URL(req.url()).hostname!=='127.0.0.1'){external.push({url:req.url(),method:req.method(),body:req.postData(),referrer:req.headers().referer});return r.fulfill({status:200,body:'Synthetic Colombian directory'})}return r.continue()
+ });
+ const cases=[
+  ['ces','Colombia, Cesar — Municipal directory','https://cesar.gov.co/d/es/nosotros/el-departamento/perfil-economico/45-institucional/2800-artmenentdirmun','Cesar only.'],
+  ['san','Colombia, Santander — Municipal directory','https://santander.gov.co/publicaciones/10646/directorio-de-municipios/','Santander only.']
+ ];
+ await page.setViewportSize({width:320,height:667});
+ for(const [i,[code,advanced,url,scope]] of cases.entries()){
+  await page.goto('/find-representatives');await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+  const storage=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+  await page.selectOption('#finderCountry','co');const region=page.locator('#finderRegion'),visible=page.locator('#quickLocalRoutes li:visible');
+  await expect(region).toBeVisible();await expect(region).toHaveValue('');await expect(visible).toHaveCount(0);
+  expect(await region.locator('option').evaluateAll(nodes=>nodes.map(n=>[n.value,n.textContent]))).toEqual([['','Choose your area'],['ces','Cesar'],['san','Santander'],['other','My area is not listed']]);
+  await region.selectOption('other');await expect(page.locator('#quickLookupFallback')).toBeVisible();await expect(visible).toHaveCount(0);
+  await region.selectOption(code);await expect(page.locator('#quickLookupFallback')).toBeHidden();await expect(visible).toHaveCount(1);await expect(visible).toContainText(scope);
+  const link=visible.getByRole('link');await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  await page.locator('#advancedDirectory > summary').click();await page.selectOption('#finderLevel','local');
+  const mirror=page.locator('#directoryList').getByRole('link',{name:advanced,exact:true});await expect(mirror).toBeVisible();await expect(mirror).toHaveAttribute('href',url);await expect(mirror).toHaveAttribute('referrerpolicy','no-referrer');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(storage);
+  expect(external).toHaveLength(i);await link.click();await expect(page.locator('body')).toHaveText('Synthetic Colombian directory');
  }
  expect(external).toEqual(cases.map(r=>({url:r[2],method:'GET',body:null,referrer:undefined})));
 });
