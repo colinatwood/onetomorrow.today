@@ -172,3 +172,23 @@ test('missing or conflicting public records give a concrete private follow-up wi
   expect(calls.every(r=>new URL(r.url).hostname==='127.0.0.1'&&r.method==='GET'&&r.body===null)).toBe(true);
  }finally{await context.close()}
 });
+
+
+test('worked review example distinguishes a target from actual results and does not average away harm',async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});
+ const requests=[];await context.route('**/*',route=>{const r=route.request();requests.push({url:r.url(),method:r.method(),body:r.postData()});return new URL(r.url()).hostname==='127.0.0.1'?route.continue():route.abort()});
+ const page=await context.newPage();
+ try{
+  await page.goto('http://127.0.0.1:4173/local-government#afterContact');
+  const link=page.getByRole('link',{name:'See a worked example: when faster responses are not enough to continue'});
+  await expect(link).toHaveAttribute('href','/decision-guide#exampleTitle');
+  await link.focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/decision-guide#exampleTitle$/);
+  const ex=page.locator('[aria-labelledby="exampleTitle"]');
+  await expect(ex.getByRole('heading',{name:'Try an illustrative example'})).toBeVisible();
+  for(const text of ['fictional exercise using invented numbers','not recommended universal limits','100 requests and all 100 responses checked','70 within two working days and 2 significant errors','90 within two working days and 6 significant errors','not tested; its results are unknown','Decision: pause, not expand','speed target was met, but the error limit was exceeded','restore the prior accessible process','do not prove what caused the change','hold before starting','no participant details or new tracking'])await expect(ex).toContainText(text);
+  await expect(ex.locator('form,input,textarea,button')).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(requests.every(r=>new URL(r.url).hostname==='127.0.0.1'&&r.method==='GET'&&r.body===null)).toBe(true);
+ }finally{await context.close()}
+});
