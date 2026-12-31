@@ -10,6 +10,9 @@ test('homepage and finder link to a clear response-based plan without sending or
   const panel=p.locator('.followup-panel');await expect(panel.getByRole('heading',{name:'After you send your email'})).toBeVisible();
   await expect(panel).toContainText('suggested interval, not an official deadline');await expect(panel).toContainText('7–14 days');
   await expect(panel.locator('.outcome-card')).toHaveCount(4);
+  await expect(panel.getByRole('link',{name:'Download the private next-step worksheet (text)'})).toHaveAttribute('href','/assets/local-action-next-step-v5.txt');
+  expect(await panel.locator('.followup-download').evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector('#participateLocally')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await expect(p.locator('.page-hero')).toContainText('OneTomorrow does not send messages for you or receive your draft, recipient or reply.');
   for(const name of ['No reply yet','Referred elsewhere or unable to act','Discussion or meeting offered','Action proposed or approved'])await expect(panel.getByText(name,{exact:true})).toBeVisible();
   await panel.getByText('No reply yet',{exact:true}).click();
   await expect(panel).toContainText('No reply alone is not evidence of disagreement');
