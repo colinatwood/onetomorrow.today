@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(34);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(35);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -65,6 +65,7 @@ test('simple controls fit narrow larger text and only advanced deep link opens e
 const addedRoutes=[
  ['ie','Ireland · Find your local authority','Ireland — Find your local authority','https://www.localgov.ie/find-my-local-authority'],
  ['nl','Netherlands · Municipal directory','Netherlands — Municipal directory','https://organisaties.overheid.nl/Gemeenten/'],
+ ['gh','Ghana · Find your district assembly','Ghana — District assembly directory','https://mlgcra.gov.gh/public/regions'],
  ['za','South Africa · Find a municipality','South Africa — Provincial and local government directory','https://www.gov.za/about-government/contact-directory/provincial-local-government'],
  ['au','Australia (Queensland) · Council lookup','Australia, Queensland — Local government directory','https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory/search-the-local-government-directory']
 ];
@@ -90,6 +91,7 @@ test('expanded local directory routes use private static handoffs with clear jur
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href',url);
   await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  if(code==='gh'){await expect(link.locator('..')).toContainText('locate its official public website');await expect(link.locator('..')).toContainText('not an address match');await expect(link.locator('..')).toContainText('executives and elected assembly members have different roles');}
   await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(1);
   await expect(page.locator('#quickLookupFallback')).toBeHidden();
   await page.locator('#advancedDirectory > summary').click();
@@ -114,8 +116,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(34);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(19);
+  expect(quick).toHaveLength(35);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(20);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -180,7 +182,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v2.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(34);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(35);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
