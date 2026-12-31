@@ -40,9 +40,10 @@ test('EU regional and national options remain separate and fit enlarged narrow t
   await page.locator('#advancedDirectory > summary').click();
   await page.locator('#advancedComposer > summary').click();
  await page.locator('#finderCountry').selectOption('at');
- await page.locator('#finderLevel').selectOption('local');
+ await page.locator('#finderLevel').selectOption('state');
  const alternatives=page.locator('#finderOtherLevels');
- await expect(alternatives.getByRole('button')).toHaveCount(2);
+ await expect(alternatives.getByRole('button')).toHaveCount(3);
+ await expect(alternatives.getByRole('button',{name:'See local directories'})).toBeVisible();
  const regional=alternatives.getByRole('button',{name:'See regional directories'});
  await expect(regional).toBeVisible();
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');

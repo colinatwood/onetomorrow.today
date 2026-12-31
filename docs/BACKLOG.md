@@ -182,3 +182,5 @@ No item implies verified funding, a project partnership, a legal right, a deploy
 - **P0 Rwanda/Ecuador:** Rwanda government district website list and Ecuador municipal association's dated 2023–2027 mayor directory; scope, HTTP and possible vacancy/change cautions. Uruguay and Paraguay portals withheld after 503/403. 55 quick routes across 38 countries and territories; four bounded requests.
 
 - **P0 Indonesia (Jambi):** official provincial regency/city website list; explicit region selection, no village/address match or nationwide claim. Kenya Parliament's malformed legacy URL table, Central Kalimantan 403 and Bagmati 503 withheld. 56 quick routes across 39 countries and territories, four direct checks.
+
+- **P0 Tyrol/Wallonia:** official Tyrol municipal website directory and government-referred Walloon municipal profile directory. Explicit regional choice, Austria national and EU alternate levels retained, Belgian other-area fallback retained. Swiss communal lookup and Salzburg capped response withheld; 58 quick routes across 40 countries and territories.
