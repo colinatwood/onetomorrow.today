@@ -531,3 +531,25 @@ test('Norway national-only directory is clearly scoped and opens privately only 
  await link.click();await expect(page.locator('body')).toHaveText('Synthetic parliament directory');expect(external).toEqual([{url,method:'GET',body:null,referrer:undefined}]);
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.getByRole('link',{name:'Norway — Storting contact and member directory',exact:true})).toBeVisible();}finally{await c.close()}
 });
+
+test('unenhanced directory stays in country-selector order and users can skip directly to email',async({browser})=>{
+ for(const enabled of [false,true]){
+  const context=await browser.newContext({javaScriptEnabled:enabled,viewport:{width:320,height:667}});
+  try{
+   const p=await context.newPage();
+   if(enabled)await context.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
+   await p.goto('http://127.0.0.1:4173/find-representatives');
+   const rows=p.locator('#quickLocalRoutes li');
+   await expect(rows).toHaveCount(61);
+   const order=await p.locator('#finderCountry option').evaluateAll(nodes=>nodes.map(n=>n.value));
+   const codes=await rows.evaluateAll(nodes=>nodes.map(n=>n.dataset.quickCountry));
+   expect(codes.map(c=>order.indexOf(c))).toEqual(codes.map(c=>order.indexOf(c)).sort((a,b)=>a-b));
+   await expect(p.locator('#quickLookupStatus')).toContainText('country order');
+   const skip=p.getByRole('link',{name:'Already have a contact? Skip to email.'});
+   await expect(skip).toBeVisible();await skip.focus();await p.keyboard.press('Enter');
+   await expect(p).toHaveURL(/#quickEmailTitle$/);await expect(p.locator('#quickEmailTitle')).toBeFocused();
+   await expect(p.locator('#quickMailto')).toBeVisible();
+   expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }finally{await context.close()}
+ }
+});
