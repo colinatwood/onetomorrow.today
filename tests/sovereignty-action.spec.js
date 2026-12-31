@@ -10,7 +10,7 @@ test("Today's initial goal distributes democratic authority and retains lawful t
  await expect(panel).toContainText('no new authority over nonparticipants is assumed');
  await expect(panel).toContainText('No participating government');
  await expect(panel.getByRole('link',{name:'Articles 108–109'})).toHaveAttribute('referrerpolicy','no-referrer');
- await expect(panel.getByRole('link',{name:'Email local leadership to start'})).toHaveAttribute('href','/find-representatives');
+ await expect(page.getByRole('link',{name:'Contact your representative',exact:true})).toHaveAttribute('href','/find-representatives');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await page.goto('/topics');
  await page.getByRole('searchbox').fill('sovereignty');
@@ -71,14 +71,14 @@ test('horizons distinguish why, present asks, preparation and long-term destinat
   await expect(ask.getByRole('heading')).toHaveText('What to ask representatives now');
   for(const text of ['Democratic power:','Peace and the planet:','AI and livelihoods:','Accountability:','If another level has authority','not a claim that a municipality can transfer national sovereignty'])await expect(ask).toContainText(text);
   // The user's latest layout decision moves the thought cloud ahead of detailed asks.
-  await expect(p.locator('.horizon-heading').getByRole('link',{name:'Email local leadership'})).toHaveAttribute('href','/find-representatives');
-  await expect(p.locator('.horizon-heading').getByRole('link',{name:'See what to ask now'})).toHaveAttribute('href','#askToday');
+  await expect(p.locator('.horizon-heading').getByRole('link',{name:'Contact your representative',exact:true})).toHaveAttribute('href','/find-representatives');
+  await expect(p.locator('.page-sections a[href="#askToday"]')).toHaveCount(1);
   expect(await ask.evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('.problem-cloud')) & Node.DOCUMENT_POSITION_PRECEDING))).toBe(true);
-  await expect(ask.getByRole('link',{name:'Open the private email resource'})).toHaveAttribute('href','/find-representatives');
+  await expect(ask.locator('a[href="/find-representatives"]')).toHaveCount(0);
   await p.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await p.goto('http://127.0.0.1:4173/tomorrow');await expect(p.locator('.manifesto-hero .eyebrow')).toHaveText('Tomorrow · What we are preparing for');await expect(p.locator('.manifesto-hero')).toContainText('not a prerequisite for action today');
   await p.goto('http://127.0.0.1:4173/future');await expect(p.locator('.manifesto-hero .eyebrow')).toHaveText('Future · Where we want to go');await expect(p.locator('.manifesto-hero')).toContainText('not a promise of flight readiness');
-  await expect(p.locator('.manifesto-hero').getByRole('link',{name:'Take action today'})).toHaveAttribute('href','/find-representatives');
+  await expect(p.locator('.manifesto-hero').getByRole('link',{name:'Contact your representative',exact:true})).toHaveAttribute('href','/find-representatives');
   expect(req.every(r=>new URL(r.url).hostname==='127.0.0.1'&&r.method==='GET'&&r.body===null)).toBe(true);
  }finally{await c.close()}
 });
