@@ -183,7 +183,7 @@ test('conditional region selector shows one route, resets between countries and 
 });
 
 test('blocked new enhancement leaves all local links visible, no unusable region selector',async({page})=>{
- await page.route('**/assets/local-leader-lookup-v3.js',route=>route.abort());
+ await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(39);
@@ -438,4 +438,27 @@ test('Brazil single verified state requires an explicit area choice and preserve
  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
  await link.click();await expect(page.locator('body')).toHaveText('Synthetic provincial directory');expect(external).toEqual([{url,method:'GET',body:null,referrer:undefined}]);
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');const noScript=p.locator('#quickLocalRoutes').getByRole('link',{name:'Brazil (Paraná) · Municipal and council websites'});await expect(noScript).toBeVisible();await expect(noScript).toHaveAttribute('href',url);await expect(noScript.locator('..')).toContainText('Paraná only');}finally{await c.close()}
+});
+
+test('quick local misses offer only actual other levels with explicit scope and private keyboard handoff',async({page,context,browser})=>{
+ const external=[];await context.route('**/*',route=>{const req=route.request();if(new URL(req.url()).hostname!=='127.0.0.1'){external.push(req.url());return route.fulfill({status:200,body:'Synthetic official page'});}return route.continue()});
+ await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
+ const country=page.locator('#finderCountry'),region=page.locator('#finderRegion'),other=page.locator('#quickOtherLevels'),level=page.locator('#finderLevel'),advanced=page.locator('#advancedDirectory');
+ const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ const mail=await page.locator('#quickMailto').getAttribute('href');
+ await expect(other).toBeHidden();await country.selectOption('br');await expect(other).toBeHidden();
+ await region.selectOption('pr');await expect(other).toBeHidden();
+ await region.selectOption('other');await expect(other).toBeVisible();await expect(page.locator('#quickLookupFallback')).toBeVisible();
+ await expect(other).toContainText('not substitutes for a local representative');await expect(other.getByRole('button')).toHaveCount(1);
+ const national=other.getByRole('button',{name:'National options'});await expect(national).toBeVisible();expect((await national.boundingBox()).height).toBeGreaterThanOrEqual(44);
+ await expect(advanced).not.toHaveAttribute('open','');await expect(level).toHaveValue('local');
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await national.focus();await page.keyboard.press('Enter');await expect(advanced).toHaveAttribute('open','');await expect(level).toBeFocused();await expect(level).toHaveValue('national');
+ await expect(country).toHaveValue('br');await expect(region).toHaveValue('other');await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
+ await expect(page.getByRole('link',{name:'Brazil — Chamber of Deputies',exact:true})).toBeVisible();await expect(page.getByRole('link',{name:'Brazil, Paraná — Municipal and council websites',exact:true})).toBeHidden();
+ await country.selectOption('bg');await expect(other.getByRole('button')).toHaveCount(1);await other.getByRole('button',{name:'Regional options'}).click();await expect(level).toHaveValue('regional');await expect(page.getByRole('link',{name:'European Union — Members of the European Parliament',exact:true})).toBeVisible();
+ await country.selectOption('ph');await region.selectOption('other');await expect(other).toBeHidden();
+ await country.selectOption('other');await expect(other).toBeHidden();await country.selectOption('gb');await expect(other).toBeHidden();
+ await expect(page.locator('#quickMailto')).toHaveAttribute('href',mail);expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await expect(p.locator('#quickOtherLevels')).toBeHidden();await p.locator('#advancedDirectory > summary').click();await expect(p.getByRole('link',{name:'Brazil — Chamber of Deputies',exact:true})).toBeVisible();await expect(p.locator('#quickMailto')).toBeVisible();}finally{await c.close()}
 });

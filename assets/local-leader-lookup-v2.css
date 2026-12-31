@@ -1,0 +1,27 @@
+.local-finder-page .main-content{padding-block:clamp(.65rem,2vw,1.5rem) 2rem;max-inline-size:45rem}
+.local-finder-hero.page-hero{padding-block:.25rem .65rem}
+.local-finder-hero h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.07;margin-block:.2rem .4rem;max-inline-size:none}
+.local-finder-hero .lede{margin-block:.35rem .5rem}
+.local-finder-hero .eyebrow{margin-block:0 .3rem}
+.local-finder-content.content{margin-top:.65rem;padding-top:0}
+.local-finder-content.content > * + *{margin-top:.65rem}
+.quick-lookup,.quick-email,.lookup-more{max-inline-size:42rem;margin-inline:auto;margin-block:0 .65rem;padding:clamp(.8rem,2vw,1.2rem)}
+.quick-lookup h2,.quick-email h2{font-size:clamp(1.3rem,4vw,1.8rem);line-height:1.2;margin:.05rem 0 .45rem}
+.quick-lookup p,.quick-email p{margin-block:.35rem .5rem}
+.quick-lookup select{width:100%;min-height:44px;max-width:100%;margin-block:.25rem .45rem}
+.local-finder-note,#quickLookupStatus,.quick-missing p{font-size:.9rem;color:var(--muted);line-height:1.45;margin:.45rem 0}
+#quickLocalRoutes{list-style:none;padding:0;margin:.6rem 0}
+#quickLocalRoutes li{margin:.6rem 0;min-width:0}
+#quickLocalRoutes li span{display:block;font-size:.92rem;line-height:1.4;color:var(--muted);margin:.25rem 0}
+#quickLocalRoutes li a,.quick-email .button,.quick-missing .button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.quick-missing{max-inline-size:42rem;margin-inline:auto;border:1px solid var(--line);border-radius:var(--radius);padding:.7rem .8rem}
+.lookup-more>summary{cursor:pointer;font-weight:650;min-height:44px;align-content:center;color:var(--text)}
+.lookup-more[open]>summary{margin-bottom:.8rem}
+.lookup-more>h2{font-size:1.4rem}
+@media(forced-colors:active){.quick-missing{border-color:CanvasText}.local-finder-note,#quickLookupStatus,.quick-missing p,#quickLocalRoutes li span{color:CanvasText}}
+
+/* A missing local route can expose other levels only after a place is selected. */
+#quickOtherLevels[hidden],#quickOtherLevels button[hidden]{display:none}
+#quickOtherLevels{margin-block:.5rem}
+.quick-level-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.quick-level-actions button{min-block-size:44px;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
