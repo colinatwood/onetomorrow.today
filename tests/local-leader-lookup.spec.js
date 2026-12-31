@@ -553,3 +553,45 @@ test('unenhanced directory stays in country-selector order and users can skip di
   }finally{await context.close()}
  }
 });
+
+test('every listed country and region resolves only its own routes without transmitting choices',async({page,context})=>{
+ const requests=[];
+ await context.route('**/*',route=>{const r=route.request();if(new URL(r.url()).hostname!=='127.0.0.1'){requests.push(r.url());return route.fulfill({status:200,body:'Synthetic external directory'});}return route.continue()});
+ await page.goto('/find-representatives');
+ const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ const country=page.locator('#finderCountry'), region=page.locator('#finderRegion'), visible=page.locator('#quickLocalRoutes li:visible'), fallback=page.locator('#quickLookupFallback');
+ const all=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({country:r.dataset.quickCountry,region:r.dataset.quickRegion||'',label:r.dataset.regionLabel||'',url:r.querySelector('a').href,referrer:r.querySelector('a').referrerPolicy})));
+ const codes=await country.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value).filter(Boolean));
+ expect(new Set(codes).size).toBe(codes.length);
+ expect(all.every(r=>codes.includes(r.country)&&r.referrer==='no-referrer'&&new URL(r.url).protocol==='https:')).toBe(true);
+ const urls=()=>visible.evaluateAll(rows=>rows.map(r=>r.querySelector('a').href).sort());
+ const levels=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({countries:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' ')})));
+ for(const code of codes){
+  await country.selectOption(code);
+  const entries=all.filter(r=>r.country===code);
+  if(entries.some(r=>r.region)){
+   expect(entries.every(r=>r.region&&r.label)).toBe(true);
+   await expect(region).toBeVisible();await expect(region).toHaveValue('');
+   await expect(visible).toHaveCount(0);await expect(fallback).toBeHidden();
+   const expectedRegions=[...new Set(entries.map(r=>r.region))];
+   const choices=await region.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value));
+   expect(choices.filter(v=>v&&v!=='other').sort()).toEqual(expectedRegions.sort());
+   expect(choices).toContain('other');
+   for(const name of expectedRegions){
+    await region.selectOption(name);
+    expect(await urls()).toEqual(entries.filter(r=>r.region===name).map(r=>r.url).sort());await expect(fallback).toBeHidden();
+   }
+   await region.selectOption('other');await expect(visible).toHaveCount(0);await expect(fallback).toBeVisible();
+  }else{
+   await expect(region).toBeHidden();expect(await urls()).toEqual(entries.map(r=>r.url).sort());
+   if(entries.length)await expect(fallback).toBeHidden();else await expect(fallback).toBeVisible();
+  }
+  if(await fallback.isVisible()){
+   const actual=await page.locator('#quickOtherLevels button:visible').evaluateAll(nodes=>nodes.map(n=>n.dataset.quickLevel).sort());
+   const expected=['national','regional','state'].filter(level=>levels.some(row=>row.countries.includes(code)&&row.levels.includes(level))).sort();
+   expect(actual).toEqual(expected);
+  }else await expect(page.locator('#quickOtherLevels')).toBeHidden();
+ }
+ await country.selectOption('');await expect(visible).toHaveCount(0);await expect(region).toBeHidden();await expect(fallback).toBeHidden();
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(requests).toEqual([]);
+});
