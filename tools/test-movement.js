@@ -24,7 +24,10 @@ for(const file of fs.readdirSync(".").filter(f=>f.endsWith(".html"))){
     used.add(Number(id));
   }
   if(html.includes('class="core"')){
-    assert.ok(html.includes(text.en[12]));
+    if(file==='index.html'){
+      assert.doesNotMatch(html,/id="note"|id="copyNote"/);
+      assert.match(html,/href="\/start-here#invite"/);
+    }else assert.ok(html.includes(text.en[12]));
     assert.doesNotMatch(html,/<form\b|<iframe\b|<script[^>]+src="https?:/i);
     for(const lang of Object.keys(text))assert.ok(html.includes('value="'+lang+'"'));
   }

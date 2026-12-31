@@ -40,7 +40,7 @@ test('mission-first native contact link opens the unchanged private draft withou
  }finally{await ctx.close()}
 });
 
-test('mission stays first and the contact pill remains lower right on short mobile and desktop views',async({browser})=>{
+test('the reason stays first and the contact pill remains lower right on short mobile and desktop views',async({browser})=>{
  for(const javaScriptEnabled of [true,false])for(const [width,height] of [[320,667],[375,812],[1280,800]]){
   const c=await browser.newContext({javaScriptEnabled,viewport:{width,height},reducedMotion:'reduce'});
   const p=await c.newPage(),external=[];
@@ -48,7 +48,7 @@ test('mission stays first and the contact pill remains lower right on short mobi
   try{
    await p.goto('http://127.0.0.1:4173/');await p.evaluate(()=>document.fonts.ready);
    const h=p.locator('#mission-title'),statement=p.locator('.mission-statement'),contact=p.getByRole('link',{name:'Contact your representative'});
-   await expect(h).toBeInViewport({ratio:1});await expect(statement).toBeInViewport({ratio:1});await expect(contact).toHaveCount(1);
+   await expect(h).toBeInViewport({ratio:1});await expect(p.locator(".mission-why")).toBeInViewport({ratio:1});await expect(statement).toContainText("global popular sovereignty");await expect(contact).toHaveCount(1);
    expect(await h.evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector('#local-action-title')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
    const r=await contact.boundingBox();expect(r.height).toBeGreaterThanOrEqual(44);expect(r.x+r.width).toBeGreaterThanOrEqual(width-32);expect(r.y+r.height).toBeGreaterThanOrEqual(height-32);
    await p.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));const after=await contact.boundingBox();expect(Math.abs(after.y-r.y)).toBeLessThan(2);
@@ -66,7 +66,10 @@ test('horizons distinguish why, present asks, preparation and long-term destinat
   await p.goto('http://127.0.0.1:4173/');
   await expect(p.locator('#local-action-title')).toHaveText('Contact your representative');
   await expect(p.locator('.mission-why')).toContainText('War, environmental harm and concentrated power');
-  const today=p.getByRole('link',{name:'What to ask representatives now'});await expect(today).toHaveAttribute('href','/today#askToday');await today.focus();await p.keyboard.press('Enter');
+  const today=p.locator('.site-nav').getByRole('link',{name:'Today',exact:true});await expect(today).toHaveAttribute('href','/today');await today.focus();await p.keyboard.press('Enter');
+  await expect(p).toHaveURL(/today$/);
+  await p.locator('.page-sections summary').click();
+  await p.locator('.page-sections a[href="#askToday"]').click();
   await expect(p).toHaveURL(/today#askToday$/);const ask=p.locator('[aria-labelledby="askToday"]');
   await expect(ask.getByRole('heading')).toHaveText('What to ask representatives now');
   for(const text of ['Democratic power:','Peace and the planet:','AI and livelihoods:','Accountability:','If another level has authority','not a claim that a municipality can transfer national sovereignty'])await expect(ask).toContainText(text);
