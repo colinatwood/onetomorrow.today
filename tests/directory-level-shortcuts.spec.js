@@ -9,7 +9,7 @@ test('a local miss offers only actual other directory levels without changing th
   await page.locator('#advancedComposer > summary').click();
  const country=page.locator('#finderCountry'),level=page.locator('#finderLevel'),alternatives=page.locator('#finderOtherLevels');
  await expect(alternatives).toBeHidden();
- await country.selectOption('jp');
+ await country.selectOption('sg');
  await expect(level).toHaveValue('local');
  await expect(page.locator('#finderAdvice')).toContainText('No directory is listed');
  await expect(page.locator('#finderAdvice')).toContainText('Other listed directory levels are available below');
@@ -19,12 +19,12 @@ test('a local miss offers only actual other directory levels without changing th
  await expect(national).toBeVisible();
  await expect(alternatives.getByRole('button')).toHaveCount(1);
  await expect(page.locator('#noDirectorySuggestion')).toBeVisible();
- await expect(page.getByRole('link',{name:'Japan — House of Representatives members',exact:true})).toBeHidden();
+ await expect(page.getByRole('link',{name:'Singapore — Current MPs',exact:true})).toBeHidden();
  expect((await national.boundingBox()).height).toBeGreaterThanOrEqual(44);
  await national.focus();await page.keyboard.press('Enter');
  await expect(level).toHaveValue('national');await expect(level).toBeFocused();
  await expect(alternatives).toBeHidden();
- await expect(page.getByRole('link',{name:'Japan — House of Representatives members',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Singapore — Current MPs',exact:true})).toBeVisible();
  await expect(page.locator('#composerRecipient')).toHaveValue('');
  await expect(page.locator('#composerSubject')).toHaveValue('Synthetic draft subject');
  await expect(page.locator('#composerMessage')).toHaveValue('Synthetic draft body');
