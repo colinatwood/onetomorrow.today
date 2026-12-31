@@ -1,0 +1,6 @@
+/* Keep optional copy beside the existing readable draft, without implying send. */
+.local-draft-copy-controls{min-width:0;overflow-wrap:anywhere}
+.local-draft-copy-controls .local-draft-copy[hidden]{display:none}
+.local-draft-copy{display:inline-block;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:transparent;color:inherit;border:1px solid currentColor;border-radius:.55rem;font:inherit;font-weight:600;padding:.5em .8em;cursor:pointer}
+.local-draft-copy:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.local-draft-copy-controls [role="status"]:not(:empty){display:block;margin-block:.4em;font-size:.92em}
