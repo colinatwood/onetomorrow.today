@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(61);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(62);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -143,7 +143,7 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(61);
+  expect(quick).toHaveLength(62);
   expect(new Set(quick.map(r=>r.code)).size).toBe(43);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
@@ -209,7 +209,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(61);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(62);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -349,7 +349,8 @@ test('Canada presents six verified provincial and territorial starting points wi
   ['sk','Canada, Saskatchewan — Municipal directory','https://www.saskatchewan.ca/government/municipal-administration/municipal-directory','Saskatchewan only'],
   ['nb','Canada, New Brunswick — Local government contacts','https://www.gnb.ca/en/topic/family-home-community/communty-local-gov/contacts.html','New Brunswick only'],
   ['nl','Canada, Newfoundland and Labrador — Municipal and community directory','https://www.gov.nl.ca/mca/municipal-directory/','Newfoundland and Labrador only'],
-  ['nt','Canada, Northwest Territories — Community government profiles','https://gnwt.ca/communities/community-governments/profiles-and-contacts','Northwest Territories only']
+  ['nt','Canada, Northwest Territories — Community government profiles','https://gnwt.ca/communities/community-governments/profiles-and-contacts','Northwest Territories only'],
+  ['ns','Canada, Nova Scotia — Municipal directory','https://nsfm.ca/membership-directory.html','Nova Scotia only']
  ];
  for(const [i,[code,advanced,url,scope]] of cases.entries()){
   await page.goto('/find-representatives');
@@ -358,7 +359,7 @@ test('Canada presents six verified provincial and territorial starting points wi
   await page.selectOption('#finderCountry','ca');
   const region=page.locator('#finderRegion');
   expect(await region.locator('option').evaluateAll(nodes=>nodes.map(n=>[n.value,n.textContent]))).toEqual([
-   ['','Choose your area'],['bc','British Columbia'],['nb','New Brunswick'],['nl','Newfoundland and Labrador'],['nt','Northwest Territories'],['qc','Québec'],['sk','Saskatchewan'],['other','My area is not listed']
+   ['','Choose your area'],['bc','British Columbia'],['nb','New Brunswick'],['nl','Newfoundland and Labrador'],['nt','Northwest Territories'],['ns','Nova Scotia'],['qc','Québec'],['sk','Saskatchewan'],['other','My area is not listed']
   ]);
   await region.selectOption('other');await expect(page.locator('#quickLookupFallback')).toBeVisible();
   await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
@@ -540,7 +541,7 @@ test('unenhanced directory stays in country-selector order and users can skip di
    if(enabled)await context.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
    await p.goto('http://127.0.0.1:4173/find-representatives');
    const rows=p.locator('#quickLocalRoutes li');
-   await expect(rows).toHaveCount(61);
+   await expect(rows).toHaveCount(62);
    const order=await p.locator('#finderCountry option').evaluateAll(nodes=>nodes.map(n=>n.value));
    const codes=await rows.evaluateAll(nodes=>nodes.map(n=>n.dataset.quickCountry));
    expect(codes.map(c=>order.indexOf(c))).toEqual(codes.map(c=>order.indexOf(c)).sort((a,b)=>a-b));
