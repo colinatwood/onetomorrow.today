@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(50);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(53);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -66,6 +66,7 @@ const addedRoutes=[
  ['ie','Ireland · Find your local authority','Ireland — Find your local authority','https://www.localgov.ie/find-my-local-authority'],
  ['nl','Netherlands · Municipal directory','Netherlands — Municipal directory','https://organisaties.overheid.nl/Gemeenten/'],
  ['in','India · Local government websites','India — Local government websites','https://igod.gov.in/leg/L008/organizations'],
+ ['bd', 'Bangladesh · Subdistrict government websites', 'Bangladesh — Subdistrict government websites', 'https://bangladesh.gov.bd/views/upazila-list'],
  ['si','Slovenia · Municipal directory','Slovenia — Municipal directory','https://www.gov.si/podrocja/drzava-in-druzba/lokalna-samouprava-in-regionalni-razvoj/lokalna-samouprava/obcine/'],
  ['cz','Czechia · Local authority register','Czechia — Local authority register','https://www.czechpoint.cz/sovm/organy-uzemni-samospravy'],
  ['lk','Sri Lanka · Local authority websites','Sri Lanka — Local authority websites','https://www.gov.lk/webdirectory/localauthority'],
@@ -100,6 +101,7 @@ test('expanded local directory routes use private static handoffs with clear jur
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href',url);
   await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  if(code==='bd'){await expect(link.locator('..')).toContainText('administrative offices, not a directory of elected representatives');}
   if(code==='si'){await expect(link.locator('..')).toContainText('Slovene-language directory');await expect(link.locator('..')).toContainText('Some links use HTTP');}
   if(code==='cz'){await expect(link.locator('..')).toContainText('self-government register');await expect(link.locator('..')).toContainText('not an address match');}
   if(code==='lk'){await expect(link.locator('..')).toContainText('Pradeshiya Sabhas');await expect(link.locator('..')).toContainText('Coverage of websites is limited');}
@@ -133,8 +135,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(50);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(34);
+  expect(quick).toHaveLength(53);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(36);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -199,7 +201,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(50);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(53);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -476,8 +478,10 @@ test('quick local misses offer only actual other levels with explicit scope and 
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await expect(p.locator('#quickOtherLevels')).toBeHidden();await p.locator('#advancedDirectory > summary').click();await expect(p.getByRole('link',{name:'Brazil — Chamber of Deputies',exact:true})).toBeVisible();await expect(p.locator('#quickMailto')).toBeVisible();}finally{await c.close()}
 });
 
-test('Trinidad, Anambra, Ilocos Sur and Buenos Aires Province use explicit regional choices with private exact links',async({page,context})=>{
+test('Regional directory routes including Malaysia use explicit regional choices with private exact links',async({page,context})=>{
  const cases=[
+  ['my', 'penang', 'Malaysia (Penang) · Local authority websites', 'Malaysia, Penang — Local authority websites', 'https://www.penang.gov.my/index.php?Itemid=1769&id=35&lang=en&option=com_sppagebuilder&view=page', 'Penang only'],
+  ['my', 'selangor', 'Malaysia (Selangor) · Council websites', 'Malaysia, Selangor — Council websites', 'https://www.mpsepang.gov.my/en/link/', 'Selangor only'],
   ['ar','buenos-aires','Argentina (Buenos Aires Province) · Municipal websites','Argentina, Buenos Aires Province — Municipal websites','https://www.gba.gob.ar/municipios/','not the autonomous City of Buenos Aires'],
   ['tt','trinidad','Trinidad · Municipal corporations','Trinidad — Municipal corporations','https://rdlg.gov.tt/municipal-corporations/','Trinidad only'],
   ['ng','anambra','Nigeria (Anambra) · Local government websites','Nigeria, Anambra — Local government websites','https://lg.an.gov.ng/','Anambra only'],
@@ -489,7 +493,7 @@ test('Trinidad, Anambra, Ilocos Sur and Buenos Aires Province use explicit regio
   const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);await page.selectOption('#finderCountry',code);
   const region=page.locator('#finderRegion'),rows=page.locator('#quickLocalRoutes li:visible');await expect(region).toBeVisible();await expect(rows).toHaveCount(0);
   await region.selectOption('other');await expect(rows).toHaveCount(0);await expect(page.locator('#quickLookupFallback')).toBeVisible();
-  await region.selectOption(area);await expect(rows).toHaveCount(1);await expect(rows).toContainText(scope);const link=rows.getByRole('link',{name:quick,exact:true});await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  await region.selectOption(area);await expect(rows).toHaveCount(1);await expect(rows).toContainText(scope);if(code==='my'){await expect(rows).toContainText('not a list of elected representatives');await expect(region.locator('option')).toHaveCount(4);}const link=rows.getByRole('link',{name:quick,exact:true});await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
   await page.locator('#advancedDirectory > summary').click();await page.selectOption('#finderLevel','local');const mirror=page.locator('#directoryList').getByRole('link',{name:advanced,exact:true});await expect(mirror).toBeVisible();await expect(mirror).toHaveAttribute('href',url);
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);await link.click();await expect(page.locator('body')).toHaveText('Synthetic regional directory');
