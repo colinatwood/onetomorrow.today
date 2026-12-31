@@ -9,7 +9,7 @@ test('first action and minimum-size header controls fit short English phone view
   await page.setViewportSize({width,height:667});
   for(const route of ['/','/start-here','/direction']){
    await page.goto(route);await page.evaluate(()=>document.fonts.ready);
-   const box=await page.locator('.lead .button').boundingBox();
+   const box=await page.locator(route==='/'?'#initialLocalMailto':'.lead .button').boundingBox();
    expect(box.y+box.height,`${route} on ${width}px`).toBeLessThanOrEqual(667);
    const header=await page.locator('.site-header').boundingBox();
    expect(header.height,`${route} phone header`).toBeLessThanOrEqual(200);
