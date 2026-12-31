@@ -29,7 +29,7 @@ test("skip link and role choices are keyboard accessible",async ({page})=>{
 });
 test("copy only on request, without sending or persisting the draft",async ({page,context})=>{
   await context.grantPermissions(["clipboard-read","clipboard-write"]);
-  await page.goto("/?ref=test");
+  await page.goto("/start-here?ref=test");
   await page.locator(".header-options summary").click();
   const requests=[];
   page.on("request",r=>requests.push(r.url()+" "+r.postData()));
@@ -55,7 +55,9 @@ test("partial language identifies English fallbacks and preserves an edited invi
   await expect(page.locator('[data-copy="8"]')).toHaveAttribute("lang","pcm");
   await expect(page.locator("#why-more").locator("..")).toHaveAttribute("lang","en");
   await expect(page.locator("#why-more").locator("..")).toHaveAttribute("dir","ltr");
+  await page.goto("/direction");
   await expect(page.locator("#note")).toHaveAttribute("lang","pcm");
+  await page.locator(".header-options summary").click();
   await page.fill("#note","میرا پیغام");
   await expect(page.locator(".header-options")).not.toHaveAttribute("open", "");
   await page.locator(".header-options summary").click();
@@ -71,7 +73,7 @@ test("Bengali core text and controls remain selected",async ({page})=>{
   await page.selectOption("#languageSelect","bn");
   await expect(page.locator("html")).toHaveAttribute("lang","bn");
   await expect(page.locator('[data-copy="8"]')).toHaveAttribute("lang","bn");
-  await expect(page.locator("#note")).toHaveAttribute("lang","bn");
+  await expect(page.locator("#local-action-title span")).toHaveAttribute("lang","bn");
   await expect(page.locator('[data-toggle="large-text"]')).toHaveText("লেখা বড় করুন");
   await expect(page.locator("#partial-language-notice")).toBeVisible();
 });
@@ -83,8 +85,7 @@ test('Additional core language drafts switch without English fallbacks', async (
     await page.selectOption('#languageSelect',lang);
     await expect(page.locator('html')).toHaveAttribute('lang',lang);
     await expect(page.locator('[data-copy="8"]')).toHaveAttribute('lang',lang);
-    await expect(page.locator('[data-copy="47"]')).toHaveAttribute('lang',lang);
-    await expect(page.locator('#note')).toHaveAttribute('lang',lang);
+    await expect(page.locator('#local-action-title span')).toHaveAttribute('lang',lang);
     await expect(page.locator('#partial-language-notice')).toBeVisible();
   }
 });

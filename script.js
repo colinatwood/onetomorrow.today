@@ -1377,12 +1377,13 @@
       languageLabel.textContent = strings[40];
       tagElement(languageLabel, chosen, dir);
       const note = document.querySelector("#note");
-      if(!note.dataset.edited) {
+      if(note && !note.dataset.edited) {
         note.value = strings[12];
         tagElement(note, partialLocales.includes(chosen) && !fullCoreDraftLocales.includes(chosen) ? "en" : chosen, partialLocales.includes(chosen) && !fullCoreDraftLocales.includes(chosen) ? "ltr" : dir);
         note.setAttribute("dir", "auto");
       }
-      document.querySelector("#result").textContent = "";
+      const result = document.querySelector("#result");
+      if(result) result.textContent = "";
     }
     const share = document.querySelector("[data-share-page]");
     if(share) { share.removeAttribute("aria-label"); tagMessage(share, chosen, "share_page"); }
