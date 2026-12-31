@@ -49,6 +49,7 @@ test('copy denial is truthful; readable text and mailto remain, no clipboard rea
   await button.click();await expect(page.locator('#'+status)).toContainText('Could not copy.');
   await expect(page.locator('#'+source)).toBeVisible();
   if(source==='quickMailto')await expect(page.locator('#quickDraftText')).toHaveAttribute('open','');
+  if(source==='initialLocalMailto')await expect(page.locator('#initialDraftText')).toHaveAttribute('open','');
   expect(await page.evaluate(()=>[window.copyAttempt,window.readAttempt])).toEqual([1,0]);
  }
 });
@@ -64,7 +65,7 @@ test('blocked script and absent clipboard both leave copy hidden and native mail
     if(path.includes('#decisionEvidence')){await p.locator('#decisionEvidence > summary').click();await p.locator('#recordQuestionText > summary').click();}else if(path.startsWith('/local-government')){await p.locator('#no-reply > summary').click();await p.locator('#no-reply .followup-draft > summary').click()}
     await expect(p.locator('[data-copy-local-draft="'+source+'"]')).toBeHidden();await expect(p.locator('#'+source)).toBeVisible();
     await expect(p.locator('#'+source)).toHaveAttribute('href',/^mailto:\?subject=/);
-    if(source==='quickMailto'){const detail=p.locator('#quickDraftText');await expect(detail).not.toHaveAttribute('open','');await detail.locator('summary').focus();await p.keyboard.press('Enter');await expect(detail).toHaveAttribute('open','');const paras=await detail.locator('p').allTextContents();const href=new URL(await p.locator('#'+source).getAttribute('href'));expect(paras[0]).toBe('Subject: '+href.searchParams.get('subject'));expect(paras.slice(1).join('\n\n')).toBe(href.searchParams.get('body'));}
+    if(source==='quickMailto'||source==='initialLocalMailto'){const detail=p.locator(source==='quickMailto'?'#quickDraftText':'#initialDraftText');await expect(detail).not.toHaveAttribute('open','');await detail.locator('summary').focus();await p.keyboard.press('Enter');await expect(detail).toHaveAttribute('open','');const paras=await detail.locator('p').allTextContents();const href=new URL(await p.locator('#'+source).getAttribute('href'));expect(paras[0]).toBe('Subject: '+href.searchParams.get('subject'));expect(paras.slice(1).join('\n\n')).toBe(href.searchParams.get('body'));}
     expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
    }
   }finally{await ctx.close()}
