@@ -43,6 +43,15 @@ for(const [slug] of timeframes){
    const plan=page.locator('.charter-panel').first();
    await expect(resource).toContainText('02 · Resources and evidence');
    await expect(plan).toContainText('03 · Implementation plan');
+   const shortLinks=resource.locator('.horizon-resource-links a'),evidence=resource.locator('.horizon-evidence');
+   expect(await shortLinks.count()).toBeGreaterThanOrEqual(2);
+   await expect(evidence).not.toHaveAttribute('open','');
+   await expect(shortLinks.first()).toBeVisible();
+   await evidence.locator('summary').focus();await page.keyboard.press('Enter');
+   await expect(evidence).toHaveAttribute('open','');
+   const shortUrls=await shortLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+   expect(await evidence.locator('.source-list a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))).toEqual(shortUrls);
+   await evidence.locator('summary').click();
    expect(await resource.evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('.charter-panel')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
    await page.setViewportSize({width:1280,height:850});
    const picture=await art.boundingBox(),heading=await intro.locator('h1').boundingBox();

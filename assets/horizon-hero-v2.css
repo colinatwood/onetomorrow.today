@@ -23,3 +23,9 @@ body.horizon-page{padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
 @media(max-height:420px){.horizon-page .contact-float{position:static;margin:.55em 0 .8em;max-width:100%}body.horizon-page{padding-bottom:0}html:has(body.horizon-page){scroll-padding-bottom:0}}
 @media(forced-colors:active){.horizon-page .contact-float{background:ButtonFace;color:ButtonText;border:2px solid ButtonText;box-shadow:none}.horizon-page .contact-float:focus-visible{outline-color:Highlight}}
 @media print{.horizon-page .contact-float{position:static;box-shadow:none}body.horizon-page{padding-bottom:0}}
+/* Visible resource destinations, with the detailed evidence ledger on demand. */
+.horizon-page .horizon-resource-links{list-style:none;margin:.7rem 0;padding:0;display:grid;gap:.3rem .9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.horizon-resource-links a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.horizon-resource-note{color:var(--muted);margin:.5rem 0}
+.horizon-evidence{border-top:1px solid var(--line-strong);padding-block-start:.4rem}
+.horizon-evidence summary{cursor:pointer;min-height:44px;align-content:center;font-weight:600}
