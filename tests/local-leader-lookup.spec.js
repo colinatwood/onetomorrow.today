@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(37);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(38);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -120,8 +120,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(37);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(22);
+  expect(quick).toHaveLength(38);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(23);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -183,10 +183,10 @@ test('conditional region selector shows one route, resets between countries and 
 });
 
 test('blocked new enhancement leaves all local links visible, no unusable region selector',async({page})=>{
- await page.route('**/assets/local-leader-lookup-v2.js',route=>route.abort());
+ await page.route('**/assets/local-leader-lookup-v3.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(37);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(38);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -402,4 +402,22 @@ test('Colombia shows only the verified regions and provides a private missing-ar
   expect(external).toHaveLength(i);await link.click();await expect(page.locator('body')).toHaveText('Synthetic Colombian directory');
  }
  expect(external).toEqual(cases.map(r=>({url:r[2],method:'GET',body:null,referrer:undefined})));
+});
+
+test('Philippines single verified province requires an explicit area choice and preserves other-area fallback',async({page,context,browser})=>{
+ const url='https://region1.dilg.gov.ph/index.php/2016-04-28-14-43-07/lgus-of-region-1-websites/2-uncategorised/291-ilocos-norte-provincial-cities-and-municipalities-websites';
+ const external=[];await context.route('**/*',route=>{const req=route.request();if(new URL(req.url()).hostname!=='127.0.0.1'){external.push({url:req.url(),method:req.method(),body:req.postData(),referrer:req.headers().referer});return route.fulfill({status:200,body:'Synthetic provincial directory'});}return route.continue()});
+ await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
+ const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ await page.selectOption('#finderCountry','ph');const region=page.locator('#finderRegion'),rows=page.locator('#quickLocalRoutes li:visible');
+ await expect(region).toBeEnabled();await expect(region).toBeVisible();await expect(rows).toHaveCount(0);
+ expect(await region.locator('option').evaluateAll(nodes=>nodes.map(n=>[n.value,n.textContent]))).toEqual([['','Choose your area'],['ilocos-norte','Ilocos Norte'],['other','My area is not listed']]);
+ await region.selectOption('other');await expect(rows).toHaveCount(0);await expect(page.locator('#quickLookupFallback')).toBeVisible();
+ await region.selectOption('ilocos-norte');await expect(rows).toHaveCount(1);await expect(rows).toContainText('Ilocos Norte only');await expect(rows).toContainText('provincial profiles');await expect(page.locator('#quickLookupFallback')).toBeHidden();
+ const link=rows.locator('a');await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+ await page.locator('#advancedDirectory > summary').click();await page.selectOption('#finderLevel','local');const counterpart=page.locator('#directoryList').getByRole('link',{name:'Philippines, Ilocos Norte — Local government websites',exact:true});await expect(counterpart).toBeVisible();await expect(counterpart).toHaveAttribute('href',url);
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
+ await link.click();await expect(page.locator('body')).toHaveText('Synthetic provincial directory');expect(external).toEqual([{url,method:'GET',body:null,referrer:undefined}]);
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');const noScript=p.locator('#quickLocalRoutes').getByRole('link',{name:'Philippines (Ilocos Norte) · Local government websites'});await expect(noScript).toBeVisible();await expect(noScript).toHaveAttribute('href',url);await expect(noScript.locator('..')).toContainText('Ilocos Norte only');}finally{await c.close()}
 });
