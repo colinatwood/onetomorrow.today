@@ -118,5 +118,6 @@ test('advanced draft remains mailto-only even when a direct-send service is avai
  await page.locator('#clearComposer').click();
  await expect(page.locator('#composerRecipient')).toHaveValue('');
  await expect(page.locator('#composerMessage')).toHaveValue('');
+ await expect(page.locator('#composeEmail')).toBeHidden();
  expect(requests.every(r=>new URL(r.url).hostname==='127.0.0.1'&&r.method==='GET'&&r.body===null&&!/direct-representative-send|api\/representative-send|Private.test|office%40example/.test(r.url))).toBe(true);
 });

@@ -1,0 +1,2 @@
+/* The mailto editor and its action are hidden until their local state is ready. */
+#composeEmail[hidden], #composer[hidden] { display: none; }
