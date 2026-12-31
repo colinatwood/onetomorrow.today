@@ -19,8 +19,9 @@ test('homepage and finder link to a clear response-based plan without sending or
   const paras=await panel.locator('#no-reply .followup-draft p').allTextContents();expect(u.searchParams.get('subject')).toBe(paras[0].replace(/^Subject:\s*/,''));expect(u.searchParams.get('body')).toBe(paras.slice(1).join('\n\n'));
   await expect(panel.getByRole('heading',{name:'Make the next step measurable'})).toBeVisible();
   await expect(panel).toContainText('Example, not an existing pilot');
+  await expect(panel).toContainText('Ready or hold?');await expect(panel).toContainText('ask for the missing evidence before proposing a trial');await expect(panel).toContainText('pause and review rather than expand');
   await expect(panel.locator('form,input,textarea')).toHaveCount(0);
-  const downloadPromise=p.waitForEvent('download');await panel.getByRole('link',{name:'Download the private next-step worksheet (text)'}).click();const dl=await downloadPromise;expect(dl.suggestedFilename()).toBe('local-action-next-step-v4.txt');expect(await dl.failure()).toBeNull();await dl.delete();
+  const downloadPromise=p.waitForEvent('download');await panel.getByRole('link',{name:'Download the private next-step worksheet (text)'}).click();const dl=await downloadPromise;expect(dl.suggestedFilename()).toBe('local-action-next-step-v5.txt');expect(await dl.failure()).toBeNull();await dl.delete();
   expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await p.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await p.goto('http://127.0.0.1:4173/find-representatives');await expect(p.getByRole('link',{name:'After sending: next steps'})).toHaveAttribute('href','/local-government#afterContact');
@@ -57,13 +58,13 @@ test('participation choices and evidence guide are compact, keyboard-accessible 
   expect(external).toEqual(sources.map(r=>({url:r[1],method:'GET',body:null,referrer:undefined})));
   await p.goto('http://127.0.0.1:4173/local-government#decisionEvidenceTitle');
   const proof=p.locator('#decisionEvidence');await expect(proof).not.toHaveAttribute('open','');
-  await proof.locator('summary').click();
+  await proof.locator(':scope > summary').click();
   for(const stage of ['Proposed:','Approved:','Implemented:','Measured:'])await expect(proof.locator(':scope > ul').getByText(stage,{exact:true})).toBeVisible();
   await expect(proof).toContainText('record the result as unknown');
   await expect(proof).toContainText('explicit public acknowledgement');
   await expect(p.locator('.followup-panel form,.followup-panel input,.followup-panel textarea')).toHaveCount(0);
   const downloadPromise=p.waitForEvent('download');await p.getByRole('link',{name:'Download the private next-step worksheet (text)'}).click();const d=await downloadPromise;
-  expect(d.suggestedFilename()).toBe('local-action-next-step-v4.txt');
+  expect(d.suggestedFilename()).toBe('local-action-next-step-v5.txt');
   const worksheet=fs.readFileSync(await d.path(),'utf8');expect(worksheet).toContain('PUBLIC EVIDENCE CHECK');expect(worksheet).toContain('Missing evidence / unknown status');expect(worksheet).toContain('public-record rules');await d.delete();
  }finally{await c.close()}
 });
@@ -107,7 +108,7 @@ test('Portland example differentiates actual stages and keeps public sources vis
    const proof=p.locator('#decisionEvidence'),worked=p.locator('#portlandEvidence');
    await expect(proof).not.toHaveAttribute('open','');
    await expect(worked).toBeHidden();
-   const summary=proof.locator('summary');await summary.focus();await p.keyboard.press('Enter');
+   const summary=proof.locator(':scope > summary');await summary.focus();await p.keyboard.press('Enter');
    await expect(worked).toBeVisible();
    await expect(worked).toContainText('Not a OneTomorrow project, partnership or selected pilot');
    await expect(worked).toContainText('October 30 city agenda preview');
@@ -132,7 +133,7 @@ test('Portland example differentiates actual stages and keeps public sources vis
   await p.goto('http://127.0.0.1:4173/local-government');
   const dp=p.waitForEvent('download');await p.getByRole('link',{name:'Download the private next-step worksheet (text)'}).click();
   const d=await dp;const text=require('node:fs').readFileSync(await d.path(),'utf8');
-  expect(d.suggestedFilename()).toBe('local-action-next-step-v4.txt');
+  expect(d.suggestedFilename()).toBe('local-action-next-step-v5.txt');
   for(const snippet of ['WORKED EXAMPLE: PORTLAND','Measured: unknown','Order 99-26/27','illustration only, not sent'])expect(text).toContain(snippet);
   await d.delete();
  }finally{await c.close()}
@@ -150,13 +151,17 @@ test('missing or conflicting public records give a concrete private follow-up wi
   const summary=page.locator('#decisionEvidenceTitle');await expect(summary).toBeVisible();await summary.focus();await page.keyboard.press('Enter');
   await expect(next).toBeVisible();await expect(next.locator('li')).toHaveCount(3);
   for(const phrase of ['decision number','separate decision','mark the disputed fact unknown','existing aggregate results, not personal data or new tracking','next public review date','Nothing is sent automatically'])await expect(next).toContainText(phrase);
-  await expect(next.locator('form,input,textarea,button,a')).toHaveCount(0);
+  await expect(next.locator('form,input,textarea')).toHaveCount(0);
+  const link=next.getByRole('link',{name:'Open public-record question'});await expect(link).toBeVisible();
+  const u=new URL(await link.getAttribute('href'));expect(u.protocol).toBe('mailto:');expect(u.pathname).toBe('');expect([...u.searchParams.keys()]).toEqual(['subject','body']);
+  await next.getByText('Read or copy the question',{exact:true}).click();const paras=await next.locator('#recordQuestionText p').allTextContents();
+  expect(paras[0]).toBe('Subject: '+u.searchParams.get('subject'));expect(paras.slice(1).join('\n\n')).toBe(u.searchParams.get('body'));await expect(next.locator('[data-copy-local-draft]')).toBeHidden();
   const before=await page.evaluate(()=>document.documentElement.scrollWidth);
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');
   expect(before).toBeLessThanOrEqual(320);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   const fs=require('node:fs');
-  for(const [label,name] of [['Download the private next-step worksheet (text)','local-action-next-step-v4.txt'],['Download this outreach guide','local-outreach-guide-v7.txt']]){
+  for(const [label,name] of [['Download the private next-step worksheet (text)','local-action-next-step-v5.txt'],['Download this outreach guide','local-outreach-guide-v8.txt']]){
    const promise=page.waitForEvent('download');await page.getByRole('link',{name:label,exact:true}).click();
    const file=await promise;expect(file.suggestedFilename()).toBe(name);const text=fs.readFileSync(await file.path(),'utf8');
    expect(text).toContain('disputed fact unknown');expect(text).toContain('new tracking');await file.delete();

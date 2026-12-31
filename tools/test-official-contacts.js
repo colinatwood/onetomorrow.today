@@ -28,6 +28,9 @@ try {
   assert.match(rendered,/data-contact-state="retired"/);
   assert(!rendered.includes('mailto:'+fixture.records[0].events[0].email));
   assert.match(rendered,/Contact history/);
+  assert.match(rendered,/Last recorded contact review/);
+  assert.match(rendered,/A source check is not independent contact verification/);
+  assert.doesNotMatch(rendered,/No automatic review is scheduled/);
   fixture.records[0].events[0].visitor_email='not-permitted@example.test';
   fs.writeFileSync(dataPath,JSON.stringify(fixture));
   assert.notEqual(run().status,0,'unexpected identifying fields must fail validation');

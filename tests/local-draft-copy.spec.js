@@ -2,11 +2,14 @@ const {test,expect}=require('@playwright/test');
 const cases=[
  ['/', 'initialLocalMailto','Copy suggested email','initialLocalCopyStatus'],
  ['/local-government#afterContact','followupMailto','Copy follow-up email','followupLocalCopyStatus'],
+ ['/local-government#decisionEvidence','recordQuestionMailto','Copy public-record question','recordQuestionCopyStatus'],
  ['/find-representatives','quickMailto','Copy suggested email','quickLocalCopyStatus']
 ];
 async function reveal(page,path){
+ await page.goto("about:blank");
  await page.goto(path);
- if(path.startsWith('/local-government')){
+ if(path.includes('#decisionEvidence')){await page.locator('#decisionEvidence > summary').click();await page.locator('#recordQuestionText > summary').click();}
+ else if(path.startsWith('/local-government')){
   await page.locator('#no-reply > summary').click();
   await page.locator('#no-reply .followup-draft > summary').click();
  }
@@ -58,7 +61,7 @@ test('blocked script and absent clipboard both leave copy hidden and native mail
    const p=await ctx.newPage();
    for(const [path,source,label] of cases){
     await p.goto('http://127.0.0.1:4173'+path);
-    if(path.startsWith('/local-government')){await p.locator('#no-reply > summary').click();await p.locator('#no-reply .followup-draft > summary').click()}
+    if(path.includes('#decisionEvidence')){await p.locator('#decisionEvidence > summary').click();await p.locator('#recordQuestionText > summary').click();}else if(path.startsWith('/local-government')){await p.locator('#no-reply > summary').click();await p.locator('#no-reply .followup-draft > summary').click()}
     await expect(p.locator('[data-copy-local-draft="'+source+'"]')).toBeHidden();await expect(p.locator('#'+source)).toBeVisible();
     await expect(p.locator('#'+source)).toHaveAttribute('href',/^mailto:\?subject=/);
     if(source==='quickMailto'){const detail=p.locator('#quickDraftText');await expect(detail).not.toHaveAttribute('open','');await detail.locator('summary').focus();await p.keyboard.press('Enter');await expect(detail).toHaveAttribute('open','');const paras=await detail.locator('p').allTextContents();const href=new URL(await p.locator('#'+source).getAttribute('href'));expect(paras[0]).toBe('Subject: '+href.searchParams.get('subject'));expect(paras.slice(1).join('\n\n')).toBe(href.searchParams.get('body'));}
