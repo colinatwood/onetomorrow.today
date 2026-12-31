@@ -600,3 +600,21 @@ test('every listed country and region resolves only its own routes without trans
  await country.selectOption('');await expect(visible).toHaveCount(0);await expect(region).toBeHidden();await expect(fallback).toBeHidden();
  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(requests).toEqual([]);
 });
+
+test('missing-area guidance offers a private keyboard jump to the public-source suggestion policy',async({page,context,browser})=>{
+ const url='https://github.com/colinatwood/onetomorrow.today/issues/new?template=directory-suggestion.yml';
+ const external=[];await context.route('**/*',route=>{const r=route.request();if(new URL(r.url()).hostname!=='127.0.0.1'){external.push({url:r.url(),method:r.method(),body:r.postData(),referrer:r.headers().referer});return route.fulfill({status:200,body:'Synthetic external suggestion'});}return route.continue()});
+ await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
+ const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ const jump=page.getByRole('link',{name:'Found a public directory? Help us add it.'});
+ await expect(jump).toBeHidden();await page.selectOption('#finderCountry','no');await page.selectOption('#finderRegion','telemark');await expect(jump).toBeHidden();
+ await page.selectOption('#finderRegion','other');await expect(jump).toBeVisible();
+ await expect(page.locator('#quickLookupFallback')).toContainText('responsible elected office');
+ await jump.focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#missingContactHelp$/);
+ const help=page.locator('#missingContactHelp');await expect(help).toBeFocused();await expect(help).toContainText('User identified · not verified');await expect(help).toContainText('GitHub issue and account name are public');await expect(help).toContainText('never add your street address, personal email, private lookup results or draft');
+ await page.keyboard.press('Tab');const submit=page.getByRole('link',{name:'Suggest a missing contact',exact:true});await expect(submit).toBeFocused();await expect(submit).toHaveAttribute('aria-describedby','missingContactHelp');await expect(submit).toHaveAttribute('href',url);await expect(submit).toHaveAttribute('referrerpolicy','no-referrer');
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
+ await page.keyboard.press('Enter');await expect(page.locator('body')).toHaveText('Synthetic external suggestion');expect(external).toEqual([{url,method:'GET',body:null,referrer:undefined}]);
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives#missingContactHelp');await expect(p.locator('#missingContactHelp')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact',exact:true})).toHaveAttribute('href',url);}finally{await c.close()}
+});
