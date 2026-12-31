@@ -111,7 +111,7 @@ test('advanced draft remains mailto-only even when a direct-send service is avai
  await page.locator('#composerSubject').fill('Private test subject');
  await page.locator('#composerMessage').fill('Private test message');
  const href=await page.locator('#composeEmail').getAttribute('href');
- const draft=new URL(href);expect(draft.protocol).toBe('mailto:');expect(draft.pathname).toBe('office@example.gov');
+ const draft=new URL(href);expect(draft.protocol).toBe('mailto:');expect(decodeURIComponent(draft.pathname)).toBe('office@example.gov');
  expect(draft.searchParams.get('subject')).toBe('Private test subject');expect(draft.searchParams.get('body')).toBe('Private test message');
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
