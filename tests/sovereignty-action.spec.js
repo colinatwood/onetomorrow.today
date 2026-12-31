@@ -33,7 +33,10 @@ test('front-page email text and optional local draft work without scripts or ext
   await expect(page.locator('#local-action-title')).toBeFocused();
   const panel=page.locator('[aria-labelledby="local-action-title"]');
   await expect(panel.getByRole('link',{name:'Find the right local office'})).toHaveAttribute('href','/find-representatives');
-  const draft=panel.locator('.local-action-draft');const paras=await draft.locator('p').allTextContents();
+  const draft=panel.locator('.local-action-draft');const details=draft.locator('#initialDraftText');await expect(details).not.toHaveAttribute('open','');
+  await expect(draft.getByRole('link',{name:'Open draft in my email app'})).toBeVisible();
+  await details.locator('summary').focus();await page.keyboard.press('Enter');await expect(details).toHaveAttribute('open','');
+  const paras=await details.locator('p').allTextContents();
   const href=await draft.getByRole('link',{name:'Open draft in my email app'}).getAttribute('href');
   const url=new URL(href);
   expect(url.protocol).toBe('mailto:');expect(url.pathname).toBe('');
@@ -44,4 +47,30 @@ test('front-page email text and optional local draft work without scripts or ext
   expect(external).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  }finally{await ctx.close()}
+});
+
+test('front-page action exposes the recipientless draft within the first phone viewport, with or without scripts',async({browser})=>{
+ for(const javaScriptEnabled of [true,false])for(const [width,height] of [[320,667],[375,812]]){
+  const c=await browser.newContext({javaScriptEnabled,viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  const p=await c.newPage(),external=[];
+  await c.route('**/*',r=>{const req=r.request();if(new URL(req.url()).hostname!=='127.0.0.1'||req.method()!=='GET'||req.postData()!==null){external.push(req.url());return r.abort()}return r.continue()});
+  try{
+   await p.goto('http://127.0.0.1:4173/');
+   await p.locator('.lead .button').click();
+   const title=p.locator('#local-action-title'),office=p.getByRole('link',{name:'Find the right local office'}),mail=p.locator('#initialLocalMailto'),read=p.locator('#initialDraftText');
+   await expect(title).toBeFocused();
+   await expect(office).toBeInViewport({ratio:1});
+   await expect(mail).toBeInViewport({ratio:1});
+   await expect(read).not.toHaveAttribute('open','');
+   await expect(mail).toHaveAttribute('href',/^mailto:\?subject=/);
+   expect((await mail.boundingBox()).height).toBeGreaterThanOrEqual(44);
+   expect(external).toEqual([]);
+   await p.evaluate(()=>document.documentElement.style.fontSize='200%');
+   expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+   await read.locator('summary').focus();await p.keyboard.press('Enter');await expect(read).toHaveAttribute('open','');
+   expect((await read.locator('summary').boundingBox()).height).toBeGreaterThanOrEqual(44);
+   expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+   expect(external).toEqual([]);
+  }finally{await c.close()}
+ }
 });
