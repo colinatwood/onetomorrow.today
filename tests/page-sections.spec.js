@@ -73,7 +73,7 @@ test('action guide downloads are available near the introduction without JavaScr
  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667},acceptDownloads:true});
  try{
   const page=await ctx.newPage();
-  for(const [route,file] of [['/conversation','community-conversation-worksheet.txt'],['/decision-guide','adaptive-review-worksheet.txt'],['/local-government','local-outreach-guide-v6.txt']]){
+  for(const [route,file] of [['/conversation','community-conversation-worksheet.txt'],['/decision-guide','adaptive-review-worksheet.txt'],['/local-government','local-outreach-guide-v7.txt']]){
    await page.goto('http://127.0.0.1:4173'+route);
    const link=page.locator(`a[href="/assets/${file}"][download]`);
    await expect(link).toHaveCount(1);
