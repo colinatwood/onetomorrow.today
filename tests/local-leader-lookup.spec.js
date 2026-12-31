@@ -512,3 +512,22 @@ test('Regional directory routes including Malaysia use explicit regional choices
  }
  expect(requests).toEqual(cases.map(r=>({url:r[4],method:'GET',body:null,referrer:undefined})));
 });
+
+test('Norway national-only directory is clearly scoped and opens privately only on request',async({page,context,browser})=>{
+ const url='https://www.stortinget.no/en/In-English/Stottemeny/contact1/';
+ const external=[];await context.route('**/*',route=>{const r=route.request();if(new URL(r.url()).hostname!=='127.0.0.1'){external.push({url:r.url(),method:r.method(),body:r.postData(),referrer:r.headers().referer});return route.fulfill({status:200,body:'Synthetic parliament directory'});}return route.continue()});
+ await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
+ const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ await page.selectOption('#finderCountry','no');
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
+ await expect(page.locator('#quickLookupFallback')).toBeVisible();
+ await expect(page.locator('#finderRegion')).toBeHidden();
+ const other=page.locator('#quickOtherLevels');await expect(other).toBeVisible();await expect(other.getByRole('button')).toHaveCount(1);
+ const national=other.getByRole('button',{name:'National options'});await national.focus();await page.keyboard.press('Enter');
+ await expect(page.locator('#finderLevel')).toHaveValue('national');await expect(page.locator('#finderLevel')).toBeFocused();
+ const link=page.getByRole('link',{name:'Norway — Storting contact and member directory',exact:true});await expect(link).toBeVisible();await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');await expect(link.locator('..')).toContainText('National parliament only');await expect(link.locator('..')).toContainText('public record');await expect(link.locator('..')).toContainText('Do not send sensitive personal information');
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
+ await link.click();await expect(page.locator('body')).toHaveText('Synthetic parliament directory');expect(external).toEqual([{url,method:'GET',body:null,referrer:undefined}]);
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.getByRole('link',{name:'Norway — Storting contact and member directory',exact:true})).toBeVisible();}finally{await c.close()}
+});
