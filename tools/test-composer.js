@@ -68,7 +68,7 @@ async function run() {
   let acceptChange=false, confirmations=0;
   const window={confirm:()=>{confirmations++;return acceptChange;}};
   const context={document,window,fetch:async (...args)=>{calls.push(args); return {ok:true,json:async()=>templates};},encodeURIComponent,Error};
-  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v14.js','utf8'),context);
+  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v15.js','utf8'),context);
   await new Promise(resolve=>setImmediate(resolve));
   const e=elements;
   assert.equal(e.composer.hidden,false);
@@ -155,7 +155,7 @@ async function run() {
   assert.equal(calls.length,1);
   const fallback=Object.fromEntries(ids.map(id=>[id,new Element(id)]));
   const fallbackDocument={getElementById:id=>fallback[id],createElement:()=>new Element('option'),querySelectorAll:()=>[]};
-  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v14.js','utf8'),{
+  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v15.js','utf8'),{
     document:fallbackDocument,window,fetch:async()=>{throw new Error('offline');},encodeURIComponent,Error
   });
   await new Promise(resolve=>setImmediate(resolve));
