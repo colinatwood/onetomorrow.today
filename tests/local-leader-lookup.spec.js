@@ -635,9 +635,12 @@ test('advanced local directories follow selected regions and do not misrepresent
  await country.selectOption('no');await expect(area).toHaveValue('');await expect(rows).toHaveCount(1);
  await area.selectOption('other');await expect(rows).toHaveCount(0);
  await area.selectOption('telemark');await expect(rows).toHaveCount(1);await expect(rows).toContainText('Telemark only');
+ await country.selectOption('it');await expect(area).toHaveValue('');await expect(rows).toHaveCount(1);
+ await area.selectOption('other');await expect(rows).toHaveCount(0);
+ await area.selectOption('emilia-romagna');await expect(rows).toHaveCount(1);await expect(rows).toContainText('Emilia-Romagna only');
  await country.selectOption('us');await expect(area).toBeHidden();await expect(rows).not.toHaveCount(0);
  const change=page.getByRole('link',{name:'Change country or area.'});await change.focus();await page.keyboard.press('Enter');await expect(country).toBeFocused();
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
- const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList li[data-directory]:visible')).toHaveCount(96);}finally{await c.close()}
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList li[data-directory]:visible')).toHaveCount(97);}finally{await c.close()}
 });
