@@ -86,9 +86,11 @@ test('floating contact respects enlarged text, RTL, focused bottom links and sho
  const contact=page.locator('#local-action-title');await expect(contact).toHaveAttribute('href','/find-representatives');await expect(contact).toBeInViewport({ratio:1});
  expect(await contact.evaluate(n=>getComputedStyle(n).position)).toBe('fixed');
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
- await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
- const last=page.locator('main a').last();await last.focus();await expect(last).toBeFocused();
- expect(await last.evaluate(n=>{const r=n.getBoundingClientRect(),el=document.elementFromPoint(r.left+Math.min(r.width/2,10),r.top+r.height/2);return el===n||n.contains(el)})).toBe(true);
+ // Exercise native keyboard traversal instead of racing a programmatic resize and scroll.
+ const last=page.locator('main a').last(),previous=page.locator('main a').nth(-2);
+ await previous.scrollIntoViewIfNeeded();await previous.focus();await page.keyboard.press('Tab');await expect(last).toBeFocused();
+ await expect(last).toBeInViewport();
+ await expect.poll(()=>last.evaluate(n=>{const r=n.getBoundingClientRect(),el=document.elementFromPoint(r.left+Math.min(r.width/2,10),r.top+r.height/2);return el===n||n.contains(el)})).toBe(true);
  await page.setViewportSize({width:667,height:360});await page.evaluate(()=>document.documentElement.style.fontSize='100%');
  await expect(contact).toBeVisible();expect(await contact.evaluate(n=>getComputedStyle(n).position)).toBe('static');
 });
