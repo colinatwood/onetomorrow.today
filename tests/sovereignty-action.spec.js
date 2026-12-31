@@ -70,7 +70,10 @@ test('horizons distinguish why, present asks, preparation and long-term destinat
   await expect(p).toHaveURL(/today#askToday$/);const ask=p.locator('[aria-labelledby="askToday"]');
   await expect(ask.getByRole('heading')).toHaveText('What to ask representatives now');
   for(const text of ['Democratic power:','Peace and the planet:','AI and livelihoods:','Accountability:','If another level has authority','not a claim that a municipality can transfer national sovereignty'])await expect(ask).toContainText(text);
-  expect(await ask.evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('.problem-cloud')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  // The user's latest layout decision moves the thought cloud ahead of detailed asks.
+  await expect(p.locator('.horizon-heading').getByRole('link',{name:'Email local leadership'})).toHaveAttribute('href','/find-representatives');
+  await expect(p.locator('.horizon-heading').getByRole('link',{name:'See what to ask now'})).toHaveAttribute('href','#askToday');
+  expect(await ask.evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('.problem-cloud')) & Node.DOCUMENT_POSITION_PRECEDING))).toBe(true);
   await expect(ask.getByRole('link',{name:'Open the private email resource'})).toHaveAttribute('href','/find-representatives');
   await p.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await p.goto('http://127.0.0.1:4173/tomorrow');await expect(p.locator('.manifesto-hero .eyebrow')).toHaveText('Tomorrow · What we are preparing for');await expect(p.locator('.manifesto-hero')).toContainText('not a prerequisite for action today');
