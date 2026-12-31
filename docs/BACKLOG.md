@@ -176,3 +176,5 @@ No item implies verified funding, a project partnership, a legal right, a deploy
 - **P0 Sri Lanka directory:** official GOV.LK municipal, urban and Pradeshiya Sabha website links; limited site coverage and legacy HTTP caution. Bangladesh, Sargodha and Thailand withheld after bounded attempts. 48 routes across 32 countries and territories.
 
 - **P0 Slovenia/Czechia:** official government municipal websites and Czech POINT territorial self-government register, explicit elected-office and legacy HTTP cautions. Slovakia locality-only and Croatia partial candidates withheld; 50 routes across 34 countries and territories, four bounded source requests.
+
+- **P0 Bangladesh/Malaysia finder:** Bangladesh upazila administrative websites and two explicitly scoped Malaysian state/council directory starts (Penang and Selangor). No claim of elected-member lists or complete local coverage; legacy HTTP cautions and private fallback retained. Valparaíso alternative withheld after 503. 53 quick routes across 36 countries and territories, 4 bounded source checks.
