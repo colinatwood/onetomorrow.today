@@ -207,6 +207,7 @@ test('meeting response leads directly to a private, adaptable public question',a
   await link.focus();await p.keyboard.press('Enter');await expect(p).toHaveURL(/#publicMeetingQuestion$/);
   const summary=p.locator('#publicMeetingQuestion');await expect(summary).toBeInViewport({ratio:1});await summary.focus();await p.keyboard.press('Enter');
   const card=summary.locator('..');await expect(card).toHaveAttribute('open','');
+  await expect(card.locator('#publicMeetingDraft')).toBeInViewport({ratio:1});
   for(const phrase of ['[public issue or agenda item]','Which part is still open to public input?','Who can decide, and when can residents review the decision and its results?','Speak for yourself unless others have agreed','if public questions are not allowed','what remains unanswered','private notes on your own device'])await expect(card).toContainText(phrase);
   await p.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   const fs=require('node:fs');

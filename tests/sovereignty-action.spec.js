@@ -29,7 +29,7 @@ test('front-page email text and optional local draft work without scripts or ext
  try{
   await page.goto('http://127.0.0.1:4173/');
   await page.locator('.lead .button').click();
-  await expect(page.locator('#local-action-title')).toHaveText('Email your local leadership.');
+  await expect(page.locator('#local-action-title')).toHaveText('Email local leadership');
   await expect(page.locator('#local-action-title')).toBeFocused();
   const panel=page.locator('[aria-labelledby="local-action-title"]');
   await expect(panel.getByRole('link',{name:'Find the right local office'})).toHaveAttribute('href','/find-representatives');
@@ -56,9 +56,10 @@ test('front-page action exposes the recipientless draft within the first phone v
   await c.route('**/*',r=>{const req=r.request();if(new URL(req.url()).hostname!=='127.0.0.1'||req.method()!=='GET'||req.postData()!==null){external.push(req.url());return r.abort()}return r.continue()});
   try{
    await p.goto('http://127.0.0.1:4173/');
-   await p.locator('.lead .button').click();
+   await p.evaluate(()=>document.fonts.ready);
    const title=p.locator('#local-action-title'),office=p.getByRole('link',{name:'Find the right local office'}),mail=p.locator('#initialLocalMailto'),read=p.locator('#initialDraftText');
-   await expect(title).toBeFocused();
+   await expect(title).toBeInViewport({ratio:1});
+   expect(await title.evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector('.lead')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
    await expect(office).toBeInViewport({ratio:1});
    await expect(mail).toBeInViewport({ratio:1});
    const followup=p.getByRole('link',{name:'Choose your next step and follow up'});await expect(followup).toBeInViewport({ratio:1});
@@ -74,4 +75,25 @@ test('front-page action exposes the recipientless draft within the first phone v
    expect(external).toEqual([]);
   }finally{await c.close()}
  }
+});
+
+test('horizons distinguish why, present asks, preparation and long-term destination',async({browser})=>{
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667},reducedMotion:'reduce'});
+ const p=await c.newPage();const req=[];await c.route('**/*',r=>{const q=r.request();req.push({url:q.url(),method:q.method(),body:q.postData()});return new URL(q.url()).hostname==='127.0.0.1'?r.continue():r.abort()});
+ try{
+  await p.goto('http://127.0.0.1:4173/');
+  await expect(p.locator('#local-action-title')).toHaveText('Email local leadership');
+  await expect(p.locator('.action-intro')).toContainText('War, environmental harm and concentrated power');
+  const today=p.getByRole('link',{name:'What to ask representatives now'});await expect(today).toHaveAttribute('href','/today#askToday');await today.focus();await p.keyboard.press('Enter');
+  await expect(p).toHaveURL(/today#askToday$/);const ask=p.locator('[aria-labelledby="askToday"]');
+  await expect(ask.getByRole('heading')).toHaveText('What to ask representatives now');
+  for(const text of ['Democratic power:','Peace and the planet:','AI and livelihoods:','Accountability:','If another level has authority','not a claim that a municipality can transfer national sovereignty'])await expect(ask).toContainText(text);
+  expect(await ask.evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('.problem-cloud')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await expect(ask.getByRole('link',{name:'Open the private email resource'})).toHaveAttribute('href','/#local-action-title');
+  await p.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await p.goto('http://127.0.0.1:4173/tomorrow');await expect(p.locator('.manifesto-hero .eyebrow')).toHaveText('Tomorrow · What we are preparing for');await expect(p.locator('.manifesto-hero')).toContainText('not a prerequisite for action today');
+  await p.goto('http://127.0.0.1:4173/future');await expect(p.locator('.manifesto-hero .eyebrow')).toHaveText('Future · Where we want to go');await expect(p.locator('.manifesto-hero')).toContainText('not a promise of flight readiness');
+  await expect(p.locator('.manifesto-hero').getByRole('link',{name:'Take action today'})).toHaveAttribute('href','/#local-action-title');
+  expect(req.every(r=>new URL(r.url).hostname==='127.0.0.1'&&r.method==='GET'&&r.body===null)).toBe(true);
+ }finally{await c.close()}
 });

@@ -1,0 +1,38 @@
+/* Compact action area; native links and readable draft work without scripts. */
+.local-action{width:min(89%,790px);margin:0 auto;padding:1.4rem 0 2rem;min-width:0;overflow-wrap:anywhere}
+.local-action-kicker{font-weight:700;letter-spacing:.07em}
+.local-action h2{margin-block:.4em .65em}
+.local-action-draft{border:1px solid currentColor;border-radius:.75rem;padding:clamp(.85rem,3vw,1.45rem);margin-block:1rem;min-width:0}
+.local-action-draft h3{margin-top:0}
+.local-action-draft .button{max-width:100%;white-space:normal}
+.local-action-note{font-size:.92em}
+#local-action-title:focus{outline:2px solid currentColor;outline-offset:3px;scroll-margin-block-start:9rem}
+.local-action a:not(.button){text-decoration:underline}
+
+/* The action resource is the homepage hero, not a waypoint after the story. */
+body.core .local-action{width:min(89%,820px);padding:clamp(1rem,3vw,2.5rem) 0 2rem}
+body.core .local-action-kicker{color:var(--red);font-size:.8em;text-transform:uppercase;margin:0 0 .4rem}
+body.core .local-action h1{font-size:clamp(2.2em,5vw,4em);line-height:1.03;margin:0 0 .45em;text-wrap:balance}
+body.core .local-action h1 span{display:inline;color:var(--ink)}
+body.core .local-action .action-intro{max-width:54ch;font-size:1.06em;margin:.55em 0 .85em}
+body.core .local-action .action-office{margin:.5em 0}
+body.core .local-action .button{min-height:48px;text-align:center;padding:.8em 1.15em;align-content:center;white-space:normal}
+body.core .local-action .action-privacy{font-size:.88em;margin:.5em 0 .6em}
+body.core .local-action-draft{margin:.65em 0 1em;padding:.8em 1em;background:var(--paper)}
+body.core .local-action-draft h2{font:700 1.05em/1.3 Inter,Arial,sans-serif;letter-spacing:normal;color:var(--red);margin:0 0 .35em}
+body.core .local-action-draft p{margin:.55em 0}
+body.core .local-action-draft .button{background:var(--red);color:white}
+body.core .local-action-draft .button:hover{background:var(--ink);color:var(--paper)}
+body.core .local-action .local-draft-copy-controls{margin:.4em 0}
+body.core .lead .mission-title{font-size:clamp(2em,4.2vw,3.8em);line-height:1.07}
+body.core .lead .mission-title span{display:block}
+body.core .lead .mission-title span+span{color:var(--red)}
+body.core .lead{border-top:1px solid currentColor}
+@media(max-width:600px){
+ body.core .local-action{padding-top:.9em}
+ body.core .local-action h1{font-size:clamp(2em,8.5vw,2.55em)}
+ body.core .local-action .button{width:100%}
+ body.core .local-action .action-intro{font-size:1em}
+ body.core .local-action-draft{padding:.65em .75em}
+}
+@media(forced-colors:active){body.core .local-action-draft .button,body.core .local-action .action-office .button{border:1px solid ButtonText}}
