@@ -4,8 +4,12 @@ test('homepage and finder link to a clear response-based plan without sending or
  const requests=[];await ctx.route('**/*',route=>{const r=route.request();requests.push({url:r.url(),method:r.method(),body:r.postData()});if(new URL(r.url()).hostname!=='127.0.0.1')return route.abort();return route.continue()});
  const p=await ctx.newPage();try{
   await p.goto('http://127.0.0.1:4173/');
-  await expect(p.getByRole('link',{name:'Choose your next step and follow up'})).toHaveAttribute('href','/local-government#afterContact');
-  await p.getByRole('link',{name:'Choose your next step and follow up'}).click();
+  await p.locator('.lead .button').click();
+  const nextLink=p.getByRole('link',{name:'Choose your next step and follow up'});
+  await expect(nextLink).toHaveAttribute('href','/local-government#afterContact');
+  await expect(nextLink).toBeInViewport({ratio:1});
+  await nextLink.focus();
+  await p.keyboard.press('Enter');
   await expect(p).toHaveURL(/local-government#afterContact$/);
   const panel=p.locator('.followup-panel');await expect(panel.getByRole('heading',{name:'After you send your email'})).toBeVisible();
   await expect(panel).toContainText('suggested interval, not an official deadline');await expect(panel).toContainText('7–14 days');
