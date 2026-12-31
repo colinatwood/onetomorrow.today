@@ -61,6 +61,7 @@ test('front-page action exposes the recipientless draft within the first phone v
    await expect(title).toBeFocused();
    await expect(office).toBeInViewport({ratio:1});
    await expect(mail).toBeInViewport({ratio:1});
+   const followup=p.getByRole('link',{name:'Choose your next step and follow up'});await expect(followup).toBeInViewport({ratio:1});
    await expect(read).not.toHaveAttribute('open','');
    await expect(mail).toHaveAttribute('href',/^mailto:\?subject=/);
    expect((await mail.boundingBox()).height).toBeGreaterThanOrEqual(44);
