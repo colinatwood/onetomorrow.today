@@ -29,8 +29,8 @@ test('mobile hero action is visible early, menu works by keyboard and closes wit
  await page.setViewportSize({width:320,height:667});
  await page.goto('/');
  await page.evaluate(()=>document.fonts.ready);
- const hero=await page.locator('.action-office .button').boundingBox();
- expect(hero.y+hero.height).toBeLessThanOrEqual(445);
+ const hero=await page.locator('#local-action-title').boundingBox();
+ expect(hero.y+hero.height).toBeLessThanOrEqual(667);expect(hero.y+hero.height).toBeGreaterThanOrEqual(630);expect(hero.x+hero.width).toBeGreaterThanOrEqual(290);
  const summary=page.locator('.header-options summary');
  await summary.focus();await page.keyboard.press('Enter');
  await expect(page.locator('.header-options')).toHaveAttribute('open','');

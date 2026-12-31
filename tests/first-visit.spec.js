@@ -9,7 +9,7 @@ test('first action and minimum-size header controls fit short English phone view
   await page.setViewportSize({width,height:667});
   for(const route of ['/','/start-here','/direction']){
    await page.goto(route);await page.evaluate(()=>document.fonts.ready);
-   const box=await page.locator(route==='/'?'#initialLocalMailto':'.lead .button').boundingBox();
+   const box=await page.locator(route==='/'?'#local-action-title':'.lead .button').boundingBox();
    expect(box.y+box.height,`${route} on ${width}px`).toBeLessThanOrEqual(667);
    const header=await page.locator('.site-header').boundingBox();
    expect(header.height,`${route} phone header`).toBeLessThanOrEqual(200);
@@ -30,18 +30,16 @@ test('all 20 locale drafts retain the exact full homepage mission and metadata',
   await expect(page.locator('meta[name=description]')).toHaveAttribute('content',strings[5]);
   await expect(page.locator('[data-copy="5"]')).toHaveAttribute('lang',lang);
   await expect(page.locator('[data-copy-detail="5"]')).toHaveAttribute('lang',lang);
+  await expect(page.locator('#local-action-title span')).toHaveText(strings[45]);
  }
 });
 
 test('first visit keyboard path reaches the practical steps and local finder without sending',async({page})=>{
  const posts=[];page.on('request',request=>{if(request.method()==='POST') posts.push(request.url())});
- await page.goto('/');await page.locator('.lead .button').focus();await page.keyboard.press('Enter');
- await expect(page).toHaveURL(/#local-action-title$/);await expect(page.locator('#local-action-title')).toBeFocused();
- await page.keyboard.press('Tab');const office=page.getByRole('link',{name:'Find the right local office'});await expect(office).toBeFocused();
- await page.keyboard.press('Enter');await expect(page).toHaveURL(/\/find-representatives$/);await expect(page.locator('#quickLookupTitle')).toBeVisible();await expect(page.locator('#advancedComposer')).not.toHaveAttribute('open','');await expect(page.locator('#quickMailto')).toBeVisible();
+ await page.goto('/');await expect(page.locator('.mission-statement')).toContainText('global popular sovereignty');await page.getByRole('link',{name:'Contact your representative'}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/\/find-representatives$/);await expect(page.locator('#quickLookupTitle')).toBeVisible();await expect(page.locator('#advancedComposer')).not.toHaveAttribute('open','');await expect(page.locator('#quickMailto')).toBeVisible();
  expect(posts).toEqual([]);
 });
 
 test('without JavaScript first mission, consent and action remain readable',async({browser})=>{
- const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:667}});try{const p=await ctx.newPage();await p.goto('http://127.0.0.1:4173/');await expect(p.locator('[data-copy="5"]')).toHaveText('AI is advancing in a world of unequal power.');await expect(p.locator('[data-copy-detail="5"]')).toContainText('those who control wealth and decisions');await expect(p.locator('[data-copy-detail="5"]')).toContainText('our jobs');await expect(p.locator('.lead small')).toContainText('No signup');await p.locator('.lead .button').click();await expect(p).toHaveURL(/#local-action-title$/);await expect(p.getByRole('link',{name:'Find the right local office'})).toBeVisible();await expect(p.getByRole('link',{name:'Open draft in my email app'})).toBeVisible();}finally{await ctx.close();}
+ const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:667}});try{const p=await ctx.newPage();await p.goto('http://127.0.0.1:4173/');await expect(p.locator('[data-copy="5"]')).toHaveText('AI is advancing in a world of unequal power.');await expect(p.locator('[data-copy-detail="5"]')).toContainText('those who control wealth and decisions');await expect(p.locator('[data-copy-detail="5"]')).toContainText('our jobs');await expect(p.locator('.lead small')).toContainText('No signup');await p.getByRole('link',{name:'Contact your representative'}).click();await expect(p).toHaveURL(/find-representatives$/);await expect(p.locator('#quickLookupTitle')).toBeVisible();await expect(p.locator('#quickMailto')).toBeVisible();}finally{await ctx.close();}
 });
