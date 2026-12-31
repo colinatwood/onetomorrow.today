@@ -92,61 +92,76 @@ test('open participation and evidence disclosures remain legible and accessible 
  expect(results.violations.filter(v=>['serious','critical'].includes(v.impact))).toEqual([]);
 });
 
-test('Portland example differentiates actual stages and keeps public sources visitor-initiated',async({browser})=>{
- const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667},acceptDownloads:true});
- const p=await c.newPage(),external=[];
- await c.route('**/*',route=>{
-  const r=route.request();
-  if(new URL(r.url()).hostname!=='127.0.0.1'){
-   external.push({url:r.url(),method:r.method(),body:r.postData(),referrer:r.headers().referer});
-   return route.fulfill({status:200,body:'Synthetic public record'});
-  }return route.continue();
- });
- const sources=[
+const portlandSources=[
   'https://page.alertsense.com/content/1680/211483',
   'https://page.alertsense.com/content/1680/212626',
   'https://page.alertsense.com/content/1680/219884',
   'https://www.portlandmaine.gov/?contentId=b391509b-0bc7-4487-a931-ee81ff5f91aa',
   'https://script.google.com/a/macros/portlandmaine.gov/s/AKfycbxK57B_tVBOC6quEee_2nP1cGVJbMfmR8cZwbJVSiQejm1trYGPDuFCBDRD0mdCpqdyZg/exec'
  ];
- try{
-  for(const [i,url] of sources.entries()){
-   await p.goto('http://127.0.0.1:4173/local-government#decisionEvidence');
-   const proof=p.locator('#decisionEvidence'),worked=p.locator('#portlandEvidence');
+
+// Each source handoff gets its own fresh no-script mobile page and timeout.
+const portlandTest=test.extend({
+ portland:async({browser},use)=>{
+  const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667},acceptDownloads:true});
+  const external=[];
+  await context.route('**/*',route=>{
+   const r=route.request();
+   if(new URL(r.url()).hostname!=='127.0.0.1'){
+    external.push({url:r.url(),method:r.method(),body:r.postData(),referrer:r.headers().referer});
+    return route.fulfill({status:200,body:'Synthetic public record'});
+   }
+   return route.continue();
+  });
+  const page=await context.newPage();
+  try{
+   await page.goto('http://127.0.0.1:4173/local-government#decisionEvidence');
+   const proof=page.locator('#decisionEvidence'),worked=page.locator('#portlandEvidence');
    await expect(proof).not.toHaveAttribute('open','');
    await expect(worked).toBeHidden();
-   const summary=proof.locator(':scope > summary');await summary.focus();await p.keyboard.press('Enter');
+   await proof.locator(':scope > summary').focus();await page.keyboard.press('Enter');
    await expect(worked).toBeVisible();
-   // The fixture content is identical on each visit; verify it once, then exercise every independent source handoff.
-   if(i===0){
-    await expect(worked).toContainText('Not a OneTomorrow project, partnership or selected pilot');
-    await expect(worked).toContainText('October 30 city agenda preview');
-    await expect(worked).toContainText("November 2 decision");
-    await expect(worked).toContainText('50 guests per night');
-    await expect(worked).toContainText('not an occupancy count');
-    await expect(worked).toContainText('Order 99-26/27');
-    await expect(worked).toContainText('$295,920');
-    await expect(worked).toContainText('Later approval, receipt and spending were not verified');
-    await expect(worked).toContainText('Measured: unknown.');
-    await expect(worked).toContainText('example, not sent');
-    await expect(worked.locator('form,input,textarea')).toHaveCount(0);
-   }
-   await p.evaluate(()=>document.documentElement.style.fontSize='200%');
-   expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-   const link=worked.locator('a').nth(i);
-   await expect(link).toHaveAttribute('href',url);
-   await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
-   expect(external).toHaveLength(i);
-   await link.click();await expect(p.locator('body')).toHaveText('Synthetic public record');
-  }
-  expect(external).toEqual(sources.map(url=>({url,method:'GET',body:null,referrer:undefined})));
-  await p.goto('http://127.0.0.1:4173/local-government');
-  const dp=p.waitForEvent('download');await p.getByRole('link',{name:'Download the private next-step worksheet (text)'}).click();
-  const d=await dp;const text=require('node:fs').readFileSync(await d.path(),'utf8');
-  expect(d.suggestedFilename()).toBe('local-action-next-step-v6.txt');
-  for(const snippet of ['WORKED EXAMPLE: PORTLAND','Measured: unknown','Order 99-26/27','illustration only, not sent'])expect(text).toContain(snippet);
-  await d.delete();
- }finally{await c.close()}
+   expect(external).toEqual([]);
+   await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+   await use({page,worked,external});
+  }finally{await context.close()}
+ }
+});
+
+portlandTest('Portland example differentiates actual stages and exposes exact public sources',async({portland:{worked,external}})=>{
+ for(const phrase of [
+  'Not a OneTomorrow project, partnership or selected pilot',
+  'October 30 city agenda preview','November 2 decision','50 guests per night',
+  'not an occupancy count','Order 99-26/27','$295,920',
+  'Later approval, receipt and spending were not verified','Measured: unknown.','example, not sent'
+ ])await expect(worked).toContainText(phrase);
+ await expect(worked.locator('form,input,textarea')).toHaveCount(0);
+ const links=worked.locator('a');await expect(links).toHaveCount(portlandSources.length);
+ for(const [i,url] of portlandSources.entries()){
+  await expect(links.nth(i)).toHaveAttribute('href',url);
+  await expect(links.nth(i)).toHaveAttribute('referrerpolicy','no-referrer');
+ }
+ expect(external).toEqual([]);
+});
+
+for(const [i,url] of portlandSources.entries()){
+ portlandTest(`Portland public source ${i+1} is visitor-initiated and private`,async({portland:{page,worked,external}})=>{
+  const link=worked.locator('a').nth(i);
+  await expect(link).toHaveAttribute('href',url);
+  await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  expect(external).toEqual([]);
+  await link.click();await expect(page.locator('body')).toHaveText('Synthetic public record');
+  expect(external).toEqual([{url,method:'GET',body:null,referrer:undefined}]);
+ });
+}
+
+portlandTest('Portland worksheet preserves evidence limits in a private download',async({portland:{page,external}})=>{
+ const dp=page.waitForEvent('download');await page.getByRole('link',{name:'Download the private next-step worksheet (text)'}).click();
+ const d=await dp;const text=require('node:fs').readFileSync(await d.path(),'utf8');
+ expect(d.suggestedFilename()).toBe('local-action-next-step-v6.txt');
+ for(const snippet of ['WORKED EXAMPLE: PORTLAND','Measured: unknown','Order 99-26/27','illustration only, not sent'])expect(text).toContain(snippet);
+ await d.delete();expect(external).toEqual([]);
 });
 
 test('missing or conflicting public records give a concrete private follow-up without automatic outreach',async({browser})=>{
