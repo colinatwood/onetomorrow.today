@@ -174,3 +174,5 @@ No item implies verified funding, a project partnership, a legal right, a deploy
 - **P0 Korea/Buenos Aires/Taiwan finder expansion:** official Korean local government site list, Buenos Aires Province municipal websites (capped response with scope evidence, explicitly excludes autonomous city), Tainan Land Office county/city links (not township lookup). Valparaíso direct 503 withheld; four bounded reads. 47 routes across 31 countries and territories.
 
 - **P0 Sri Lanka directory:** official GOV.LK municipal, urban and Pradeshiya Sabha website links; limited site coverage and legacy HTTP caution. Bangladesh, Sargodha and Thailand withheld after bounded attempts. 48 routes across 32 countries and territories.
+
+- **P0 Slovenia/Czechia:** official government municipal websites and Czech POINT territorial self-government register, explicit elected-office and legacy HTTP cautions. Slovakia locality-only and Croatia partial candidates withheld; 50 routes across 34 countries and territories, four bounded source requests.
