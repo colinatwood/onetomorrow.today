@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(39);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(43);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -66,6 +66,7 @@ const addedRoutes=[
  ['ie','Ireland · Find your local authority','Ireland — Find your local authority','https://www.localgov.ie/find-my-local-authority'],
  ['nl','Netherlands · Municipal directory','Netherlands — Municipal directory','https://organisaties.overheid.nl/Gemeenten/'],
  ['in','India · Local government websites','India — Local government websites','https://igod.gov.in/leg/L008/organizations'],
+ ['jm','Jamaica · Local authority locations','Jamaica — Local authority locations','https://www.localgovjamaica.gov.jm/local-authority-locations/'],
  ['jp','Japan · Find your municipality','Japan — Municipal website map and list','https://www.j-lis.go.jp/spd/map-search/cms_1069.html'],
  ['gh','Ghana · Find your district assembly','Ghana — District assembly directory','https://mlgcra.gov.gh/public/regions'],
  ['za','South Africa · Find a municipality','South Africa — Provincial and local government directory','https://www.gov.za/about-government/contact-directory/provincial-local-government'],
@@ -120,8 +121,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(39);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(24);
+  expect(quick).toHaveLength(43);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(27);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -186,7 +187,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(39);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(43);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -404,14 +405,14 @@ test('Colombia shows only the verified regions and provides a private missing-ar
  expect(external).toEqual(cases.map(r=>({url:r[2],method:'GET',body:null,referrer:undefined})));
 });
 
-test('Philippines single verified province requires an explicit area choice and preserves other-area fallback',async({page,context,browser})=>{
+test('Philippines verified provinces require an explicit area choice and preserves other-area fallback',async({page,context,browser})=>{
  const url='https://region1.dilg.gov.ph/index.php/2016-04-28-14-43-07/lgus-of-region-1-websites/2-uncategorised/291-ilocos-norte-provincial-cities-and-municipalities-websites';
  const external=[];await context.route('**/*',route=>{const req=route.request();if(new URL(req.url()).hostname!=='127.0.0.1'){external.push({url:req.url(),method:req.method(),body:req.postData(),referrer:req.headers().referer});return route.fulfill({status:200,body:'Synthetic provincial directory'});}return route.continue()});
  await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
  const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
  await page.selectOption('#finderCountry','ph');const region=page.locator('#finderRegion'),rows=page.locator('#quickLocalRoutes li:visible');
  await expect(region).toBeEnabled();await expect(region).toBeVisible();await expect(rows).toHaveCount(0);
- expect(await region.locator('option').evaluateAll(nodes=>nodes.map(n=>[n.value,n.textContent]))).toEqual([['','Choose your area'],['ilocos-norte','Ilocos Norte'],['other','My area is not listed']]);
+ expect(await region.locator('option').evaluateAll(nodes=>nodes.map(n=>[n.value,n.textContent]))).toEqual([['','Choose your area'],['ilocos-norte','Ilocos Norte'],['ilocos-sur','Ilocos Sur'],['other','My area is not listed']]);
  await region.selectOption('other');await expect(rows).toHaveCount(0);await expect(page.locator('#quickLookupFallback')).toBeVisible();
  await region.selectOption('ilocos-norte');await expect(rows).toHaveCount(1);await expect(rows).toContainText('Ilocos Norte only');await expect(rows).toContainText('provincial profiles');await expect(page.locator('#quickLookupFallback')).toBeHidden();
  const link=rows.locator('a');await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
@@ -461,4 +462,24 @@ test('quick local misses offer only actual other levels with explicit scope and 
  await country.selectOption('other');await expect(other).toBeHidden();await country.selectOption('gb');await expect(other).toBeHidden();
  await expect(page.locator('#quickMailto')).toHaveAttribute('href',mail);expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await expect(p.locator('#quickOtherLevels')).toBeHidden();await p.locator('#advancedDirectory > summary').click();await expect(p.getByRole('link',{name:'Brazil — Chamber of Deputies',exact:true})).toBeVisible();await expect(p.locator('#quickMailto')).toBeVisible();}finally{await c.close()}
+});
+
+test('Trinidad, Anambra and Ilocos Sur use explicit regional choices with private exact links',async({page,context})=>{
+ const cases=[
+  ['tt','trinidad','Trinidad · Municipal corporations','Trinidad — Municipal corporations','https://rdlg.gov.tt/municipal-corporations/','Trinidad only'],
+  ['ng','anambra','Nigeria (Anambra) · Local government websites','Nigeria, Anambra — Local government websites','https://lg.an.gov.ng/','Anambra only'],
+  ['ph','ilocos-sur','Philippines (Ilocos Sur) · Local government websites','Philippines, Ilocos Sur — Local government websites','https://region1.dilg.gov.ph/index.php/downloads/2-uncategorised/293-ilocos-sur-provincial-cities-and-municipalities-websites','Ilocos Sur only']
+ ];
+ const requests=[];await context.route('**/*',route=>{const r=route.request();if(new URL(r.url()).hostname!=='127.0.0.1'){requests.push({url:r.url(),method:r.method(),body:r.postData(),referrer:r.headers().referer});return route.fulfill({status:200,body:'Synthetic regional directory'});}return route.continue()});
+ for(const [code,area,quick,advanced,url,scope] of cases){
+  await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
+  const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);await page.selectOption('#finderCountry',code);
+  const region=page.locator('#finderRegion'),rows=page.locator('#quickLocalRoutes li:visible');await expect(region).toBeVisible();await expect(rows).toHaveCount(0);
+  await region.selectOption('other');await expect(rows).toHaveCount(0);await expect(page.locator('#quickLookupFallback')).toBeVisible();
+  await region.selectOption(area);await expect(rows).toHaveCount(1);await expect(rows).toContainText(scope);const link=rows.getByRole('link',{name:quick,exact:true});await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  await page.locator('#advancedDirectory > summary').click();await page.selectOption('#finderLevel','local');const mirror=page.locator('#directoryList').getByRole('link',{name:advanced,exact:true});await expect(mirror).toBeVisible();await expect(mirror).toHaveAttribute('href',url);
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);await link.click();await expect(page.locator('body')).toHaveText('Synthetic regional directory');
+ }
+ expect(requests).toEqual(cases.map(r=>({url:r[4],method:'GET',body:null,referrer:undefined})));
 });
