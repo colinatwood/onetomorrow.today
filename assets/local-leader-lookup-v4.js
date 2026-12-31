@@ -46,7 +46,7 @@
   const awaitingRegion=needsRegion&&!region.value;
   fallback.hidden=!selected||awaitingRegion||count>0;
   renderOther(!fallback.hidden);
-  status.classList.toggle('sr-only',count>0);
+  status.classList.toggle('sr-only',count>0||!fallback.hidden);
   status.textContent=!selected?'Choose a country to show an official starting point.':awaitingRegion?'Choose your area. Only areas with verified starting points are listed.':count?'Use the listed starting point for your area.':'No verified local locator is listed for this selection.';
  }
  country.addEventListener('change',()=>{region.value='';render();});
