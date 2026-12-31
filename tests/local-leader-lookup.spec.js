@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(55);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(56);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -139,8 +139,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(55);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(38);
+  expect(quick).toHaveLength(56);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(39);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -205,7 +205,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(55);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(56);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -484,6 +484,7 @@ test('quick local misses offer only actual other levels with explicit scope and 
 
 test('Regional directory routes including Malaysia use explicit regional choices with private exact links',async({page,context})=>{
  const cases=[
+  ['id', 'jambi', 'Indonesia (Jambi) · Regency and city websites', 'Indonesia, Jambi — Regency and city websites', 'https://jambiprov.go.id/index.php/website-kabupaten-kota', 'Jambi only'],
   ['my', 'penang', 'Malaysia (Penang) · Local authority websites', 'Malaysia, Penang — Local authority websites', 'https://www.penang.gov.my/index.php?Itemid=1769&id=35&lang=en&option=com_sppagebuilder&view=page', 'Penang only'],
   ['my', 'selangor', 'Malaysia (Selangor) · Council websites', 'Malaysia, Selangor — Council websites', 'https://www.mpsepang.gov.my/en/link/', 'Selangor only'],
   ['ar','buenos-aires','Argentina (Buenos Aires Province) · Municipal websites','Argentina, Buenos Aires Province — Municipal websites','https://www.gba.gob.ar/municipios/','not the autonomous City of Buenos Aires'],
@@ -497,7 +498,7 @@ test('Regional directory routes including Malaysia use explicit regional choices
   const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);await page.selectOption('#finderCountry',code);
   const region=page.locator('#finderRegion'),rows=page.locator('#quickLocalRoutes li:visible');await expect(region).toBeVisible();await expect(rows).toHaveCount(0);
   await region.selectOption('other');await expect(rows).toHaveCount(0);await expect(page.locator('#quickLookupFallback')).toBeVisible();
-  await region.selectOption(area);await expect(rows).toHaveCount(1);await expect(rows).toContainText(scope);if(code==='my'){await expect(rows).toContainText('not a list of elected representatives');await expect(region.locator('option')).toHaveCount(4);}const link=rows.getByRole('link',{name:quick,exact:true});await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  await region.selectOption(area);await expect(rows).toHaveCount(1);await expect(rows).toContainText(scope);if(code==='id'){await expect(rows).toContainText('Not a village or exact address lookup');await expect(region.locator('option')).toHaveCount(3);}if(code==='my'){await expect(rows).toContainText('not a list of elected representatives');await expect(region.locator('option')).toHaveCount(4);}const link=rows.getByRole('link',{name:quick,exact:true});await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
   await page.locator('#advancedDirectory > summary').click();await page.selectOption('#finderLevel','local');const mirror=page.locator('#directoryList').getByRole('link',{name:advanced,exact:true});await expect(mirror).toBeVisible();await expect(mirror).toHaveAttribute('href',url);
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);await link.click();await expect(page.locator('body')).toHaveText('Synthetic regional directory');
