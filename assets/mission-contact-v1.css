@@ -1,0 +1,17 @@
+/* Mission first, one native contact action. Preserve scrolling and keyboard
+   reach on narrow phones, enlarged text and short/landscape viewports. */
+html:has(body.core){scroll-padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
+body.core{padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
+body.core .lead .mission-kicker{color:var(--red);font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .45em}
+body.core .lead .mission-statement{font-size:1.12em;max-width:54ch;font-weight:600;margin:.9em 0 .65em}
+body.core .lead .mission-why{font-size:1em;max-width:54ch;margin:.45em 0 .8em}
+body.core .lead .mission-next{font-size:.96em;max-width:54ch;margin:1em 0 0}
+body.core .contact-float{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:min(28rem,calc(100vw - 32px));padding:.7em 1.1em;border:1px solid var(--red);border-radius:2em;background:var(--red);color:white;font-size:.92em;font-weight:700;line-height:1.25;text-decoration:none;text-align:center;overflow-wrap:anywhere;white-space:normal;box-shadow:0 3px 14px #103c3738}
+body.core .contact-float:hover{background:var(--ink);border-color:var(--ink)}
+body.core .contact-float:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+body.core :is(a,button,input,textarea,select,summary):focus-visible{scroll-margin-bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:921px){body.core .lead .land{align-self:flex-start;margin-top:1em}}
+@media(max-width:600px){body.core .lead .mission-statement{font-size:1.03em}}
+@media(max-height:420px){body.core .contact-float{position:static;margin:.55em 0 .8em;max-width:100%}body.core{padding-bottom:0}html:has(body.core){scroll-padding-bottom:0}}
+@media(forced-colors:active){body.core .contact-float{background:ButtonFace;color:ButtonText;border:2px solid ButtonText;box-shadow:none}body.core .contact-float:focus-visible{outline-color:Highlight}}
+@media print{body.core .contact-float{position:static;box-shadow:none}body.core{padding-bottom:0}}
