@@ -43,6 +43,11 @@ jobs:
       - name: Build deployable output
         run: npm run build
 
+      - name: Reconcile public directory structure offline
+        run: |
+          python3 -B tools/test-representative-sources.py
+          python3 -B tools/check-representative-sources.py
+
       - name: Install accessibility-test browser
         run: npx playwright install --with-deps chromium
 
