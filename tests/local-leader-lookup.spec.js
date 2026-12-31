@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(44);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(47);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -66,6 +66,8 @@ const addedRoutes=[
  ['ie','Ireland · Find your local authority','Ireland — Find your local authority','https://www.localgov.ie/find-my-local-authority'],
  ['nl','Netherlands · Municipal directory','Netherlands — Municipal directory','https://organisaties.overheid.nl/Gemeenten/'],
  ['in','India · Local government websites','India — Local government websites','https://igod.gov.in/leg/L008/organizations'],
+ ['kr','South Korea · Local government websites','South Korea — Local government websites','https://www.mois.go.kr/frt/sub/a04/localGovernment/screen.do'],
+ ['tw','Taiwan · County and city government websites','Taiwan — County and city government websites','https://tnland.tainan.gov.tw/en/News_Link.aspx?n=31317&sms=23344'],
  ['cr','Costa Rica · Municipal transparency websites','Costa Rica — Municipal transparency websites','https://www.dhr.go.cr/red_de_transparencia/instituciones_en_la_red.aspx'],
  ['jm','Jamaica · Local authority locations','Jamaica — Local authority locations','https://www.localgovjamaica.gov.jm/local-authority-locations/'],
  ['jp','Japan · Find your municipality','Japan — Municipal website map and list','https://www.j-lis.go.jp/spd/map-search/cms_1069.html'],
@@ -95,6 +97,8 @@ test('expanded local directory routes use private static handoffs with clear jur
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href',url);
   await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  if(code==='kr'){await expect(link.locator('..')).toContainText('Korean-language');await expect(link.locator('..')).toContainText('city, county and district');}
+  if(code==='tw'){await expect(link.locator('..')).toContainText('not a township or district lookup');}
   if(code==='cr'){await expect(link.locator('..')).toContainText('participating municipal websites');await expect(link.locator('..')).toContainText('Coverage is limited');}
   if(code==='jp'){await expect(link.locator('..')).toContainText('map or text list (Japanese)');await expect(link.locator('..')).toContainText('not an address match');}
   if(code==='in'){await expect(link.locator('..')).toContainText('not comprehensive coverage');await expect(link.locator('..')).toContainText('verify',{ignoreCase:true});}
@@ -123,8 +127,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(44);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(28);
+  expect(quick).toHaveLength(47);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(31);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -189,7 +193,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(44);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(47);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -466,8 +470,9 @@ test('quick local misses offer only actual other levels with explicit scope and 
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await expect(p.locator('#quickOtherLevels')).toBeHidden();await p.locator('#advancedDirectory > summary').click();await expect(p.getByRole('link',{name:'Brazil — Chamber of Deputies',exact:true})).toBeVisible();await expect(p.locator('#quickMailto')).toBeVisible();}finally{await c.close()}
 });
 
-test('Trinidad, Anambra and Ilocos Sur use explicit regional choices with private exact links',async({page,context})=>{
+test('Trinidad, Anambra, Ilocos Sur and Buenos Aires Province use explicit regional choices with private exact links',async({page,context})=>{
  const cases=[
+  ['ar','buenos-aires','Argentina (Buenos Aires Province) · Municipal websites','Argentina, Buenos Aires Province — Municipal websites','https://www.gba.gob.ar/municipios/','not the autonomous City of Buenos Aires'],
   ['tt','trinidad','Trinidad · Municipal corporations','Trinidad — Municipal corporations','https://rdlg.gov.tt/municipal-corporations/','Trinidad only'],
   ['ng','anambra','Nigeria (Anambra) · Local government websites','Nigeria, Anambra — Local government websites','https://lg.an.gov.ng/','Anambra only'],
   ['ph','ilocos-sur','Philippines (Ilocos Sur) · Local government websites','Philippines, Ilocos Sur — Local government websites','https://region1.dilg.gov.ph/index.php/downloads/2-uncategorised/293-ilocos-sur-provincial-cities-and-municipalities-websites','Ilocos Sur only']
