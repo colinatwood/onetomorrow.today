@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(63);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(64);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -143,8 +143,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(63);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(43);
+  expect(quick).toHaveLength(64);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(44);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -211,7 +211,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(63);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(64);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -493,6 +493,7 @@ test('quick local misses offer only actual other levels with explicit scope and 
 
 test('Regional directory routes including Malaysia use explicit regional choices with private exact links',async({page,context})=>{
  const cases=[
+  ['no','telemark','Norway (Telemark) · Municipal websites','Norway, Telemark — Municipal websites','https://www.telemarkfylke.no/no/kunnskap-om-telemark/kart/kommuner/','Telemark only'],
   ['gr', 'thessaly', 'Greece (Thessaly) · Municipal websites', 'Greece, Thessaly — Municipal websites', 'https://www.thessaly.gov.gr/syndesmoi/4', 'Thessaly only'],
   ['at', 'tirol', 'Austria (Tyrol) · Municipal directory', 'Austria, Tyrol — Municipal directory', 'https://www.tirol.gv.at/gemeinden/', 'Tyrol only'],
   ['id', 'jambi', 'Indonesia (Jambi) · Regency and city websites', 'Indonesia, Jambi — Regency and city websites', 'https://jambiprov.go.id/index.php/website-kabupaten-kota', 'Jambi only'],
@@ -517,15 +518,15 @@ test('Regional directory routes including Malaysia use explicit regional choices
  expect(requests).toEqual(cases.map(r=>({url:r[4],method:'GET',body:null,referrer:undefined})));
 });
 
-test('Norway national-only directory is clearly scoped and opens privately only on request',async({page,context,browser})=>{
+test('Norway national directory is clearly scoped and opens privately after a local area miss',async({page,context,browser})=>{
  const url='https://www.stortinget.no/en/In-English/Stottemeny/contact1/';
  const external=[];await context.route('**/*',route=>{const r=route.request();if(new URL(r.url()).hostname!=='127.0.0.1'){external.push({url:r.url(),method:r.method(),body:r.postData(),referrer:r.headers().referer});return route.fulfill({status:200,body:'Synthetic parliament directory'});}return route.continue()});
  await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
  const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
  await page.selectOption('#finderCountry','no');
  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
- await expect(page.locator('#quickLookupFallback')).toBeVisible();
- await expect(page.locator('#finderRegion')).toBeHidden();
+ await expect(page.locator('#finderRegion')).toBeVisible();await expect(page.locator('#quickLookupFallback')).toBeHidden();
+ await page.selectOption('#finderRegion','other');await expect(page.locator('#quickLookupFallback')).toBeVisible();
  const other=page.locator('#quickOtherLevels');await expect(other).toBeVisible();await expect(other.getByRole('button')).toHaveCount(1);
  const national=other.getByRole('button',{name:'National options'});await national.focus();await page.keyboard.press('Enter');
  await expect(page.locator('#finderLevel')).toHaveValue('national');await expect(page.locator('#finderLevel')).toBeFocused();
@@ -544,7 +545,7 @@ test('unenhanced directory stays in country-selector order and users can skip di
    if(enabled)await context.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
    await p.goto('http://127.0.0.1:4173/find-representatives');
    const rows=p.locator('#quickLocalRoutes li');
-   await expect(rows).toHaveCount(63);
+   await expect(rows).toHaveCount(64);
    const order=await p.locator('#finderCountry option').evaluateAll(nodes=>nodes.map(n=>n.value));
    const codes=await rows.evaluateAll(nodes=>nodes.map(n=>n.dataset.quickCountry));
    expect(codes.map(c=>order.indexOf(c))).toEqual(codes.map(c=>order.indexOf(c)).sort((a,b)=>a-b));
