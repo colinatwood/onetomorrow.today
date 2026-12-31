@@ -170,3 +170,5 @@ No item implies verified funding, a project partnership, a legal right, a deploy
 - **P0 Caribbean/Africa/Philippines finder expansion:** verified Jamaica authority profiles, Trinidad municipal corporations, Anambra local government websites and Ilocos Sur municipality websites; explicit area where scoped, no Tobago or Nigeria-wide claim, cap and partial responses documented. 43 routes across 27 countries, four bounded source checks; no contact imports.
 
 - **P0 Costa Rica starting point:** verified ombudsman transparency-network links to participating municipal websites only; coverage explicitly limited and fallback retained. Zambia, Malaysia and Nepal withheld following bounded direct checks. 44 routes across 28 countries; source evidence recorded for quarterly review.
+
+- **P0 Korea/Buenos Aires/Taiwan finder expansion:** official Korean local government site list, Buenos Aires Province municipal websites (capped response with scope evidence, explicitly excludes autonomous city), Tainan Land Office county/city links (not township lookup). Valparaíso direct 503 withheld; four bounded reads. 47 routes across 31 countries and territories.
