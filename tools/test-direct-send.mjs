@@ -30,10 +30,16 @@ assert.equal(proxyResponse.status,503);
 assert.equal((await proxyResponse.json()).enabled,false);
 const unreadableProxyRequest={method:'POST',get body(){throw Error('unconfigured proxy must not read body');}};
 assert.equal((await proxy.onRequest({request:unreadableProxyRequest,env:{}})).status,503);
-let forwarded = null;
-proxyResponse = await proxy.onRequest({request:directRequest,env:{REPRESENTATIVE_SENDER:{fetch:request=>{forwarded=request;return new Response('ok');}}}});
-assert.equal(proxyResponse.status,200);
-assert.equal(forwarded,directRequest);
+let forwarded = false;
+const accidentalBinding={REPRESENTATIVE_SENDER:{fetch:()=>{forwarded=true;throw Error('must never forward');}}};
+for(const request of [directRequest,unreadableProxyRequest]){
+  proxyResponse=await proxy.onRequest({request,env:accidentalBinding});
+  assert.equal(proxyResponse.status,503);
+  assert.equal((await proxyResponse.json()).enabled,false);
+  assert.equal(proxyResponse.headers.get('cache-control'),'no-store');
+}
+assert.equal(forwarded,false);
+assert.equal((await proxy.onRequest({request:{method:'PUT'},env:accidentalBinding})).status,405);
 const originalFetch=globalThis.fetch;
 let mode='success';
 globalThis.fetch=async (target,options)=>{

@@ -92,3 +92,32 @@ test('new national directory clicks carry no selection, address or referrer',asy
  }
  expect(requests).toEqual(routes.filter(r=>['at','nl','co','jp','pe'].includes(r.country)).map(r=>({url:r.url,method:'GET',referer:undefined,body:null})));
 });
+
+test('advanced draft remains mailto-only even when a direct-send service is available',async({page,context})=>{
+ const requests=[];
+ await context.route('**/*',route=>{
+  const r=route.request();requests.push({url:r.url(),method:r.method(),body:r.postData()});
+  if(new URL(r.url()).pathname==='/api/representative-send')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({enabled:true,recipients:['office@example.gov']})});
+  if(new URL(r.url()).hostname!=='127.0.0.1')return route.abort();
+  return route.continue();
+ });
+ await page.setViewportSize({width:320,height:667});
+ await page.goto('/find-representatives');
+ await page.locator('#advancedComposer > summary').focus();await page.keyboard.press('Enter');
+ await expect(page.locator('#composer')).toBeVisible();
+ await expect(page.locator('#directSendArea,#enableDirectSend,#directReply,#directSendButton')).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'What happens to your information'}).locator('..')).toContainText('OneTomorrow does not send it or receive those entries');
+ await page.locator('#composerRecipient').fill('office@example.gov');
+ await page.locator('#composerSubject').fill('Private test subject');
+ await page.locator('#composerMessage').fill('Private test message');
+ const href=await page.locator('#composeEmail').getAttribute('href');
+ const draft=new URL(href);expect(draft.protocol).toBe('mailto:');expect(decodeURIComponent(draft.pathname)).toBe('office@example.gov');
+ expect(draft.searchParams.get('subject')).toBe('Private test subject');expect(draft.searchParams.get('body')).toBe('Private test message');
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await page.locator('#clearComposer').click();
+ await expect(page.locator('#composerRecipient')).toHaveValue('');
+ await expect(page.locator('#composerMessage')).toHaveValue('');
+ await expect(page.locator('#composeEmail')).toBeHidden();
+ expect(requests.every(r=>new URL(r.url).hostname==='127.0.0.1'&&r.method==='GET'&&r.body===null&&!/direct-representative-send|api\/representative-send|Private.test|office%40example/.test(r.url))).toBe(true);
+});
