@@ -14,9 +14,7 @@
   <script defer src="/assets/representative-composer-v15.js"></script>
   <script defer src="/assets/local-leader-lookup-v4.js"></script>
   <script defer src="/assets/contact-status-v2.js"></script>
-  <script defer src="/assets/direct-representative-send-v1.js"></script>
 <link rel="stylesheet" href="/assets/resources-v1.css">
-<link rel="stylesheet" href="/assets/direct-representative-send-v1.css">
 <link rel="stylesheet" href="/assets/directory-levels-v1.css">
   <link rel="stylesheet" href="/assets/local-leader-lookup-v2.css">
   <link rel="stylesheet" href="/assets/header-v5.css">
@@ -297,24 +295,9 @@
     </div>
     <p id="composerFallback">The interactive draft tool needs JavaScript. If it does not load, download the template below and edit it in your own email or text app.</p>
     <p><a href="/assets/representative-templates-v5.txt" download>Download the local template</a> and use any email or contact method.</p>
-    <div class="integrity-panel" id="directSendArea">
-    <h3>Optional direct sending through OneTomorrow</h3>
-    <p>If configured, OneTomorrow would send from a verified project address. Your address would be used for replies and is not verified by this tool. Cloudflare documents individual sending-event records, including the recipient and subject, retained for 31 days. Its email-preview feature can store the full message for about seven days and is enabled by default for newly onboarded sending domains. The recipient and other providers may retain records; public offices may disclose correspondence under local rules.</p>
-    <p>Available only when the project configures the service and the office is on its published approved-recipient list. Cloudflare Turnstile loads only when you request verification and processes device and network information under Cloudflare’s practices.</p>
-    <button id="enableDirectSend" type="button" class="button button-secondary" disabled aria-describedby="directInfo">Check direct sending availability</button>
-    <p id="directInfo" role="status" aria-live="polite">Direct sending availability has not been checked.</p>
-    <div id="directFields" hidden>
-      <p id="approvedRecipients"></p>
-      <label for="directReply">Your email address for replies</label><input id="directReply" type="email" inputmode="email" maxlength="254" autocomplete="off" aria-describedby="directInfo">
-      <p><input id="directConsent" type="checkbox"> <label for="directConsent">I understand my message and reply address will be sent to Cloudflare and the chosen office, and that individual event data may be retained. I understand deletion from those systems cannot be guaranteed.</label></p>
-      <p><a href="/delete-data">How to request deletion and what can be deleted</a></p><p id="directReference" aria-live="polite"></p>
-      <div id="directChallenge"></div>
-      <button id="directSendButton" type="button" class="button" disabled aria-describedby="directInfo">Send through OneTomorrow</button>
-    </div>
-  </div>
     <p><a href="/outreach-templates">Read all message templates</a> · <a href="/local-government">See the local outreach guide</a></p>
     </details>
-    <section class="integrity-panel" aria-labelledby="privateTitle"><h2 id="privateTitle">What happens to your information</h2><p>The email-app draft and directory-filter selection stay in your browser until you choose to open a draft. Checking or suggesting a contact opens a public GitHub issue form; if you submit it, the issue and your GitHub account name are public. Do not include personal details. If you choose direct sending, OneTomorrow’s service and Cloudflare process your message and reply address to send them to the selected office. The application is designed not to save them in its own database. Turnstile and rate limiting process network or device information. The page requests the template file without sending your entries. Your browser, email app, email provider, recipient, and their service providers may retain information or drafts. Hosting and security providers may process request records. <a href="/privacy">Read the privacy notice</a>.</p><p>The clear button removes values from this page. A successful direct send also clears them. Neither action can delete information already copied, saved or sent elsewhere. <a href="/delete-data">See deletion options and limitations</a>.</p></section>
+    <section class="integrity-panel" aria-labelledby="privateTitle"><h2 id="privateTitle">What happens to your information</h2><p>Your draft, recipient and directory-filter selection stay in your browser. Opening an email draft hands its content to your own email app; OneTomorrow does not send it or receive those entries. Checking or suggesting a contact opens a public GitHub issue form; if you submit it, the issue and your GitHub account name are public. Do not include personal details. Direct sending through OneTomorrow is disabled. The page requests the template file without sending your entries. Your browser, email app, email provider, recipient, and their service providers may retain information or drafts. Hosting and security providers may process request records. <a href="/privacy">Read the privacy notice</a>.</p><p>The clear button removes values from this page. It cannot delete information already copied, saved or sent elsewhere. <a href="/delete-data">See deletion options and limitations</a>.</p></section>
   </section></main>
 </body>
 </html>
