@@ -11,7 +11,7 @@ test('the index explains four dated issues, preserves source limits and has one 
   expect((await cards.first().boundingBox()).y).toBeLessThan(680);
   for(const [selector,terms] of [
    ['.climate-card',['2.8°C','1.5°C','Current-policy projection','Projection, not present-day temperature']],
-   ['.wealth-card',['75%','2%','2025','not a direct power index']],
+   ['.wealth-card',['75%','2%','2025','not income or a direct power index']],
    ['.ai-card',['1 in 4','Exposure is not job loss','Policy is not starting from zero']],
    ['.peace-card',['$2.89T','≈245,000','2025','not direct war cost alone','not all indirect deaths']]
   ])for(const term of terms)await expect(page.locator(selector)).toContainText(term);
