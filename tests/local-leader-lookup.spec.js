@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(53);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(55);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -66,6 +66,8 @@ const addedRoutes=[
  ['ie','Ireland · Find your local authority','Ireland — Find your local authority','https://www.localgov.ie/find-my-local-authority'],
  ['nl','Netherlands · Municipal directory','Netherlands — Municipal directory','https://organisaties.overheid.nl/Gemeenten/'],
  ['in','India · Local government websites','India — Local government websites','https://igod.gov.in/leg/L008/organizations'],
+ ['rw', 'Rwanda · District government websites', 'Rwanda — District government websites', 'https://www.gov.rw/government/directory/local-government'],
+ ['ec', 'Ecuador · Municipal mayor directory (2023–2027)', 'Ecuador — Municipal mayor directory (2023–2027)', 'https://ame.gob.ec/https-ame-gob-ec-wp-content-uploads-2025-08-alcaldes_compressed-2-pdf/'],
  ['bd', 'Bangladesh · Subdistrict government websites', 'Bangladesh — Subdistrict government websites', 'https://bangladesh.gov.bd/views/upazila-list'],
  ['si','Slovenia · Municipal directory','Slovenia — Municipal directory','https://www.gov.si/podrocja/drzava-in-druzba/lokalna-samouprava-in-regionalni-razvoj/lokalna-samouprava/obcine/'],
  ['cz','Czechia · Local authority register','Czechia — Local authority register','https://www.czechpoint.cz/sovm/organy-uzemni-samospravy'],
@@ -101,6 +103,8 @@ test('expanded local directory routes use private static handoffs with clear jur
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href',url);
   await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  if(code==='rw'){await expect(link.locator('..')).toContainText('Not a sector or village lookup');await expect(link.locator('..')).toContainText('legacy HTTP');}
+  if(code==='ec'){await expect(link.locator('..')).toContainText('2023–2027 term');await expect(link.locator('..')).toContainText('may not reflect vacancies or changes');}
   if(code==='bd'){await expect(link.locator('..')).toContainText('administrative offices, not a directory of elected representatives');}
   if(code==='si'){await expect(link.locator('..')).toContainText('Slovene-language directory');await expect(link.locator('..')).toContainText('Some links use HTTP');}
   if(code==='cz'){await expect(link.locator('..')).toContainText('self-government register');await expect(link.locator('..')).toContainText('not an address match');}
@@ -135,8 +139,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(53);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(36);
+  expect(quick).toHaveLength(55);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(38);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -201,7 +205,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(53);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(55);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
