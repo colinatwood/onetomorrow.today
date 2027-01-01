@@ -646,3 +646,59 @@ test('advanced local directories follow selected regions and do not misrepresent
  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList li[data-directory]:visible')).toHaveCount(98);}finally{await c.close()}
 });
+
+test('every listed country and area has consistent local routes, missing-area guidance and private selection',async({page,context})=>{
+ test.setTimeout(90000);
+ const external=[];
+ await context.route('**/*',route=>{
+  const req=route.request();
+  if(new URL(req.url()).hostname!=='127.0.0.1'){
+   external.push({url:req.url(),method:req.method(),body:req.postData()});
+   return route.abort();
+  }
+  return route.continue();
+ });
+ await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+ await page.waitForLoadState('networkidle');
+ const selectionRequests=[];context.on('request',request=>selectionRequests.push({url:request.url(),method:request.method(),body:request.postData()}));
+ const initialURL=page.url(),initialCookies=await context.cookies();
+ const country=page.locator('#finderCountry'),area=page.locator('#finderRegion'),level=page.locator('#finderLevel'),
+  quick=page.locator('#quickLocalRoutes li:visible'),advanced=page.locator('#directoryList li:visible'),fallback=page.locator('#quickLookupFallback');
+ const original=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ const codes=await country.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value).filter(Boolean));
+ const routes=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({country:r.dataset.quickCountry,area:r.dataset.quickRegion||'',label:r.dataset.regionLabel||'',url:r.querySelector('a').href})));
+ const mirrors=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.filter(r=>r.dataset.levels.split(' ').includes('local')).map(r=>({countries:r.dataset.countries.split(' '),url:r.querySelector('a').href})));
+ expect(new Set(codes).size).toBe(codes.length);
+ expect(routes.every(r=>codes.includes(r.country))).toBe(true);
+ await page.locator('#advancedDirectory > summary').click();await level.selectOption('local');
+ for(const code of codes){
+  const listed=routes.filter(r=>r.country===code);
+  const regional=listed.some(r=>r.area);
+  expect(listed.every(r=>Boolean(r.area)===regional)).toBe(true);
+  await country.selectOption(code);
+  const localMirrors=mirrors.filter(r=>r.countries.includes(code));
+  const expectedAreas=[...new Set(listed.map(r=>r.area))].filter(Boolean);
+  const choices=regional?['',...expectedAreas,'other']:[''];
+  if(regional){
+   await expect(area).toBeVisible();await expect(area).toBeEnabled();await expect(area).toHaveValue('');
+   expect(new Set(await area.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value)))).toEqual(new Set(choices));
+  }else await expect(area).toBeHidden();
+  for(const choice of choices){
+   if(regional)await area.selectOption(choice);
+   const expected=regional?listed.filter(r=>r.area===choice):listed;
+   await expect(quick).toHaveCount(expected.length);
+   expect(await quick.locator('a').evaluateAll(links=>links.map(a=>a.href))).toEqual(expected.map(r=>r.url));
+   const expectedAdvanced=localMirrors.filter(m=>!regional||!choice||!listed.some(r=>r.url===m.url)||listed.some(r=>r.url===m.url&&r.area===choice));
+   await expect(advanced).toHaveCount(expectedAdvanced.length);
+   expect(await advanced.evaluateAll(rows=>rows.map(r=>r.querySelector('a').href))).toEqual(expectedAdvanced.map(r=>r.url));
+   if(!expected.length&&(!regional||choice))await expect(fallback).toBeVisible();
+   else await expect(fallback).toBeHidden();
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ }
+ await country.selectOption('');await expect(area).toBeHidden();await expect(quick).toHaveCount(0);await expect(fallback).toBeHidden();
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(original);
+ expect(external).toEqual([]);expect(selectionRequests).toEqual([]);
+ expect(await context.cookies()).toEqual(initialCookies);expect(page.url()).toBe(initialURL);
+});
