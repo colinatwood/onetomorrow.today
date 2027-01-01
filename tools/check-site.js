@@ -23,7 +23,9 @@ for (const error of missingFragments(Object.fromEntries(pages.map(file=>[file,fs
 // Asset budgets, in KB. The heroes are CSS backgrounds and therefore LCP.
 const ASSET_BUDGET_KB = 450;
 // Preserve immutable older copy helpers for cached pages; 4 KiB allows the new plain-text fix.
-const TOTAL_ASSET_BUDGET_KB = 3004;
+// Retain the previous immutable finder script for cached pages; v5 adds 4.4 KiB
+// to the inventory, but replaces v4 in the live page (not a second download).
+const TOTAL_ASSET_BUDGET_KB = 3008;
 
 function checkPage(file) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");

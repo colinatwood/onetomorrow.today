@@ -210,7 +210,7 @@ test('conditional region selector shows one route, resets between countries and 
 });
 
 test('blocked new enhancement leaves all local links visible, no unusable region selector',async({page})=>{
- await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
+ await page.route('**/assets/local-leader-lookup-v5.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(69);
@@ -548,7 +548,7 @@ test('unenhanced directory stays in country-selector order and users can skip di
   const context=await browser.newContext({javaScriptEnabled:enabled,viewport:{width:320,height:667}});
   try{
    const p=await context.newPage();
-   if(enabled)await context.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
+   if(enabled)await context.route('**/assets/local-leader-lookup-v5.js',route=>route.abort());
    await p.goto('http://127.0.0.1:4173/find-representatives');
    const rows=p.locator('#quickLocalRoutes li');
    await expect(rows).toHaveCount(69);
