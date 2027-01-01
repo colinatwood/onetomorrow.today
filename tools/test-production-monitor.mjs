@@ -41,4 +41,21 @@ await assert.rejects(check(disabled,{fetcher:async()=>Response.json({enabled:tru
 await assert.rejects(check(disabled,{fetcher:async()=>Response.json({enabled:false,error:disabled.message},{status:503})}),/no-store/);
 const mixed=await run({probes:[page,disabled],fetcher:async url=>new URL(url).pathname===page.path?response():Promise.reject(Error('simulated network failure'))});
 assert(mixed[0].ok);assert(!mixed[1].ok);
-console.log('Production monitor contracts passed (46 synthetic read-only probes and negative cases).');
+// Provider-marked challenges must be unresolved even if the status matches
+// the expected status (200 page, 404 private source, 503 disabled endpoint).
+for(const [probe,status,marker,classification] of [
+ [page,403,'challenge','challenge'],[page,200,'challenge','challenge'],
+ [internal,404,'challenge','challenge'],[disabled,503,'challenge','challenge'],
+ [page,403,null,'access_denied'],[page,403,'unrecognized','access_denied'],
+ [page,429,null,'rate_limited']
+]){
+ let canceled=false,reads=0;
+ const stream=new ReadableStream({pull(){reads++;},cancel(){canceled=true;}},{highWaterMark:0});
+ const headers=marker?{'cf-mitigated':marker}:{};
+ const [result]=await run({probes:[probe],fetcher:async()=>new Response(stream,{status,headers})});
+ assert.equal(result.ok,false); assert.equal(result.classification,classification);
+ assert(canceled,'unverified response must be canceled without inspecting body');assert.equal(reads,0);
+}
+const [wrong]=await run({probes:[internal],fetcher:async()=>new Response(null,{status:200})});
+assert.equal(wrong.classification,'failed','unexpected source exposure remains a contract failure');
+console.log('Production monitor contracts passed (46 synthetic read-only probes and negative cases, including seven access-limited cases).');

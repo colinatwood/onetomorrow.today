@@ -47,14 +47,26 @@ function inspectPage(response, html, pathname) {
  if (/<script\b[^>]*\bstatic\.cloudflareinsights\.com\b/i.test(html)) throw Error('unexpected analytics beacon');
  if (!/<main\b[^>]*\bid=["']main["']/i.test(html) || !/<h1(?:\s|>)/i.test(html) || (pathname!=='/404'&&!/<link\b[^>]*\brel=["']canonical["']/i.test(html))) throw Error('expected page landmarks absent');
 }
+// Only an explicit provider challenge marker establishes a challenge. A bare
+// 403 is access denied, not evidence of a particular WAF rule or an outage.
+class UnverifiedResponse extends Error {
+ constructor(classification,message){super(message);this.classification=classification;}
+}
 export async function check(probe,{fetcher=fetch,stamp=new Date().toISOString().slice(0,10),timeout=10000}={}) {
  const url=new URL(probe.path,origin);
  if (probe.fresh) url.searchParams.set('healthcheck',stamp);
  const response=await fetcher(url.href,{method:probe.method,redirect:'manual',headers:{'Cache-Control':'no-cache','User-Agent':'OneTomorrow production health check'},signal:AbortSignal.timeout(timeout)});
+ if (response.headers.get('cf-mitigated')==='challenge') {
+  await response.body?.cancel();
+  throw new UnverifiedResponse('challenge',`Cloudflare challenge (HTTP ${response.status}); destination contract not verified`);
+ }
  if (response.status!==probe.status) {
   // Never read an unexpectedly exposed internal document or log a response body.
   await response.body?.cancel();
-  throw Error(`expected HTTP ${probe.status}, received ${response.status}`);
+  const detail=`expected HTTP ${probe.status}, received ${response.status}`;
+  if (response.status===403) throw new UnverifiedResponse('access_denied',`${detail}; access denied, cause unverified`);
+  if (response.status===429) throw new UnverifiedResponse('rate_limited',`${detail}; rate limited, destination contract not verified`);
+  throw Error(detail);
  }
  if (probe.kind==='internal') return;
  const type=response.headers.get('content-type')||'';
@@ -82,7 +94,7 @@ export async function run({probes=contract,fetcher=fetch,stamp,timeout=10000,wor
    const probe=probes[index];
    const label=`${probe.method} ${probe.path}${probe.fresh?' (fresh)':''}`;
    try{ await check(probe,{fetcher,stamp,timeout});results[index]={label,ok:true}; }
-   catch(error){ results[index]={label,ok:false,reason:error instanceof Error?error.message:'request failed'}; }
+   catch(error){ results[index]={label,ok:false,classification:error instanceof UnverifiedResponse?error.classification:'failed',reason:error instanceof Error?error.message:'request failed'}; }
   }
  }));
  return results;
@@ -91,7 +103,9 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
  const results=await run();
  const failed=results.filter(x=>!x.ok);
  console.log(`OneTomorrow production health: ${results.length-failed.length}/${results.length} read-only checks passed.`);
- for(const row of failed)console.error(`${row.label}: ${row.reason}`);
+ for(const row of failed)console.error(`${row.label} [${row.classification}]: ${row.reason}`);
+ const inaccessible=failed.filter(row=>row.classification!=='failed').length;
+ if(inaccessible)console.error(`${inaccessible} access-limited checks are unresolved, not passes. Independently verify public reachability before declaring an origin outage; do not bypass edge protections.`);
  if(failed.length) process.exitCode=1;
  console.log('Limits: no POST requests; directory-review GET checks method restriction, not binding absence. Historical logs/deployments, actual email, costs, accessibility and program outcomes are outside scope.');
 }
