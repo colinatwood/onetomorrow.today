@@ -25,7 +25,8 @@ const ASSET_BUDGET_KB = 450;
 // Preserve immutable older copy helpers for cached pages; 4 KiB allows the new plain-text fix.
 // Retain the previous immutable finder script for cached pages; v5 adds 4.4 KiB
 // to the inventory, but replaces v4 in the live page (not a second download).
-const TOTAL_ASSET_BUDGET_KB = 3008;
+// Retain v15 for cached pages; v16 replaces it and defers the template request.
+const TOTAL_ASSET_BUDGET_KB = 3019;
 
 function checkPage(file) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");

@@ -58,7 +58,7 @@ class Element {
   select() { this.selected=true; }
   trigger(type) { if(this.listeners[type]) this.listeners[type]({target:this}); }
 }
-const ids = ['finderCountry','finderLevel','finderAdvice','noDirectorySuggestion','contactResultsLink','openContactResults','public-contact-register','composer','composerPlace','composerRecipient','composerStage','composerSubject','composerMessage','composerStatus','composerTemplateStatus','composeEmail','clearComposer','selectComposerMessage'];
+const ids = ['finderCountry','finderLevel','finderAdvice','noDirectorySuggestion','contactResultsLink','openContactResults','public-contact-register','advancedComposer','composer','composerPlace','composerRecipient','composerStage','composerSubject','composerMessage','composerStatus','composerTemplateStatus','composeEmail','clearComposer','selectComposerMessage'];
 const elements=Object.fromEntries(ids.map(id=>[id,new Element(id)]));
 const directory = (countries,levels) => ({dataset:{countries,levels},hidden:false});
 const directories=[directory('us','local state national'),directory('ca','national'),directory('de eu','regional'),directory('ca','state'),directory('gb','local'),directory('au','state'),directory('gh','national'),directory('ng','national')];
@@ -68,7 +68,7 @@ async function run() {
   let acceptChange=false, confirmations=0;
   const window={confirm:()=>{confirmations++;return acceptChange;}};
   const context={document,window,fetch:async (...args)=>{calls.push(args); return {ok:true,json:async()=>templates};},encodeURIComponent,Error};
-  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v15.js','utf8'),context);
+  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v16.js','utf8'),context);
   await new Promise(resolve=>setImmediate(resolve));
   const e=elements;
   assert.equal(e.composer.hidden,false);
@@ -77,7 +77,13 @@ async function run() {
   assert.match(e.finderAdvice.textContent,/Choose a country and level/);
   assert.ok(directories.every(item=>!item.hidden));
   assert.equal(e.noDirectorySuggestion.hidden,true);
+  assert.equal(calls.length,0);
+  e.advancedComposer.open=true;e.advancedComposer.trigger('toggle');
+  await new Promise(resolve=>setImmediate(resolve));
   assert.deepEqual(calls.map(x=>x[0]),['/assets/outreach-templates-v5.json']);
+  e.advancedComposer.open=false;e.advancedComposer.trigger('toggle');
+  e.advancedComposer.open=true;e.advancedComposer.trigger('toggle');
+  assert.equal(calls.length,1);
   assert.equal(calls[0][1].credentials,'omit');
   const originalStage=e.composerStage.value;
   e.composerMessage.value='A draft I want to keep';
@@ -155,11 +161,13 @@ async function run() {
   assert.equal(calls.length,1);
   const fallback=Object.fromEntries(ids.map(id=>[id,new Element(id)]));
   const fallbackDocument={getElementById:id=>fallback[id],createElement:()=>new Element('option'),querySelectorAll:()=>[]};
-  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v15.js','utf8'),{
+  vm.runInNewContext(fs.readFileSync('assets/representative-composer-v16.js','utf8'),{
     document:fallbackDocument,window,fetch:async()=>{throw new Error('offline');},encodeURIComponent,Error
   });
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(fallback.composer.hidden,false);
+  fallback.advancedComposer.open=true;fallback.advancedComposer.trigger('toggle');
+  await new Promise(resolve=>setImmediate(resolve));
   assert.equal(fallback.composerStage.disabled,true);
   assert.match(fallback.composerTemplateStatus.textContent,/Write your own subject and message/);
   fallback.composerRecipient.value='office@example.gov';
