@@ -271,6 +271,57 @@ def check_daily_audits(active, daily_runs):
             'daily_audit_body_bytes': total_bytes}
 
 
+def check_quarterly_snapshot(active, quarterly, daily_runs):
+    """Cross-check the latest complete forecast against direct evidence, not discovery."""
+    if not quarterly:
+        return {}
+    # Earlier, partial pilot quarters retain their original historical counts.
+    quarter = max(quarterly)
+    snapshot = quarterly[quarter]
+    if 'as_of_et' not in snapshot:
+        return {}
+    as_of = date.fromisoformat(snapshot['as_of_et'])
+    quarter_number = (as_of.month - 1) // 3 + 1
+    require(quarter == f'{as_of.year}-Q{quarter_number}', 'Quarterly snapshot date mismatch')
+    require(all(date.fromisoformat(run['audit_date_et']) <= as_of for run in daily_runs),
+            'Quarterly snapshot predates direct audit receipt')
+    start = date(as_of.year, (quarter_number - 1) * 3 + 1, 1)
+    end_exclusive = (date(as_of.year + 1, 1, 1) if quarter_number == 4
+                     else date(as_of.year, quarter_number * 3 + 1, 1))
+    days = (end_exclusive - start).days
+    attempted = set()
+    confirmed = set()
+    for source in active:
+        for event in source.get('audit_history', []):
+            if event['quarter'] == quarter:
+                attempted.add(source['id'])
+                if event['result'] == 'confirmed_source_and_scope':
+                    confirmed.add(source['id'])
+    # Every elapsed calendar day consumes its planned slots even when a
+    # check was missed; extra checks never magically create future slots.
+    normal_remaining = 2 * (end_exclusive - as_of).days - 2
+    pending = len(active) - len(attempted)
+    expected = {
+        'calendar_days': days,
+        'normal_daily_sources': 2,
+        'normal_attempt_capacity': 2 * days,
+        'active_unique_sources_current': len(active),
+        'attempted': len(attempted),
+        'confirmed': len(confirmed),
+        'unresolved': len(attempted - confirmed),
+        'not_attempted_in_direct_audit': pending,
+        'normal_slots_remaining': normal_remaining,
+        'remaining_first_pass_slots': pending,
+        'reserved_slots_after_first_pass': normal_remaining - pending,
+    }
+    for field, value in expected.items():
+        require(type(snapshot.get(field)) is int and snapshot[field] == value,
+                f'Quarterly snapshot counter mismatch: {field}')
+    return {'quarterly_active_sources': len(active), 'quarterly_direct_attempted': len(attempted),
+            'quarterly_direct_confirmed': len(confirmed), 'quarterly_pending': pending,
+            'quarterly_normal_reserve_slots': normal_remaining - pending}
+
+
 def check_register(rows, register, root, guide=None):
     require(register['schema_version'] == 1, 'Unsupported source register format')
     active = register['sources']
@@ -304,7 +355,9 @@ def check_register(rows, register, root, guide=None):
     require(coverage(rows) == register['coverage'], 'Source coverage counters disagree')
     withheld, pending = check_discovery(active, register['discovery_candidates'], register['queued_discovery'], root, guide)
     return {'active_sources': len(urls), 'nonactive_candidates': withheld, 'pending_index_only': pending,
-            **check_daily_audits(active, register.get('daily_runs', []))}
+            **check_daily_audits(active, register.get('daily_runs', [])),
+            **check_quarterly_snapshot(active, register.get('quarterly_coverage', {}),
+                                       register.get('daily_runs', []))}
 
 
 def main():

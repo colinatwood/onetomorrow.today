@@ -106,6 +106,41 @@ class SourceChecks(unittest.TestCase):
         self.register['daily_runs'][0]['requests'] = 2
         self.assertEqual(check.check_register(self.rows, self.register, self.root)['daily_audit_requests'], 2)
 
+    def test_quarterly_forecast_counts_distinct_direct_sources_and_calendar_slots(self):
+        source = self.register['sources'][0]
+        event = {'audit_date_et': '2027-01-01', 'quarter': '2027-Q1',
+                 'checked_at_utc': '2027-01-01T13:00:00Z', 'http_status': 200,
+                 'body_bytes_read': 100, 'result': 'confirmed_source_and_scope',
+                 'finding': 'Synthetic source scope observation'}
+        source['audit_history'] = [event, {**event, 'audit_date_et': '2027-01-03',
+                                          'checked_at_utc': '2027-01-03T13:00:00Z'}]
+        source['imported_discovery_observations'] = [{'result': 'confirmed_source_and_scope'}]
+        self.register['daily_runs'] = [{'audit_date_et': x['audit_date_et'], 'quarter': x['quarter'],
+                                        'source_ids': [source['id']], 'requests': 1,
+                                        'body_bytes_read': 100, 'confirmed_scope': 1}
+                                       for x in source['audit_history']]
+        snapshot = {'as_of_et': '2027-01-03', 'calendar_days': 90, 'normal_daily_sources': 2,
+                    'normal_attempt_capacity': 180, 'active_unique_sources_current': 1,
+                    'attempted': 1, 'confirmed': 1, 'unresolved': 0,
+                    'not_attempted_in_direct_audit': 0, 'normal_slots_remaining': 174,
+                    'remaining_first_pass_slots': 0, 'reserved_slots_after_first_pass': 174}
+        self.register['quarterly_coverage'] = {'2026-Q4': {'partial_baseline_only': True},
+                                               '2027-Q1': snapshot}
+        result = check.check_register(self.rows, self.register, self.root)
+        self.assertEqual(result['quarterly_direct_attempted'], 1)
+        self.assertEqual(result['quarterly_normal_reserve_slots'], 174)
+        for field in ['active_unique_sources_current', 'attempted', 'confirmed', 'unresolved',
+                      'not_attempted_in_direct_audit', 'normal_slots_remaining',
+                      'remaining_first_pass_slots', 'reserved_slots_after_first_pass']:
+            changed = copy.deepcopy(self.register)
+            changed['quarterly_coverage']['2027-Q1'][field] += 1
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'Quarterly snapshot counter mismatch'):
+                check.check_register(self.rows, changed, self.root)
+        changed = copy.deepcopy(self.register)
+        changed['quarterly_coverage']['2027-Q1']['as_of_et'] = '2027-01-02'
+        with self.assertRaisesRegex(ValueError, 'predates direct audit receipt'):
+            check.check_register(self.rows, changed, self.root)
+
     def queue_record(self, url):
         (self.root / check.PRIVATE_GUIDE).write_text(url + '\n')
         return {'id': check.source_id(url), 'url': url, 'rank': 1, 'publisher_authority': 'Synthetic authority',
