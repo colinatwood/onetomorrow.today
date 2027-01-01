@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const cases=[
- ['/local-government#afterContact','followupMailto','Copy follow-up message','followupLocalCopyStatus'],
- ['/local-government#decisionEvidence','recordQuestionMailto','Copy question message','recordQuestionCopyStatus'],
+ ['/local-government#afterContact','followupMailto','Copy message for follow-up','followupLocalCopyStatus'],
+ ['/local-government#decisionEvidence','recordQuestionMailto','Copy message for public-record question','recordQuestionCopyStatus'],
  ['/find-representatives','quickMailto','Copy message','quickLocalCopyStatus']
 ];
 async function reveal(page,path){

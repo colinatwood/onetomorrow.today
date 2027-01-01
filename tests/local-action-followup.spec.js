@@ -180,7 +180,7 @@ test('missing or conflicting public records give a concrete private follow-up wi
   const link=next.getByRole('link',{name:'Open public-record question'});await expect(link).toBeVisible();
   const u=new URL(await link.getAttribute('href'));expect(u.protocol).toBe('mailto:');expect(u.pathname).toBe('');expect([...u.searchParams.keys()]).toEqual(['subject','body']);
   await next.getByText('Read or copy the question',{exact:true}).click();const paras=await next.locator('#recordQuestionText p').allTextContents();
-  expect(paras[0]).toBe('Subject: '+u.searchParams.get('subject'));expect(paras.slice(1).join('\n\n')).toBe(u.searchParams.get('body'));await expect(next.locator('[data-copy-local-draft]')).toBeHidden();
+  expect(paras[0]).toBe('Subject: '+u.searchParams.get('subject'));expect(paras.slice(1).join('\n\n')).toBe(u.searchParams.get('body'));await expect(next.locator('[data-copy-local-draft]')).toHaveCount(2);for(const control of await next.locator('[data-copy-local-draft]').all())await expect(control).toBeHidden();
   const before=await page.evaluate(()=>document.documentElement.scrollWidth);
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');
   expect(before).toBeLessThanOrEqual(320);
