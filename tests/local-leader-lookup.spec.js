@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(65);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(66);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -143,7 +143,7 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(65);
+  expect(quick).toHaveLength(66);
   expect(new Set(quick.map(r=>r.code)).size).toBe(45);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
@@ -192,7 +192,7 @@ test('conditional region selector shows one route, resets between countries and 
  await region.selectOption('nl');await expect(visible).toContainText('Newfoundland and Labrador only');
  await region.selectOption('nt');await expect(visible).toContainText('Northwest Territories only');
  await region.selectOption('ns');await expect(visible).toContainText('Nova Scotia only');
- await region.selectOption('ab');await expect(visible).toContainText('partial coverage, not all rural municipalities');
+ await region.selectOption('ab');await expect(visible).toHaveCount(2);await expect(visible.first()).toContainText('partial coverage, not all rural municipalities');await expect(visible.last()).toContainText('partial rural coverage');
  await country.selectOption('ie');await expect(region).toBeHidden();await expect(visible).toHaveCount(1);
  await country.selectOption('au');await expect(region).toHaveValue('');await expect(visible).toHaveCount(0);
  await page.locator('#advancedComposer > summary').click();
@@ -211,7 +211,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(65);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(66);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -353,7 +353,8 @@ test('Canada presents six verified provincial and territorial starting points wi
   ['nl','Canada, Newfoundland and Labrador — Municipal and community directory','https://www.gov.nl.ca/mca/municipal-directory/','Newfoundland and Labrador only'],
   ['nt','Canada, Northwest Territories — Community government profiles','https://gnwt.ca/communities/community-governments/profiles-and-contacts','Northwest Territories only'],
   ['ns','Canada, Nova Scotia — Municipal directory','https://nsfm.ca/membership-directory.html','Nova Scotia only'],
-  ['ab','Canada, Alberta — Municipal member websites','https://www.abmunis.ca/membership/regular-members','Alberta only']
+  ['ab','Canada, Alberta — Municipal member websites','https://www.abmunis.ca/membership/regular-members','Alberta only'],
+  ['ab','Canada, Alberta — Rural municipal member websites','https://rmalberta.com/about/members/','Alberta only']
  ];
  for(const [i,[code,advanced,url,scope]] of cases.entries()){
   await page.goto('/find-representatives');
@@ -367,7 +368,8 @@ test('Canada presents six verified provincial and territorial starting points wi
   await region.selectOption('other');await expect(page.locator('#quickLookupFallback')).toBeVisible();
   await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(0);
   await region.selectOption(code);await expect(page.locator('#quickLookupFallback')).toBeHidden();
-  const row=page.locator('#quickLocalRoutes li:visible');await expect(row).toHaveCount(1);await expect(row).toContainText(scope);
+  const rows=page.locator('#quickLocalRoutes li:visible');await expect(rows).toHaveCount(code==='ab'?2:1);
+  const row=rows.filter({has:page.locator('a[href='+JSON.stringify(url)+']')});await expect(row).toHaveCount(1);await expect(row).toContainText(scope);
   const link=row.getByRole('link');await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
   await page.locator('#advancedDirectory > summary').click();await page.selectOption('#finderLevel','local');
   const mirror=page.locator('#directoryList').getByRole('link',{name:advanced,exact:true});await expect(mirror).toBeVisible();await expect(mirror).toHaveAttribute('href',url);await expect(mirror).toHaveAttribute('referrerpolicy','no-referrer');
@@ -546,7 +548,7 @@ test('unenhanced directory stays in country-selector order and users can skip di
    if(enabled)await context.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
    await p.goto('http://127.0.0.1:4173/find-representatives');
    const rows=p.locator('#quickLocalRoutes li');
-   await expect(rows).toHaveCount(65);
+   await expect(rows).toHaveCount(66);
    const order=await p.locator('#finderCountry option').evaluateAll(nodes=>nodes.map(n=>n.value));
    const codes=await rows.evaluateAll(nodes=>nodes.map(n=>n.dataset.quickCountry));
    expect(codes.map(c=>order.indexOf(c))).toEqual(codes.map(c=>order.indexOf(c)).sort((a,b)=>a-b));
@@ -625,9 +627,9 @@ test('advanced local directories follow selected regions and do not misrepresent
  await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
  const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
  const country=page.locator('#finderCountry'),area=page.locator('#finderRegion'),level=page.locator('#finderLevel'),rows=page.locator('#directoryList li:visible');
- await country.selectOption('ca');await page.locator('#advancedDirectory > summary').click();await level.selectOption('local');await expect(rows).toHaveCount(8);
+ await country.selectOption('ca');await page.locator('#advancedDirectory > summary').click();await level.selectOption('local');await expect(rows).toHaveCount(9);
  await area.selectOption('ns');await expect(rows).toHaveCount(1);await expect(rows).toContainText('Nova Scotia only');await expect(page.locator('#finderAdvice')).toContainText('narrowed to your area');
- await area.selectOption('ab');await expect(rows).toHaveCount(1);await expect(rows).toContainText('Alberta only');
+ await area.selectOption('ab');await expect(rows).toHaveCount(2);await expect(rows.first()).toContainText('Alberta only');await expect(rows.last()).toContainText('partial rural coverage');
  await area.selectOption('other');await expect(rows).toHaveCount(0);await expect(page.locator('#finderAdvice')).toContainText('No directory is listed');
  await expect(page.locator('#finderOtherLevels')).toBeVisible();await expect(page.locator('#finderTry-national')).toBeVisible();
  await page.locator('#finderTry-national').click();await expect(level).toHaveValue('national');await expect(rows).not.toHaveCount(0);
@@ -642,5 +644,5 @@ test('advanced local directories follow selected regions and do not misrepresent
  const change=page.getByRole('link',{name:'Change country or area.'});await change.focus();await page.keyboard.press('Enter');await expect(country).toBeFocused();
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
- const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList li[data-directory]:visible')).toHaveCount(97);}finally{await c.close()}
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList li[data-directory]:visible')).toHaveCount(98);}finally{await c.close()}
 });
