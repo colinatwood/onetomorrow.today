@@ -26,7 +26,8 @@ const ASSET_BUDGET_KB = 450;
 // Retain the previous immutable finder script for cached pages; v5 adds 4.4 KiB
 // to the inventory, but replaces v4 in the live page (not a second download).
 // Retain v15 for cached pages; v16 replaces it and defers the template request.
-const TOTAL_ASSET_BUDGET_KB = 3019;
+// Retain v5 for cached pages; v6 replaces it for the mixed-scope finder.
+const TOTAL_ASSET_BUDGET_KB = 3024;
 
 function checkPage(file) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");

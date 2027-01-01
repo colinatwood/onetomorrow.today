@@ -210,7 +210,7 @@ test('conditional region selector shows one route, resets between countries and 
 });
 
 test('blocked new enhancement leaves all local links visible, no unusable region selector',async({page})=>{
- await page.route('**/assets/local-leader-lookup-v5.js',route=>route.abort());
+ await page.route('**/assets/local-leader-lookup-v6.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(69);
@@ -548,7 +548,7 @@ test('unenhanced directory stays in country-selector order and users can skip di
   const context=await browser.newContext({javaScriptEnabled:enabled,viewport:{width:320,height:667}});
   try{
    const p=await context.newPage();
-   if(enabled)await context.route('**/assets/local-leader-lookup-v5.js',route=>route.abort());
+   if(enabled)await context.route('**/assets/local-leader-lookup-v6.js',route=>route.abort());
    await p.goto('http://127.0.0.1:4173/find-representatives');
    const rows=p.locator('#quickLocalRoutes li');
    await expect(rows).toHaveCount(69);
@@ -581,18 +581,20 @@ test('every listed country and region resolves only its own routes without trans
   await country.selectOption(code);
   const entries=all.filter(r=>r.country===code);
   if(entries.some(r=>r.region)){
-   expect(entries.every(r=>r.region&&r.label)).toBe(true);
+   expect(entries.every(r=>Boolean(r.region)===Boolean(r.label))).toBe(true);
+   const broad=entries.filter(r=>!r.region);
    await expect(region).toBeVisible();await expect(region).toHaveValue('');
-   await expect(visible).toHaveCount(0);await expect(fallback).toBeHidden();
-   const expectedRegions=[...new Set(entries.map(r=>r.region))];
+   await expect(visible).toHaveCount(broad.length);await expect(fallback).toBeHidden();
+   const expectedRegions=[...new Set(entries.map(r=>r.region))].filter(Boolean);
    const choices=await region.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value));
    expect(choices.filter(v=>v&&v!=='other').sort()).toEqual(expectedRegions.sort());
    expect(choices).toContain('other');
    for(const name of expectedRegions){
     await region.selectOption(name);
-    expect(await urls()).toEqual(entries.filter(r=>r.region===name).map(r=>r.url).sort());await expect(fallback).toBeHidden();
+    expect(await urls()).toEqual(entries.filter(r=>!r.region||r.region===name).map(r=>r.url).sort());await expect(fallback).toBeHidden();
    }
-   await region.selectOption('other');await expect(visible).toHaveCount(0);await expect(fallback).toBeVisible();
+   await region.selectOption('other');await expect(visible).toHaveCount(broad.length);
+   if(broad.length)await expect(fallback).toBeHidden();else await expect(fallback).toBeVisible();
   }else{
    await expect(region).toBeHidden();expect(await urls()).toEqual(entries.map(r=>r.url).sort());
    if(entries.length)await expect(fallback).toBeHidden();else await expect(fallback).toBeVisible();
@@ -678,7 +680,7 @@ test('every listed country and area has consistent local routes, missing-area gu
  for(const code of codes){
   const listed=routes.filter(r=>r.country===code);
   const regional=listed.some(r=>r.area);
-  expect(listed.every(r=>Boolean(r.area)===regional)).toBe(true);
+  expect(listed.every(r=>Boolean(r.area)===Boolean(r.label))).toBe(true);
   await country.selectOption(code);
   const localMirrors=mirrors.filter(r=>r.countries.includes(code));
   const expectedAreas=[...new Set(listed.map(r=>r.area))].filter(Boolean);
@@ -689,10 +691,10 @@ test('every listed country and area has consistent local routes, missing-area gu
   }else await expect(area).toBeHidden();
   for(const choice of choices){
    if(regional)await area.selectOption(choice);
-   const expected=regional?listed.filter(r=>r.area===choice):listed;
+   const expected=regional?listed.filter(r=>!r.area||r.area===choice):listed;
    await expect(quick).toHaveCount(expected.length);
    expect(await quick.locator('a').evaluateAll(links=>links.map(a=>a.href))).toEqual(expected.map(r=>r.url));
-   const expectedAdvanced=localMirrors.filter(m=>!regional||!choice||!listed.some(r=>r.url===m.url)||listed.some(r=>r.url===m.url&&r.area===choice));
+   const expectedAdvanced=localMirrors.filter(m=>!regional||!choice||!listed.some(r=>r.url===m.url&&r.area)||listed.some(r=>r.url===m.url&&r.area===choice));
    await expect(advanced).toHaveCount(expectedAdvanced.length);
    expect(await advanced.evaluateAll(rows=>rows.map(r=>r.querySelector('a').href))).toEqual(expectedAdvanced.map(r=>r.url));
    if(!expected.length&&(!regional||choice))await expect(fallback).toBeVisible();
@@ -748,4 +750,42 @@ test('returning from an official directory keeps the private email and contact-f
    expect(hits).toEqual([{url:'https://www.abmunis.ca/membership/regular-members',method:'GET',body:null,referrer:null}]);
   }finally{await context.close()}
  }
+});
+
+test('mixed broad and regional source coverage only shows scoped quick links for the explicitly chosen area',async({page,context})=>{
+ const external=[];
+ await context.route('**/*',route=>{
+  const r=route.request();if(new URL(r.url()).hostname!=='127.0.0.1'){external.push(r.url());return route.abort()}return route.continue()
+ });
+ // Synthetic fixture only: model a future country with both a broad directory
+ // and two more specific sources. Never publish fictitious government links.
+ await page.route('**/find-representatives',async route=>{
+  const response=await route.fetch();let html=await response.text();
+  const quick=['north','south'].map(area=>'<li data-quick-country="gb" data-quick-region="synthetic-'+area+'" data-region-label="Synthetic '+area+'"><a href="https://example.invalid/'+area+'" referrerpolicy="no-referrer">Synthetic '+area+'</a><span>Area only</span></li>').join('');
+  const advanced=['north','south'].map(area=>'<li data-directory data-countries="gb" data-levels="local"><a href="https://example.invalid/'+area+'" referrerpolicy="no-referrer">Synthetic '+area+'</a></li>').join('');
+  html=html.replace(/(<ul id="quickLocalRoutes"[^>]*>)/,'$1'+quick).replace(/(<ul id="directoryList"[^>]*>)/,'$1'+advanced);
+  await route.fulfill({response,body:html});
+ });
+ await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
+ const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ const area=page.locator('#finderRegion'),quick=page.locator('#quickLocalRoutes li:visible');
+ const broad='https://www.gov.uk/find-your-local-councillors';
+ const urls=()=>quick.locator('a').evaluateAll(nodes=>nodes.map(a=>a.href).sort());
+ await page.selectOption('#finderCountry','gb');
+ await expect(area).toBeVisible();await expect(area).toHaveValue('');
+ expect(await urls()).toEqual([broad]);await expect(page.locator('#quickLookupStatus')).toBeVisible();await expect(page.locator('#quickLookupStatus')).toContainText('Choose your area');
+ await page.selectOption('#finderRegion','synthetic-north');expect(await urls()).toEqual(['https://example.invalid/north',broad].sort());
+ await page.locator('#advancedDirectory > summary').click();await page.selectOption('#finderLevel','local');
+ await expect(page.locator('#directoryList li:visible').filter({hasText:'Synthetic north'})).toHaveCount(1);
+ await expect(page.locator('#directoryList li:visible').filter({hasText:'Synthetic south'})).toHaveCount(0);
+ await page.selectOption('#finderRegion','other');expect(await urls()).toEqual([broad]);
+ await expect(page.locator('#quickLookupFallback')).toBeHidden();
+ await expect(page.locator('#quickLookupStatus')).toContainText('No area-specific starting point');
+ await expect(page.locator('#directoryList li:visible').filter({hasText:/Synthetic/})).toHaveCount(0);
+ await page.selectOption('#finderRegion','synthetic-south');expect(await urls()).toEqual(['https://example.invalid/south',broad].sort());
+ await page.selectOption('#finderCountry','ca');await expect(area).toHaveValue('');await expect(quick).toHaveCount(0);
+ await page.selectOption('#finderCountry','gb');await expect(area).toHaveValue('');expect(await urls()).toEqual([broad]);
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
 });

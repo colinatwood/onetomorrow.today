@@ -111,8 +111,14 @@ def site_sources(html, contacts):
     for k,url,_,countries,_ in rows:
         if k == 'quick_local':
             require(len(countries) == 1 and (url, countries[0]) in advanced, 'Quick local path lacks matching advanced local source')
+    area_labels = {}
+    label_areas = {}
     for country, region, label in parser.quick_regions:
         require(bool(region) == bool(label), 'Incomplete explicit area label')
+        if region:
+            require(region == region.strip() and region != 'other' and label.strip(), 'Invalid or reserved area selection')
+            require(area_labels.setdefault((country, region), label) == label, 'Conflicting area labels')
+            require(label_areas.setdefault((country, label.casefold().strip()), region) == region, 'Ambiguous area selection label')
     return rows
 
 

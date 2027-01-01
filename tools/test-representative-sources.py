@@ -40,6 +40,15 @@ class SourceChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'advanced local source'):
                 check.site_sources(markup, {'records': []})
 
+    def test_region_labels_are_unambiguous_and_reserved_fallback_stays_distinct(self):
+        second = QUICK.replace('Local directory', 'Second directory')
+        self.assertEqual(len(check.site_sources(ROW + QUICK + second, {'records': []})), 3)
+        for invalid in [second.replace('data-region-label="Region"', 'data-region-label="Different"'),
+                        second.replace('data-quick-region="region"', 'data-quick-region="another"'),
+                        second.replace('data-quick-region="region"', 'data-quick-region="other"')]:
+            with self.assertRaises(ValueError):
+                check.site_sources(ROW + QUICK + invalid, {'records': []})
+
     def test_no_referrer_and_https_required(self):
         for markup in [ROW.replace('referrerpolicy="no-referrer"', ''), ROW.replace('https://example.gov','http://example.gov')]:
             with self.assertRaises(ValueError):
