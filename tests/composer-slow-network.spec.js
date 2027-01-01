@@ -71,3 +71,39 @@ test('after a delayed template arrives replacement requires an explicit choice',
   await expect(page.locator('#composerMessage')).toHaveValue(templates.templates[0].paragraphs.join('\n\n'));
  }finally{release()}
 });
+
+test('quick finder and advanced directory never fetch optional draft templates until editor opens',async({page,context})=>{
+ const requests=[];let templateRequests=0;
+ await context.route('**/*',route=>{
+  const r=route.request();requests.push({url:r.url(),method:r.method(),body:r.postData()});
+  if(new URL(r.url()).hostname!=='127.0.0.1')return route.abort();
+  if(r.url().endsWith('/assets/outreach-templates-v5.json')){templateRequests++;return route.fulfill({json:templates})}
+  return route.continue();
+ });
+ await page.setViewportSize({width:320,height:667});await page.goto('/find-representatives');
+ const storage=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ await page.selectOption('#finderCountry','ca');await page.selectOption('#finderRegion','ab');
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(2);
+ await page.locator('#advancedDirectory > summary').click();
+ await page.selectOption('#finderLevel','national');
+ await expect(page.locator('#quickMailto')).toBeVisible();
+ await expect(page.locator('#advancedComposer')).not.toHaveAttribute('open','');
+ expect(templateRequests).toBe(0);
+ await page.locator('#advancedComposer > summary').focus();await page.keyboard.press('Enter');
+ await expect(page.locator('#composerStage')).toBeEnabled();expect(templateRequests).toBe(1);
+ await expect(page.locator('#composerMessage')).toHaveValue(templates.templates[0].paragraphs.join('\n\n'));
+ await page.locator('#composerMessage').fill('Synthetic private message to preserve');
+ await page.locator('#advancedComposer > summary').click();await page.locator('#advancedComposer > summary').click();
+ await expect(page.locator('#composerMessage')).toHaveValue('Synthetic private message to preserve');
+ expect(templateRequests).toBe(1);expect(requests.every(r=>new URL(r.url).hostname==='127.0.0.1'&&r.method==='GET'&&r.body===null&&!r.url.includes('Synthetic'))).toBe(true);
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(storage);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('direct advanced-editor link loads the optional template once',async({page})=>{
+ let hits=0;await page.route('**/assets/outreach-templates-v5.json',r=>{hits++;return r.fulfill({json:templates})});
+ await page.goto('/find-representatives#composeTitle');
+ await expect(page.locator('#advancedComposer')).toHaveAttribute('open','');
+ await expect(page.locator('#composerStage')).toBeEnabled();
+ expect(hits).toBe(1);
+});
