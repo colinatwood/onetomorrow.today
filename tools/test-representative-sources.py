@@ -49,6 +49,32 @@ class SourceChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check.site_sources(ROW + QUICK + invalid, {'records': []})
 
+    def test_map_categories_distinguish_mixed_and_advanced_only_without_counting_aggregates(self):
+        picker = '<select id="finderCountry"><option value="">Choose</option><option value="xx">Xland</option><option value="yy">Yland</option><option value="zz">Zland</option><option value="aa">Aland</option><option value="bb">Bland</option><option value="eu">European Union</option><option value="other">Other</option></select>'
+        broad = QUICK.replace(' data-quick-region="region" data-region-label="Region"', '').replace('Local directory', 'Broader local')
+        local_y = QUICK.replace('data-quick-country="xx"', 'data-quick-country="yy"')
+        national = ROW.replace('data-countries="xx"', 'data-countries="zz"').replace('data-levels="local"', 'data-levels="national"')
+        regional = ROW.replace('data-countries="xx"', 'data-countries="aa eu"').replace('data-levels="local"', 'data-levels="regional"')
+        summary = check.jurisdiction_summary(picker + ROW + QUICK + broad + local_y + national + regional)
+        self.assertEqual(summary['named_jurisdictions'], 5)
+        self.assertEqual(summary['quick_local_jurisdictions'], 2)
+        self.assertEqual(summary['advanced_only_jurisdictions'], 2)
+        self.assertEqual(summary['jurisdictions_with_directory_options'], 4)
+        self.assertEqual(summary['quick_routes'], 3)
+        self.assertEqual(summary['categories'], {'mixed_local': 1, 'selected_area_only': 1, 'national_directory_no_local': 1, 'regional_directory_no_local': 1, 'no_directory': 1})
+        x = next(e for e in summary['entries'] if e['code'] == 'xx')
+        self.assertEqual(x['listed_areas'], [{'code': 'region', 'label': 'Region'}])
+        self.assertEqual(x['broader_routes'], 1)
+        self.assertEqual(x['area_routes'], 1)
+
+    def test_map_categories_reject_unreachable_source_and_duplicate_country(self):
+        picker = '<select id="finderCountry"><option value="xx">Xland</option><option value="other">Other</option></select>'
+        for markup in [picker + QUICK.replace('data-quick-country="xx"', 'data-quick-country="yy"'),
+                       picker + ROW.replace('data-countries="xx"', 'data-countries="yy"'),
+                       picker.replace('</select>', '<option value="xx">Duplicate</option></select>')]:
+            with self.assertRaises(ValueError):
+                check.jurisdiction_summary(markup)
+
     def test_no_referrer_and_https_required(self):
         for markup in [ROW.replace('referrerpolicy="no-referrer"', ''), ROW.replace('https://example.gov','http://example.gov')]:
             with self.assertRaises(ValueError):

@@ -122,6 +122,96 @@ def site_sources(html, contacts):
     return rows
 
 
+class CoverageSources(FinderSources):
+    """Read the public country selector without counting aggregate/fallback options."""
+    def __init__(self):
+        super().__init__()
+        self.in_country = False
+        self.option = None
+        self.country_options = {}
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        a = dict(attrs)
+        if tag == 'select' and a.get('id') == 'finderCountry':
+            self.in_country = True
+        if self.in_country and tag == 'option':
+            code = a.get('value')
+            require(code is not None and code not in self.country_options, 'Duplicate or missing country selector code')
+            self.option = code
+            self.country_options[code] = ''
+
+    def handle_data(self, text):
+        super().handle_data(text)
+        if self.option is not None:
+            self.country_options[self.option] += text
+
+    def handle_endtag(self, tag):
+        super().handle_endtag(tag)
+        if tag == 'option':
+            self.option = None
+        if tag == 'select':
+            self.in_country = False
+
+
+def jurisdiction_summary(html):
+    """Exclusive, reproducible directory-availability categories, never population coverage."""
+    parser = CoverageSources()
+    parser.feed(html)
+    names = {code: ' '.join(label.split()) for code, label in parser.country_options.items()}
+    require(names and all(names.values()), 'Missing country selector labels')
+    # EU is an aggregate parliamentary option, not a country/local jurisdiction.
+    excluded = {'', 'eu', 'other', 'global'}
+    named = {code: label for code, label in names.items() if code not in excluded}
+    require(all(len(code) == 2 and code.isascii() and code.isalpha() and code.islower() for code in named), 'Invalid named jurisdiction code')
+    quick = {code: [] for code in named}
+    for code, region, label in parser.quick_regions:
+        require(code in quick, 'Local source not represented by named country selector')
+        quick[code].append((region, label))
+    advanced = {code: set() for code in names}
+    for kind, _, _, countries, levels in parser.rows:
+        if kind != 'advanced_directory':
+            continue
+        for code in countries:
+            require(code in names, 'Advanced source not represented by country selector')
+            advanced[code].update(levels)
+
+    entries = []
+    for code, name in sorted(named.items(), key=lambda row: row[1].casefold()):
+        local = quick[code]
+        broad = sum(not region for region, _ in local)
+        scoped = len(local) - broad
+        levels = advanced[code]
+        if broad and scoped:
+            category = 'mixed_local'
+        elif broad:
+            category = 'broader_local'
+        elif scoped:
+            category = 'selected_area_only'
+        elif 'local' in levels:
+            category = 'advanced_local_only'
+        elif 'national' in levels:
+            category = 'national_directory_no_local'
+        elif 'regional' in levels:
+            category = 'regional_directory_no_local'
+        elif levels:
+            category = 'other_directory_no_local'
+        else:
+            category = 'no_directory'
+        choices = sorted({(region, label) for region, label in local if region})
+        entries.append({'code': code, 'jurisdiction': name, 'category': category,
+                        'quick_routes': len(local), 'broader_routes': broad, 'area_routes': scoped,
+                        'listed_areas': [{'code': region, 'label': label} for region, label in choices],
+                        'advanced_levels': sorted(levels)})
+    counts = Counter(row['category'] for row in entries)
+    quick_jurisdictions = sum(bool(row['quick_routes']) for row in entries)
+    advanced_only = sum(not row['quick_routes'] and bool(row['advanced_levels']) for row in entries)
+    return {'named_jurisdictions': len(entries), 'quick_local_jurisdictions': quick_jurisdictions,
+            'advanced_only_jurisdictions': advanced_only, 'jurisdictions_with_directory_options': quick_jurisdictions + advanced_only,
+            'quick_routes': sum(row['quick_routes'] for row in entries),
+            'categories': dict(sorted(counts.items())), 'entries': entries}
+
+
 def coverage(rows):
     counts = Counter(row[0] for row in rows)
     return {**{COUNT_KEYS[k]: counts[k] for k in KINDS}, 'unique_sources': len({row[1] for row in rows})}
@@ -369,10 +459,16 @@ def check_register(rows, register, root, guide=None):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--register', type=Path, help='Optional local private JSON; never committed or published')
+    cli.add_argument('--jurisdictions', action='store_true', help='Include country/area availability and map-ready categories, no population or individual contact claims')
     args = cli.parse_args()
-    rows = site_sources((ROOT / 'find-representatives.html').read_text(),
+    html = (ROOT / 'find-representatives.html').read_text()
+    rows = site_sources(html,
                         json.loads((ROOT / 'assets/official-contact-history-v1.json').read_text()))
     report = coverage(rows)
+    geographic = jurisdiction_summary(html)
+    require(geographic['quick_routes'] == report['quick_routes'], 'Jurisdiction counts disagree with published quick routes')
+    if args.jurisdictions:
+        report['jurisdictions'] = geographic
     require(all(report[key] > 0 for key in COUNT_KEYS.values()), 'A published source category is empty')
     if args.register:
         report.update(check_register(rows, json.loads(args.register.read_text()), ROOT, args.register.with_name(PRIVATE_GUIDE)))
