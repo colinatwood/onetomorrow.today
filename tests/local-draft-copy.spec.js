@@ -1,14 +1,14 @@
 const {test,expect}=require('@playwright/test');
 const cases=[
- ['/local-government#afterContact','followupMailto','Copy follow-up email','followupLocalCopyStatus'],
- ['/local-government#decisionEvidence','recordQuestionMailto','Copy public-record question','recordQuestionCopyStatus'],
+ ['/local-government#afterContact','followupMailto','Copy message for follow-up','followupLocalCopyStatus'],
+ ['/local-government#decisionEvidence','recordQuestionMailto','Copy message for public-record question','recordQuestionCopyStatus'],
  ['/find-representatives','quickMailto','Copy message','quickLocalCopyStatus']
 ];
 async function reveal(page,path){
  await page.goto("about:blank");
  await page.goto(path);
  if(path.includes('#decisionEvidence')){await page.locator('#decisionEvidence > summary').click();}
- else if(path.startsWith('/local-government')){
+ else if(path.includes('/local-government')){
   await page.locator('#no-reply > summary').click();
  }
 }
@@ -29,8 +29,13 @@ test('static initial, follow-up and finder email copy is exact and private, only
   expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('synthetic unchanged');
   const draft=new URL(await page.locator('#'+source).getAttribute('href'));expect(draft.pathname).toBe('');
   await button.focus();await page.keyboard.press('Enter');
-  await expect(page.locator('#'+status)).toContainText(source==='quickMailto'?'Message copied.':'Copied. Paste into your own email');
-  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(source==='quickMailto'?draft.searchParams.get('body'):'Subject: '+draft.searchParams.get('subject')+'\n\n'+draft.searchParams.get('body'));
+  await expect(page.locator('#'+status)).toContainText('Message copied.');
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(draft.searchParams.get('body'));
+  const subject=page.locator('[data-copy-local-draft="'+source+'"][data-copy-local-field="subject"]');
+  await expect(subject).toBeVisible();await expect(subject).toBeEnabled();
+  expect((await subject.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await subject.focus();await page.keyboard.press('Enter');await expect(page.locator('#'+status)).toContainText('Subject copied.');
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(draft.searchParams.get('subject'));
   expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(store);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
@@ -51,7 +56,9 @@ test('copy denial is truthful; readable text and mailto remain, no clipboard rea
   if(source==='quickMailto')await expect(page.locator('#quickDraftText')).toHaveAttribute('open','');
   if(source==='followupMailto')await expect(page.locator('#followupDraftText')).toHaveAttribute('open','');
   if(source==='recordQuestionMailto')await expect(page.locator('#recordQuestionText')).toHaveAttribute('open','');
-  expect(await page.evaluate(()=>[window.copyAttempt,window.readAttempt])).toEqual([1,0]);
+  await page.locator('[data-copy-local-draft="'+source+'"][data-copy-local-field="subject"]').click();
+  await expect(page.locator('#'+status)).toContainText('Could not copy.');
+  expect(await page.evaluate(()=>[window.copyAttempt,window.readAttempt])).toEqual([2,0]);
  }
 });
 test('blocked script and absent clipboard both leave copy hidden and native mailto usable',async({browser})=>{
@@ -123,23 +130,25 @@ test('iOS native copy bypasses URI encoding and copies exact readable subject an
    document.execCommand=command=>{const el=document.activeElement;window.nativeCopies.push({command,text:el.value,selected:el.value.substring(el.selectionStart,el.selectionEnd)});return true};
   });
   const page=await context.newPage();
-  await page.goto('http://127.0.0.1:4173/find-representatives');
-  const href=new URL(await page.locator('#quickMailto').getAttribute('href'));
-  const initial=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
-  for(const [label,key] of [['Copy subject','subject'],['Copy message','body']]){
-   await page.getByRole('button',{name:label,exact:true}).tap();
-   await expect(page.locator('#quickLocalCopyStatus')).toContainText('copied.');
-   const copy=await page.evaluate(()=>window.nativeCopies.at(-1));
-   expect(copy).toEqual({command:'copy',text:href.searchParams.get(key),selected:href.searchParams.get(key)});
-   expect(copy.text).not.toMatch(/%20|%0A|%E2%80%99/);
+  for(const [path,source,,status] of cases){
+   await reveal(page,'http://127.0.0.1:4173'+path);
+   const href=new URL(await page.locator('#'+source).getAttribute('href'));
+   const initial=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+   for(const [field,key] of [['subject','subject'],['body','body']]){
+    await page.locator('[data-copy-local-draft="'+source+'"][data-copy-local-field="'+field+'"]').tap();
+    await expect(page.locator('#'+status)).toContainText('copied.');
+    const copy=await page.evaluate(()=>window.nativeCopies.at(-1));
+    expect(copy).toEqual({command:'copy',text:href.searchParams.get(key),selected:href.searchParams.get(key)});
+    expect(copy.text).not.toMatch(/%20|%0A|%E2%80%99/);
+   }
+   expect(await page.evaluate(()=>window.bridgeCalls)).toBe(0);
+   expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(initial);
+   await page.evaluate(()=>document.execCommand=()=>false);
+   await page.locator('[data-copy-local-draft="'+source+'"][data-copy-local-field="body"]').tap();
+   await expect(page.locator('#'+status)).toContainText('Could not copy.');
+   await expect(page.locator({quickMailto:'#quickDraftText',followupMailto:'#followupDraftText',recordQuestionMailto:'#recordQuestionText'}[source])).toHaveAttribute('open','');
+   expect(await page.evaluate(()=>window.bridgeCalls)).toBe(0);
   }
-  expect(await page.evaluate(()=>window.bridgeCalls)).toBe(0);
-  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(initial);
-  await page.evaluate(()=>document.execCommand=()=>false);
-  await page.getByRole('button',{name:'Copy message',exact:true}).tap();
-  await expect(page.locator('#quickLocalCopyStatus')).toContainText('Could not copy.');
-  await expect(page.locator('#quickDraftText')).toHaveAttribute('open','');
-  expect(await page.evaluate(()=>window.bridgeCalls)).toBe(0);
  }finally{await context.close()}
 });
 
