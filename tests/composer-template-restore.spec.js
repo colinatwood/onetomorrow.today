@@ -42,7 +42,9 @@ test('restore the selected template without clearing the office or community',as
   await expect(restore).toBeEnabled();
 });
 
-test('blocked composer script exposes the downloadable manual fallback',async({page})=>{
+test('blocked composer script preserves private quick filtering and downloadable manual fallback',async({page,context})=>{
+  const external=[];await context.route('**/*',r=>{const req=r.request();if(new URL(req.url()).hostname!=='127.0.0.1'||req.method()!=='GET'||req.postData()!==null){external.push(req.url());return r.abort()}return r.continue()});
+  await page.setViewportSize({width:320,height:667});
   await page.route('**/assets/representative-composer-v*.js',r=>r.abort());
   await page.goto('/find-representatives');
   await page.locator('#advancedDirectory > summary').click();
@@ -50,5 +52,24 @@ test('blocked composer script exposes the downloadable manual fallback',async({p
   await expect(page.locator('#composer')).toBeHidden();
   await expect(page.locator('#composerFallback')).toBeVisible();
   await expect(page.getByRole('link',{name:'Download the local template'})).toBeVisible();
-  await expect(page.locator('#finderCountry')).toBeDisabled();
+  await expect(page.locator('#finderLevel')).toBeDisabled();
+  await expect(page.locator('#finderCountry')).toBeEnabled();
+  const storage=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+  await page.selectOption('#finderCountry','ca');
+  await expect(page.locator('#finderRegion')).toBeEnabled();
+  await page.selectOption('#finderRegion','ab');
+  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(2);
+  await page.selectOption('#finderRegion','other');
+  await expect(page.locator('#quickLookupFallback')).toBeVisible();
+  await expect(page.locator('#quickOtherLevels')).toBeHidden();
+  await expect(page.locator('#directoryList li[data-directory]:visible')).toHaveCount(await page.locator('#directoryList li[data-directory]').count());
+  await expect(page.locator('#finderAdvice')).toContainText('Advanced filters are unavailable');
+  await page.selectOption('#finderCountry','gb');
+  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(1);
+  await expect(page.locator('#quickMailto')).toBeVisible();
+  await expect(page.locator('#quickMailto')).toHaveAttribute('href',/^mailto:\?subject=/);
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(storage);
+  expect(external).toEqual([]);
 });
