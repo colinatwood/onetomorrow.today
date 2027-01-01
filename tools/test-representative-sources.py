@@ -74,6 +74,38 @@ class SourceChecks(unittest.TestCase):
                 check.check_register(self.rows, changed, self.root, self.root / check.PRIVATE_GUIDE)
 
 
+    def test_daily_audit_receipts_and_caps(self):
+        source = self.register['sources'][0]
+        event = {'audit_date_et': '2027-01-01', 'quarter': '2027-Q1',
+                 'checked_at_utc': '2027-01-01T13:00:00Z', 'http_status': 200,
+                 'body_bytes_read': 100, 'result': 'confirmed_source_and_scope',
+                 'finding': 'Synthetic source scope observation'}
+        source['audit_history'] = [event]
+        self.register['daily_runs'] = [{'audit_date_et': '2027-01-01', 'quarter': '2027-Q1',
+                                        'source_ids': [source['id']], 'requests': 1,
+                                        'body_bytes_read': 100, 'confirmed_scope': 1}]
+        self.assertEqual(check.check_register(self.rows, self.register, self.root)['daily_audit_body_bytes'], 100)
+        for update in ({'requests': 2}, {'body_bytes_read': 101}, {'confirmed_scope': 0},
+                       {'source_ids': [source['id'], source['id']]}, {'quarter': '2026-Q4'}):
+            changed = copy.deepcopy(self.register)
+            changed['daily_runs'][0].update(update)
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                check.check_register(self.rows, changed, self.root)
+        for update in ({'http_status': 403}, {'body_bytes_read': 262145},
+                       {'checked_at_utc': '2027-01-01T02:00:00Z'}, {'result': 'invented'}):
+            changed = copy.deepcopy(self.register)
+            changed['sources'][0]['audit_history'][0].update(update)
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                check.check_register(self.rows, changed, self.root)
+        changed = copy.deepcopy(self.register)
+        changed['daily_runs'] = []
+        with self.assertRaisesRegex(ValueError, 'missing daily summary'):
+            check.check_register(self.rows, changed, self.root)
+        event['repeat'] = {'checked_at_utc': '2027-01-01T13:01:00Z', 'http_status': 302,
+                           'body_bytes_read': 0, 'result': 'blocked_or_unavailable', 'finding': 'No redirect followed'}
+        self.register['daily_runs'][0]['requests'] = 2
+        self.assertEqual(check.check_register(self.rows, self.register, self.root)['daily_audit_requests'], 2)
+
     def queue_record(self, url):
         (self.root / check.PRIVATE_GUIDE).write_text(url + '\n')
         return {'id': check.source_id(url), 'url': url, 'rank': 1, 'publisher_authority': 'Synthetic authority',
