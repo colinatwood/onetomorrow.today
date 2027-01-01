@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/script.js?v=compact-masthead-20261230"></script>
   <script defer src="/assets/representative-composer-v16.js"></script>
-  <script defer src="/assets/local-leader-lookup-v6.js"></script>
+  <script defer src="/assets/local-leader-lookup-v7.js"></script>
   <script defer src="/assets/contact-status-v2.js"></script>
 <link rel="stylesheet" href="/assets/resources-v1.css">
 <link rel="stylesheet" href="/assets/representative-composer-v1.css">
@@ -115,6 +115,10 @@
           <button type="button" class="button button-secondary" data-quick-level="state" hidden>State or provincial options</button>
           <button type="button" class="button button-secondary" data-quick-level="regional" hidden>Regional options</button>
           <button type="button" class="button button-secondary" data-quick-level="national" hidden>National options</button>
+        </div>
+        <div id="quickOtherLevelResults" hidden>
+          <p id="quickOtherLevelHeading" tabindex="-1">Listed starting points for the level you chose. These are not substitutes for a local representative.</p>
+          <ul id="quickOtherLevelList"></ul>
         </div>
       </div>
       <p class="local-finder-note">Your address stays off OneTomorrow. External sites have their own privacy rules. <a href="/privacy">Privacy details</a></p>

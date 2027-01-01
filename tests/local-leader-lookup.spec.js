@@ -210,7 +210,7 @@ test('conditional region selector shows one route, resets between countries and 
 });
 
 test('blocked new enhancement leaves all local links visible, no unusable region selector',async({page})=>{
- await page.route('**/assets/local-leader-lookup-v6.js',route=>route.abort());
+ await page.route('**/assets/local-leader-lookup-v7.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
  await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(69);
@@ -548,7 +548,7 @@ test('unenhanced directory stays in country-selector order and users can skip di
   const context=await browser.newContext({javaScriptEnabled:enabled,viewport:{width:320,height:667}});
   try{
    const p=await context.newPage();
-   if(enabled)await context.route('**/assets/local-leader-lookup-v6.js',route=>route.abort());
+   if(enabled)await context.route('**/assets/local-leader-lookup-v7.js',route=>route.abort());
    await p.goto('http://127.0.0.1:4173/find-representatives');
    const rows=p.locator('#quickLocalRoutes li');
    await expect(rows).toHaveCount(69);
@@ -788,4 +788,50 @@ test('mixed broad and regional source coverage only shows scoped quick links for
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
+});
+
+test('missing local alternatives remain private and usable when the optional composer is blocked',async({page,context})=>{
+ const external=[];
+ await context.route('**/*',route=>{
+  const r=route.request();
+  if(new URL(r.url()).hostname!=='127.0.0.1'){
+   external.push({url:r.url(),method:r.method(),body:r.postData(),referrer:r.headers().referer||null});
+   return route.fulfill({status:200,body:'Synthetic official alternative'});
+  }
+  return route.continue();
+ });
+ await page.route('**/assets/representative-composer-v16.js',route=>route.abort());
+ await page.setViewportSize({width:320,height:667});
+ await page.goto('/find-representatives');await page.waitForLoadState('networkidle');
+ const country=page.locator('#finderCountry'),region=page.locator('#finderRegion'),other=page.locator('#quickOtherLevels');
+ const before=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+ const cookies=await context.cookies(),url=page.url(),draft=await page.locator('#quickMailto').getAttribute('href');
+ const requests=[];context.on('request',r=>requests.push(r.url()));
+ await expect(country).toBeEnabled();await expect(page.locator('#finderLevel')).toBeDisabled();
+ await country.selectOption('br');await region.selectOption('other');
+ await expect(page.locator('#quickLookupFallback')).toBeVisible();await expect(other).toBeVisible();
+ const national=other.getByRole('button',{name:'National options'});await expect(national).toBeVisible();
+ await national.focus();await page.keyboard.press('Enter');
+ const results=page.locator('#quickOtherLevelResults');
+ await expect(results).toBeVisible();await expect(results.locator('p')).toBeFocused();
+ const link=results.getByRole('link',{name:'Brazil — Chamber of Deputies',exact:true});
+ const href='https://www.camara.leg.br/deputados/quem-sao';
+ await expect(page.locator('#directoryList li[data-countries="br"][data-levels="national"] a').first()).toHaveAttribute('href',href);
+ await expect(link).toHaveAttribute('href',href);await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+ await expect(results).toContainText('not substitutes for a local representative');
+ await expect(page.locator('#advancedDirectory')).not.toHaveAttribute('open','');
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await country.selectOption('bg');await expect(results).toBeHidden();
+ const regional=other.getByRole('button',{name:'Regional options'});await expect(regional).toBeVisible();await regional.click();
+ await expect(results.getByRole('link',{name:'European Union — Members of the European Parliament',exact:true})).toBeVisible();
+ await expect(results.getByText('Brazil — Chamber of Deputies',{exact:true})).toHaveCount(0);
+ await country.selectOption('other');await expect(other).toBeHidden();await expect(results).toBeHidden();
+ await country.selectOption('br');await region.selectOption('pr');await expect(other).toBeHidden();
+ await region.selectOption('other');await national.click();await expect(link).toBeVisible();
+ await expect(page.locator('#quickMailto')).toHaveAttribute('href',draft);
+ expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);
+ expect(await context.cookies()).toEqual(cookies);expect(page.url()).toBe(url);
+ expect(requests).toEqual([]);expect(external).toEqual([]);
+ await link.click();await expect(page.locator('body')).toHaveText('Synthetic official alternative');
+ expect(external).toEqual([{url:href,method:'GET',body:null,referrer:null}]);
 });

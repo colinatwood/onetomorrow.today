@@ -61,7 +61,10 @@ test('blocked composer script preserves private quick filtering and downloadable
   await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(2);
   await page.selectOption('#finderRegion','other');
   await expect(page.locator('#quickLookupFallback')).toBeVisible();
-  await expect(page.locator('#quickOtherLevels')).toBeHidden();
+  await expect(page.locator('#quickOtherLevels')).toBeVisible();
+  await expect(page.locator('#quickOtherLevelResults')).toBeHidden();
+  await page.locator('#quickOtherLevels').getByRole('button',{name:'National options'}).click();
+  await expect(page.locator('#quickOtherLevelResults')).toBeVisible();
   await expect(page.locator('#directoryList li[data-directory]:visible')).toHaveCount(await page.locator('#directoryList li[data-directory]').count());
   await expect(page.locator('#finderAdvice')).toContainText('Advanced filters are unavailable');
   await page.selectOption('#finderCountry','gb');
