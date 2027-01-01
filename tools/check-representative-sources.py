@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = ('advanced_directory', 'quick_local', 'maine_pilot', 'public_office_candidate')
@@ -207,6 +208,69 @@ def check_discovery(active, candidates, queue, root, guide):
     return len(withheld_by_url), pending
 
 
+
+AUDIT_BODY_CAP = 256 * 1024
+AUDIT_DAY_CAP = 2 * 1024 * 1024
+AUDIT_RESULTS = ('confirmed_source_and_scope', 'reachable_only', 'blocked_or_unavailable')
+
+
+def check_daily_audits(active, daily_runs):
+    """Reconcile only direct audit attempts; discovery imports and planned slots are not attempts."""
+    eastern = ZoneInfo('America/New_York')
+    by_day = {}
+    for source in active:
+        for event in source.get('audit_history', []):
+            day = date.fromisoformat(event['audit_date_et'])
+            quarter = f'{day.year}-Q{(day.month-1)//3+1}'
+            require(event['quarter'] == quarter, 'Audit quarter does not match date')
+            require(aware_time(event['checked_at_utc']).astimezone(eastern).date() == day,
+                    'Audit timestamp does not match Eastern date')
+            bucket = by_day.setdefault(day, {})
+            require(source['id'] not in bucket, 'Duplicate daily source audit event')
+            require(event['result'] in AUDIT_RESULTS and bool(event['finding']), 'Invalid direct audit result')
+            attempts = [event]
+            if 'repeat' in event:
+                repeat = event['repeat']
+                require(aware_time(repeat['checked_at_utc']) >= aware_time(event['checked_at_utc']) and
+                        aware_time(repeat['checked_at_utc']).astimezone(eastern).date() == day,
+                        'Invalid repeat audit time')
+                require(repeat['result'] in AUDIT_RESULTS and bool(repeat['finding']), 'Invalid repeat audit result')
+                attempts.append(repeat)
+            for attempt in attempts:
+                body, status = attempt['body_bytes_read'], attempt['http_status']
+                require(type(body) is int and 0 <= body <= AUDIT_BODY_CAP, 'Audit response exceeds body cap')
+                if attempt['result'] == 'confirmed_source_and_scope':
+                    require(type(status) is int and 200 <= status < 300 and body > 0,
+                            'Confirmed audit lacks successful body evidence')
+            bucket[source['id']] = (event['result'], len(attempts),
+                                    sum(a['body_bytes_read'] for a in attempts))
+    seen = set()
+    total_requests = total_bytes = 0
+    for run in daily_runs:
+        day = date.fromisoformat(run['audit_date_et'])
+        require(day not in seen, 'Duplicate daily audit summary')
+        seen.add(day)
+        require(run['quarter'] == f'{day.year}-Q{(day.month-1)//3+1}', 'Audit summary quarter mismatch')
+        bucket = by_day.get(day, {})
+        ids = run['source_ids']
+        require(0 < len(ids) <= 4 and len(set(ids)) == len(ids) and set(ids) == set(bucket),
+                'Audit summary missing, duplicate or excess sources')
+        requests = sum(v[1] for v in bucket.values())
+        body = sum(v[2] for v in bucket.values())
+        require(requests == run['requests'] and requests <= 8, 'Audit request count mismatch or cap exceeded')
+        require(body == run['body_bytes_read'] and body <= AUDIT_DAY_CAP, 'Audit byte count mismatch or cap exceeded')
+        counts = Counter(v[0] for v in bucket.values())
+        for result, field in [('confirmed_source_and_scope', 'confirmed_scope'),
+                              ('reachable_only', 'reachable_only_or_inconclusive'),
+                              ('blocked_or_unavailable', 'blocked_or_unavailable')]:
+            require(counts[result] == run.get(field, 0), 'Audit result count mismatch')
+        total_requests += requests
+        total_bytes += body
+    require(seen == set(by_day), 'Direct audit event missing daily summary')
+    return {'daily_audit_runs': len(seen), 'daily_audit_requests': total_requests,
+            'daily_audit_body_bytes': total_bytes}
+
+
 def check_register(rows, register, root, guide=None):
     require(register['schema_version'] == 1, 'Unsupported source register format')
     active = register['sources']
@@ -239,7 +303,8 @@ def check_register(rows, register, root, guide=None):
     require(not missing and not extra, f'Published/registered use mismatch: {len(missing)} missing, {len(extra)} extra')
     require(coverage(rows) == register['coverage'], 'Source coverage counters disagree')
     withheld, pending = check_discovery(active, register['discovery_candidates'], register['queued_discovery'], root, guide)
-    return {'active_sources': len(urls), 'nonactive_candidates': withheld, 'pending_index_only': pending}
+    return {'active_sources': len(urls), 'nonactive_candidates': withheld, 'pending_index_only': pending,
+            **check_daily_audits(active, register.get('daily_runs', []))}
 
 
 def main():
