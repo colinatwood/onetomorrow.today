@@ -5,7 +5,7 @@ No requests, contact verification, register writes or personal-data ingestion.
 """
 import argparse
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -120,7 +120,94 @@ def coverage(rows):
     return {**{COUNT_KEYS[k]: counts[k] for k in KINDS}, 'unique_sources': len({row[1] for row in rows})}
 
 
-def check_register(rows, register, root):
+PRIVATE_GUIDE = 'OneTomorrow_Representative_Source_Audit_Guide.md'
+MAX_DISCOVERY_BODY = 256 * 1024
+PENDING = 'queued_index_only_not_verified'
+WITHHELD = 'resolved_withheld_direct_attempt'
+PUBLISHED = 'resolved_published_direct_attempt'
+
+
+def source_id(url):
+    return 'src-' + hashlib.sha256(url.encode()).hexdigest()[:12]
+
+
+def evidence_matches(url, evidence, root, guide=None):
+    require(bool(evidence), 'Missing source evidence')
+    for item in evidence:
+        if item['document'] == PRIVATE_GUIDE:
+            require(guide is not None and guide.is_file(), 'Private source guide required for queued evidence')
+            doc = guide
+        else:
+            doc = (root / item['document']).resolve()
+            require(doc.is_relative_to(root.resolve()) and doc.is_file(), 'Invalid evidence document')
+        lines = doc.read_text().splitlines()
+        indexes = item['lines']
+        require(indexes and all(type(i) is int and 1 <= i <= len(lines) for i in indexes), 'Invalid source evidence line')
+        require(any(url in lines[i-1] for i in indexes), f'Exact URL absent from evidence: {source_id(url)}')
+
+
+def aware_time(value):
+    timestamp = datetime.fromisoformat(value)
+    require(timestamp.utcoffset() is not None, 'Source timestamp lacks timezone')
+    return timestamp
+
+
+def check_discovery(active, candidates, queue, root, guide):
+    active_by_url = {x['url']: x for x in active}
+    withheld_by_url = {x['url']: x for x in candidates}
+    require(len(withheld_by_url) == len(candidates), 'Duplicate discovery candidate URL')
+    require(not active_by_url.keys() & withheld_by_url.keys(), 'Candidate also published as active')
+    for record in candidates:
+        url = record['url']
+        secure_url(url)
+        require(record['id'] == source_id(url), 'Discovery candidate identity mismatch')
+        for field in ('publisher_authority', 'classification', 'provenance_method', 'finding'):
+            require(bool(record[field]), f'Missing candidate {field}')
+        require(date.fromisoformat(record['next_due']) >= date.fromisoformat(record['historical_date']), 'Invalid candidate review schedule')
+        evidence_matches(url, record['evidence'], root, guide)
+    require(len({q['url'] for q in queue}) == len(queue), 'Duplicate queued URL')
+    require([q['rank'] for q in queue] == list(range(1, len(queue)+1)), 'Invalid or duplicate queue rank')
+    pending = 0
+    for q in queue:
+        url = q['url']
+        secure_url(url)
+        require(q['id'] == source_id(url), 'Queued source identity mismatch')
+        require(q['status'] in (PENDING, WITHHELD, PUBLISHED), 'Unknown queue status')
+        for field in ('publisher_authority', 'method', 'indexed_evidence_and_required_check', 'scope_and_limit', 'source_commit'):
+            require(bool(q[field]), f'Missing queued {field}')
+        discovered = aware_time(q['discovery_date_utc'])
+        require(aware_time(q['next_eligible']) >= discovered, 'Queue eligible before discovery')
+        cap = q['initial_max_body_bytes']
+        require(type(cap) is int and 0 < cap <= MAX_DISCOVERY_BODY, 'Invalid queued body cap')
+        evidence_matches(url, q['evidence'], root, guide)
+        if q['status'] == PENDING:
+            require(url not in active_by_url and url not in withheld_by_url, 'Unattempted queue overlaps active or attempted inventory')
+            require('resolution' not in q, 'Pending queue entry contains resolution')
+            pending += 1
+            continue
+        resolution = q.get('resolution')
+        require(isinstance(resolution, dict), 'Resolved queue entry lacks resolution')
+        observed = aware_time(resolution['date_utc'])
+        require(observed >= discovered, 'Resolution predates discovery')
+        body = resolution['body_bytes_read']
+        direct_cap = resolution.get('max_body_bytes', cap)
+        require(type(direct_cap) is int and 0 < direct_cap <= MAX_DISCOVERY_BODY, 'Invalid resolution body cap')
+        require(type(body) is int and 0 <= body <= direct_cap, 'Resolution exceeds body cap')
+        require(type(resolution['cap_reached']) is bool and resolution['cap_reached'] == (body == direct_cap), 'Inconsistent body-cap flag')
+        require(bool(resolution['finding']) and bool(resolution['source_commit']), 'Missing resolution evidence context')
+        evidence_matches(url, resolution['evidence'], root, guide)
+        if q['status'] == WITHHELD:
+            require(url in withheld_by_url and url not in active_by_url, 'Withheld queue resolution missing nonactive candidate')
+            record = withheld_by_url[url]
+            require(record.get('http_status') == resolution['http_status'] and record.get('body_bytes_read') == body and record.get('date_utc') == resolution['date_utc'], 'Withheld queue resolution differs from recorded attempt')
+        else:
+            require(url in active_by_url and url not in withheld_by_url, 'Published queue resolution missing active source')
+            require(type(resolution['http_status']) is int and 200 <= resolution['http_status'] < 300 and body > 0, 'Published queue resolution lacks successful body evidence')
+            require(any(o.get('result') == 'confirmed_source_and_scope' and o.get('date_utc') == resolution['date_utc'] and o.get('http_status') == resolution['http_status'] and o.get('body_bytes_read') == body for o in active_by_url[url].get('imported_discovery_observations', [])), 'Published queue resolution lacks matching scope confirmation')
+    return len(withheld_by_url), pending
+
+
+def check_register(rows, register, root, guide=None):
     require(register['schema_version'] == 1, 'Unsupported source register format')
     active = register['sources']
     urls = {source['url'] for source in active}
@@ -129,7 +216,7 @@ def check_register(rows, register, root):
     for source in active:
         url = source['url']
         require(secure_url(url) == source['authority_host'], 'Source authority host mismatch')
-        require(source['id'] == 'src-' + hashlib.sha256(url.encode()).hexdigest()[:12], 'Source identity mismatch')
+        require(source['id'] == source_id(url), 'Source identity mismatch')
         for field in ('provenance_method', 'historical_status', 'source_commit', 'evidence'):
             require(bool(source[field]), f'Missing {field} for source {source["id"]}')
         require(date.fromisoformat(source['next_due']) >= date.fromisoformat(source['first_registered']), 'Invalid review schedule')
@@ -151,14 +238,8 @@ def check_register(rows, register, root):
     missing, extra = set(rows) - set(declared), set(declared) - set(rows)
     require(not missing and not extra, f'Published/registered use mismatch: {len(missing)} missing, {len(extra)} extra')
     require(coverage(rows) == register['coverage'], 'Source coverage counters disagree')
-    withheld = {s['url'] for s in register['discovery_candidates']}
-    require(len(withheld) == len(register['discovery_candidates']), 'Duplicate discovery candidate URL')
-    require(not urls & withheld, 'Candidate also published as active')
-    queue = register['queued_discovery']
-    require(len({q['url'] for q in queue}) == len(queue), 'Duplicate queued URL')
-    pending = [q for q in queue if q['status'] == 'queued_index_only_not_verified']
-    require(not {q['url'] for q in pending} & (urls | withheld), 'Unattempted queue overlaps active or attempted inventory')
-    return {'active_sources': len(urls), 'nonactive_candidates': len(withheld), 'pending_index_only': len(pending)}
+    withheld, pending = check_discovery(active, register['discovery_candidates'], register['queued_discovery'], root, guide)
+    return {'active_sources': len(urls), 'nonactive_candidates': withheld, 'pending_index_only': pending}
 
 
 def main():
@@ -170,7 +251,7 @@ def main():
     report = coverage(rows)
     require(all(report[key] > 0 for key in COUNT_KEYS.values()), 'A published source category is empty')
     if args.register:
-        report.update(check_register(rows, json.loads(args.register.read_text()), ROOT))
+        report.update(check_register(rows, json.loads(args.register.read_text()), ROOT, args.register.with_name(PRIVATE_GUIDE)))
     report['network_requests'] = 0
     print(json.dumps(report, indent=2))
 

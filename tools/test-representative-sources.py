@@ -68,8 +68,86 @@ class SourceChecks(unittest.TestCase):
         for category, extra in [('discovery_candidates', {}), ('queued_discovery', {'status':'queued_index_only_not_verified'})]:
             changed = copy.deepcopy(self.register)
             changed[category] = [{'url': URL, **extra}]
+            if category == 'queued_discovery':
+                changed[category] = [self.queue_record(URL)]
             with self.assertRaises(ValueError):
-                check.check_register(self.rows, changed, self.root)
+                check.check_register(self.rows, changed, self.root, self.root / check.PRIVATE_GUIDE)
+
+
+    def queue_record(self, url):
+        (self.root / check.PRIVATE_GUIDE).write_text(url + '\n')
+        return {'id': check.source_id(url), 'url': url, 'rank': 1, 'publisher_authority': 'Synthetic authority',
+                'discovery_date_utc': '2026-12-31T20:00:00+00:00', 'next_eligible': '2027-01-01T02:00:00-05:00',
+                'method': 'Index only', 'status': check.PENDING, 'indexed_evidence_and_required_check': 'Confirm scope',
+                'scope_and_limit': 'Synthetic local office', 'initial_max_body_bytes': 131072, 'source_commit': 'synthetic',
+                'evidence': [{'document': check.PRIVATE_GUIDE, 'lines': [1]}]}
+
+    def resolve(self, q, status):
+        q['status'] = status
+        q['resolution'] = {'date_utc': '2027-01-01T07:00:01+00:00', 'http_status': 200, 'body_bytes_read': 123,
+                           'cap_reached': False, 'finding': 'Synthetic scope evidence', 'source_commit': 'synthetic',
+                           'evidence': copy.deepcopy(q['evidence']), 'next_due': '2027-01-07'}
+        return q['resolution']
+
+    def test_pending_queue_evidence_identity_rank_and_status(self):
+        q = self.queue_record('https://example.gov/other')
+        self.register['queued_discovery'] = [q]
+        guide = self.root / check.PRIVATE_GUIDE
+        self.assertEqual(check.check_register(self.rows, self.register, self.root, guide)['pending_index_only'], 1)
+        for change in ({'status': 'invented'}, {'id': 'src-wrong'}, {'rank': 2}, {'initial_max_body_bytes': 262145},
+                       {'resolution': {}}, {'next_eligible': '2026-12-01T00:00:00+00:00'},
+                       {'evidence': [{'document': check.PRIVATE_GUIDE, 'lines': [2]}]}):
+            changed = copy.deepcopy(self.register)
+            changed['queued_discovery'][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                check.check_register(self.rows, changed, self.root, guide)
+        with self.assertRaisesRegex(ValueError, 'guide required'):
+            check.check_register(self.rows, self.register, self.root)
+        guide.write_text('Different URL\n')
+        with self.assertRaisesRegex(ValueError, 'Exact URL absent'):
+            check.check_register(self.rows, self.register, self.root, guide)
+
+    def test_withheld_resolution_must_match_candidate_and_budget(self):
+        url = 'https://example.gov/other'
+        q = self.queue_record(url)
+        resolution = self.resolve(q, check.WITHHELD)
+        self.register['queued_discovery'] = [q]
+        guide = self.root / check.PRIVATE_GUIDE
+        with self.assertRaisesRegex(ValueError, 'missing nonactive candidate'):
+            check.check_register(self.rows, self.register, self.root, guide)
+        self.register['discovery_candidates'] = [{'url': url, 'id': check.source_id(url), 'publisher_authority': 'Synthetic',
+                                                  'classification': 'withheld_alternative', 'provenance_method': 'fixture',
+                                                  'historical_date': '2027-01-01', 'next_due': '2027-01-07',
+                                                  'http_status': 200, 'body_bytes_read': 123, 'date_utc': resolution['date_utc'],
+                                                  'finding': 'Insufficient', 'evidence': copy.deepcopy(q['evidence'])}]
+        result = check.check_register(self.rows, self.register, self.root, guide)
+        self.assertEqual(result['pending_index_only'], 0)
+        self.assertEqual(result['nonactive_candidates'], 1)
+        for change in ({'body_bytes_read': 131073}, {'body_bytes_read': 124}, {'cap_reached': True},
+                       {'http_status': 206}, {'date_utc': '2026-12-01T00:00:00+00:00'}):
+            changed = copy.deepcopy(self.register)
+            changed['queued_discovery'][0]['resolution'].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                check.check_register(self.rows, changed, self.root, guide)
+
+    def test_published_resolution_requires_direct_scope_confirmation(self):
+        q = self.queue_record(URL)
+        self.register['queued_discovery'] = [q]
+        resolution = self.resolve(q, check.PUBLISHED)
+        guide = self.root / check.PRIVATE_GUIDE
+        with self.assertRaisesRegex(ValueError, 'matching scope confirmation'):
+            check.check_register(self.rows, self.register, self.root, guide)
+        self.register['sources'][0]['imported_discovery_observations'] = [{'date_utc': resolution['date_utc'],
+            'http_status': 200, 'body_bytes_read': 123, 'result': 'confirmed_source_and_scope'}]
+        self.assertEqual(check.check_register(self.rows, self.register, self.root, guide)['pending_index_only'], 0)
+        bad = copy.deepcopy(self.register)
+        bad['queued_discovery'][0]['resolution']['http_status'] = 503
+        bad['sources'][0]['imported_discovery_observations'][0]['http_status'] = 503
+        with self.assertRaisesRegex(ValueError, 'successful body evidence'):
+            check.check_register(self.rows, bad, self.root, guide)
+        self.register['sources'][0]['imported_discovery_observations'][0]['result'] = 'reachable_only'
+        with self.assertRaisesRegex(ValueError, 'matching scope confirmation'):
+            check.check_register(self.rows, self.register, self.root, guide)
 
 
 if __name__ == '__main__':
