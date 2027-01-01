@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(67);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(68);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -143,8 +143,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(67);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(46);
+  expect(quick).toHaveLength(68);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(47);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -211,7 +211,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(67);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(68);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -495,6 +495,7 @@ test('quick local misses offer only actual other levels with explicit scope and 
 
 test('Regional directory routes including Malaysia use explicit regional choices with private exact links',async({page,context})=>{
  const cases=[
+  ['ke','siaya','Kenya (Siaya County) · County Assembly directory','Kenya, Siaya County — County Assembly directory','https://siayaassembly.go.ke/leadership/mcas/','Siaya County only'],
   ['it','emilia-romagna','Italy (Emilia-Romagna) · Municipal websites','Italy, Emilia-Romagna — Municipal websites','https://mobilita.regione.emilia-romagna.it/enti-locali-in-emilia-romagna','Emilia-Romagna only'],
   ['no','telemark','Norway (Telemark) · Municipal websites','Norway, Telemark — Municipal websites','https://www.telemarkfylke.no/no/kunnskap-om-telemark/kart/kommuner/','Telemark only'],
   ['gr', 'thessaly', 'Greece (Thessaly) · Municipal websites', 'Greece, Thessaly — Municipal websites', 'https://www.thessaly.gov.gr/syndesmoi/4', 'Thessaly only'],
@@ -548,7 +549,7 @@ test('unenhanced directory stays in country-selector order and users can skip di
    if(enabled)await context.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
    await p.goto('http://127.0.0.1:4173/find-representatives');
    const rows=p.locator('#quickLocalRoutes li');
-   await expect(rows).toHaveCount(67);
+   await expect(rows).toHaveCount(68);
    const order=await p.locator('#finderCountry option').evaluateAll(nodes=>nodes.map(n=>n.value));
    const codes=await rows.evaluateAll(nodes=>nodes.map(n=>n.dataset.quickCountry));
    expect(codes.map(c=>order.indexOf(c))).toEqual(codes.map(c=>order.indexOf(c)).sort((a,b)=>a-b));
@@ -644,7 +645,7 @@ test('advanced local directories follow selected regions and do not misrepresent
  const change=page.getByRole('link',{name:'Change country or area.'});await change.focus();await page.keyboard.press('Enter');await expect(country).toBeFocused();
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
- const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList li[data-directory]:visible')).toHaveCount(99);}finally{await c.close()}
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList li[data-directory]:visible')).toHaveCount(100);}finally{await c.close()}
 });
 
 test('every listed country and area has consistent local routes, missing-area guidance and private selection',async({page,context})=>{
