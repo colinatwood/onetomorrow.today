@@ -45,7 +45,7 @@ test('no-script lookup and email remain available; advanced records accessible w
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});const p=await c.newPage();
  try{
   await p.goto('http://127.0.0.1:4173/find-representatives');
-  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(68);
+  await expect(p.locator('#finderCountry')).toBeDisabled();await expect(p.locator('#quickLocalRoutes li:visible')).toHaveCount(69);
   await expect(p.locator('#quickMailto')).toBeVisible();await expect(p.getByRole('link',{name:'Suggest a missing contact'})).toBeVisible();
   await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList a').first()).toBeVisible();
   await p.locator('#advancedComposer > summary').click();await expect(p.getByRole('link',{name:'Download the local template'})).toBeVisible();
@@ -63,6 +63,7 @@ test('simple controls fit narrow larger text and only advanced deep link opens e
 });
 
 const addedRoutes=[
+ ['cy','Cyprus · Municipal association directory','Cyprus — Municipal association directory','https://ucm.org.cy/en/municipalities/'],
  ['ie','Ireland · Find your local authority','Ireland — Find your local authority','https://www.localgov.ie/find-my-local-authority'],
  ['nl','Netherlands · Municipal directory','Netherlands — Municipal directory','https://organisaties.overheid.nl/Gemeenten/'],
  ['in','India · Local government websites','India — Local government websites','https://igod.gov.in/leg/L008/organizations'],
@@ -105,6 +106,7 @@ test('expanded local directory routes use private static handoffs with clear jur
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href',url);
   await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  if(code==='cy'){await expect(link.locator('..')).toContainText('by district');await expect(link.locator('..')).toContainText('does not establish present administrative control, complete island coverage or an address match');}
   if(code==='is'){await expect(link.locator('..')).toContainText('by region');await expect(link.locator('..')).toContainText('confirm the current elected office');}
   if(code==='ee'){await expect(link.locator('..')).toContainText('by county');await expect(link.locator('..')).toContainText('legacy HTTP');await expect(link.locator('..')).toContainText('verify the responsible elected office');}
   if(code==='rw'){await expect(link.locator('..')).toContainText('Not a sector or village lookup');await expect(link.locator('..')).toContainText('legacy HTTP');}
@@ -143,8 +145,8 @@ test('every quick local link has a corresponding advanced local result and no-sc
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4173/find-representatives');
   const quick=await page.locator('#quickLocalRoutes li').evaluateAll(rows=>rows.map(r=>({code:r.dataset.quickCountry,url:r.querySelector('a').href})));
-  expect(quick).toHaveLength(68);
-  expect(new Set(quick.map(r=>r.code)).size).toBe(47);
+  expect(quick).toHaveLength(69);
+  expect(new Set(quick.map(r=>r.code)).size).toBe(48);
   await page.locator('#advancedDirectory > summary').click();
   const advanced=await page.locator('#directoryList li[data-directory]').evaluateAll(rows=>rows.map(r=>({codes:r.dataset.countries.split(' '),levels:r.dataset.levels.split(' '),url:r.querySelector('a').href})));
   for(const r of quick)expect(advanced.some(a=>a.codes.includes(r.code)&&a.levels.includes('local')&&a.url===r.url)).toBe(true);
@@ -211,7 +213,7 @@ test('blocked new enhancement leaves all local links visible, no unusable region
  await page.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
  await page.goto('/find-representatives');
  await expect(page.locator('#finderRegion')).toBeHidden();
- await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(68);
+ await expect(page.locator('#quickLocalRoutes li:visible')).toHaveCount(69);
  await expect(page.locator('#quickMailto')).toBeVisible();
 });
 
@@ -549,7 +551,7 @@ test('unenhanced directory stays in country-selector order and users can skip di
    if(enabled)await context.route('**/assets/local-leader-lookup-v4.js',route=>route.abort());
    await p.goto('http://127.0.0.1:4173/find-representatives');
    const rows=p.locator('#quickLocalRoutes li');
-   await expect(rows).toHaveCount(68);
+   await expect(rows).toHaveCount(69);
    const order=await p.locator('#finderCountry option').evaluateAll(nodes=>nodes.map(n=>n.value));
    const codes=await rows.evaluateAll(nodes=>nodes.map(n=>n.dataset.quickCountry));
    expect(codes.map(c=>order.indexOf(c))).toEqual(codes.map(c=>order.indexOf(c)).sort((a,b)=>a-b));
@@ -645,7 +647,7 @@ test('advanced local directories follow selected regions and do not misrepresent
  const change=page.getByRole('link',{name:'Change country or area.'});await change.focus();await page.keyboard.press('Enter');await expect(country).toBeFocused();
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(before);expect(external).toEqual([]);
- const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList li[data-directory]:visible')).toHaveCount(100);}finally{await c.close()}
+ const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:667}});try{const p=await c.newPage();await p.goto('http://127.0.0.1:4173/find-representatives');await p.locator('#advancedDirectory > summary').click();await expect(p.locator('#directoryList li[data-directory]:visible')).toHaveCount(101);}finally{await c.close()}
 });
 
 test('every listed country and area has consistent local routes, missing-area guidance and private selection',async({page,context})=>{
