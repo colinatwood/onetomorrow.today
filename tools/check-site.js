@@ -27,7 +27,8 @@ const ASSET_BUDGET_KB = 450;
 // to the inventory, but replaces v4 in the live page (not a second download).
 // Retain v15 for cached pages; v16 replaces it and defers the template request.
 // Retain v5 for cached pages; v6 replaces it for the mixed-scope finder.
-const TOTAL_ASSET_BUDGET_KB = 3024;
+// Preserve the prior immutable lookup asset for cached pages; v7 adds 6 KiB on disk.
+const TOTAL_ASSET_BUDGET_KB = 3030;
 
 function checkPage(file) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");
