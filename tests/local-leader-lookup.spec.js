@@ -712,3 +712,37 @@ test('Malta official council website directory is a local starting point, not a 
  await expect(row).toContainText('does not match a street address or verify current officeholders');
  await expect(page.locator('#finderRegionField')).toBeHidden();
 });
+
+test('returning from an official directory keeps the private email and contact-form options available',async({browser})=>{
+ for(const viewport of [{width:320,height:568},{width:375,height:667}]){
+  const context=await browser.newContext({viewport});const hits=[];
+  await context.route('**/*',route=>{
+   const request=route.request();
+   if(new URL(request.url()).hostname==='127.0.0.1')return route.continue();
+   hits.push({url:request.url(),method:request.method(),body:request.postData(),referrer:request.headers().referer||null});
+   return route.fulfill({status:200,body:'Synthetic official directory'});
+  });
+  try{
+   const page=await context.newPage();
+   await page.goto('http://127.0.0.1:4173/find-representatives');
+   const saved=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+   const cookies=await context.cookies();
+   await page.locator('#finderCountry').selectOption('ca');await page.locator('#finderRegion').selectOption('ab');
+   await page.locator('#quickLocalRoutes li:visible a').first().click();
+   await expect(page.locator('body')).toHaveText('Synthetic official directory');
+   await page.goBack();await expect(page.locator('#finderCountry')).toBeEnabled();
+   // Browser history may reset the dynamic area selector. Never persist it for convenience,
+   // and never require the visitor to reselect the area to open or copy the generic draft.
+   await expect(page.locator('#quickMailto')).toBeVisible();
+   await expect(page.locator('#quickMailto')).toHaveAttribute('href',/^mailto:\?subject=/);
+   await expect(page.locator('.quick-email')).toContainText('No public email? Use the office’s contact form');
+   await page.locator('#quickDraftText summary').focus();await page.keyboard.press('Enter');
+   await expect(page.locator('#quickDraftText')).toHaveAttribute('open','');
+   await expect(page.locator('#quickDraftText')).toContainText('external sites have');
+   expect(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)])).toEqual(saved);
+   expect(await context.cookies()).toEqual(cookies);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+   expect(hits).toEqual([{url:'https://www.abmunis.ca/membership/regular-members',method:'GET',body:null,referrer:null}]);
+  }finally{await context.close()}
+ }
+});
